@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useRef, useState } from 'react'
-import { useI18n } from '@/lib/i18n'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
-import { LIBRARIES, lockState } from '@/lib/content'
+import { LIBRARIES, byOrder, lockState } from '@/lib/content'
 import CodeRunner from './CodeRunner'
 import AnimationPlayer from './animations/Animations'
 
@@ -25,18 +25,73 @@ function normalizeOut(s) {
     .trim()
 }
 
-function LockView({ reason }) {
-  const { t } = useI18n()
-  const map = { wizard: 'lesson.lockedWizard', python: 'lesson.lockedPython', advanced: 'lesson.lockedAdvanced' }
+const DISMISS_WIZARD_KEY = 'learnai.wizardSkipped'
+
+/**
+ * BUG-4: rich lock view — lesson title, goal, blurred preview of the first section,
+ * CTA buttons; for advanced locks it lists exactly which lessons remain (clickable).
+ */
+function LockView({ reason, lesson, lockInfo }) {
+  const { t, locale } = useI18n()
+  const map = { python: 'lesson.lockedPython', advanced: 'lesson.lockedAdvanced' }
+  const preview = lesson.sections.find((s) => s.t === 'p')
   return (
     <div className="page">
       <div className="card lock-card">
         <div className="big" aria-hidden="true">🔒</div>
-        <h2 className="page-title">{t('lesson.lockedTitle')}</h2>
+        <h2 className="page-title">{lesson.title[locale]}</h2>
         <p className="page-sub">{t(map[reason] || 'lesson.lockedWizard')}</p>
-        <Link className="btn btn-primary" href="/onboarding">
-          {reason === 'wizard' ? t('learn.goWizard') : t('common.wizard')}
-        </Link>
+
+        <div className="goal-box" style={{ textAlign: 'start' }}>
+          <b>🎯 {t('lesson.goal')}:</b> {lesson.goal[locale]}
+        </div>
+
+        {reason === 'advanced' && lockInfo && lockInfo.remaining && lockInfo.remaining.length > 0 && (
+          <div className="lock-remaining">
+            <p className="muted" style={{ fontSize: 14, marginTop: 0 }}>
+              {t('lesson.remainingCount')}: {lockInfo.remaining.length}
+            </p>
+            <div className="table-list" style={{ textAlign: 'start' }}>
+              {lockInfo.remaining.map((l) => (
+                <Link key={l.id} className="lesson-row" href={'/lesson/' + l.id}>
+                  <span className="num">⭕</span>
+                  <span className="t">
+                    <b>{l.title[locale]}</b>
+                    <span>⏱️ {l.minutes} {t('common.minutes')}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 18 }}>
+          {reason === 'python' ? (
+            <>
+              <Link className="btn btn-primary" href="/onboarding">
+                {t('common.wizard')}
+              </Link>
+              <Link className="btn" href="/learn/numpy">
+                {t('lesson.lockGoNumpy')}
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link className="btn btn-primary" href={'/learn/' + lesson.library}>
+                ← {t('lesson.backLib')}
+              </Link>
+              <Link className="btn" href="/learn">
+                🎯 {t('nav.learn')}
+              </Link>
+            </>
+          )}
+        </div>
+
+        {preview && (
+          <div className="lock-preview" aria-hidden="true">
+            <div className="lock-preview-inner">{preview.x[locale]}</div>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -70,7 +125,7 @@ function ExerciseBox({ lesson }) {
 
   return (
     <section className="exercise-box">
-      <h3 style={{ marginTop: 0 }}>🎯 {t('lesson.exercise')}</h3>
+      <h2 style={{ marginTop: 0 }}>🎯 {t('lesson.exercise')}</h2>
       <p>{lesson.exercise.prompt[locale]}</p>
       <CodeRunner initialCode={lesson.exercise.starter} height="190px" onResult={handle} />
       {state === 'correct' && (
@@ -132,7 +187,7 @@ function QuizBox({ lesson, onPass }) {
 
   return (
     <section className="exercise-box">
-      <h3 style={{ marginTop: 0 }}>❓ {t('lesson.quiz')}</h3>
+      <h2 style={{ marginTop: 0 }}>❓ {t('lesson.quiz')}</h2>
       {lesson.quiz.map((q, qi) => (
         <div key={qi}>
           <div className="quiz-q">
@@ -183,10 +238,75 @@ function QuizBox({ lesson, onPass }) {
   )
 }
 
+/** F-3: quick-jump popover listing all lessons of the current library with status icons */
+function LessonJump({ lesson }) {
+  const { t, locale } = useI18n()
+  const { p } = useProgress()
+  const [open, setOpen] = useState(false)
+  const list = byOrder(lesson.library, lesson.level)
+  const statusOf = (l) => {
+    if (p && p.completed && p.completed[l.id]) return 'done'
+    if (p && lockState(l, p).locked) return 'locked'
+    return 'open'
+  }
+  const statusIcon = (s) => (s === 'done' ? '✅' : s === 'locked' ? '🔒' : '⭕')
+  const wrapRef = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const onDoc = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onDoc)
+    return () => document.removeEventListener('mousedown', onDoc)
+  }, [open])
+  return (
+    <div className="jump-wrap" ref={wrapRef}>
+      <button className="btn btn-sm" onClick={() => setOpen(!open)} aria-expanded={open}>
+        📋 {t('lesson.jumpList')}
+      </button>
+      {open && (
+        <div className="jump-pop" role="menu">
+          {list.map((l) => (
+            <Link
+              key={l.id}
+              href={'/lesson/' + l.id}
+              className={'jump-item' + (l.id === lesson.id ? ' current' : '')}
+              onClick={() => setOpen(false)}
+            >
+              <span aria-hidden="true">{statusIcon(statusOf(l))}</span>
+              <span className="ji-title">{l.title[locale]}</span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function LessonClient({ lesson, neighbors }) {
   const { t, locale } = useI18n()
+  usePageMeta('lesson.lessonOf', 'landing.heroSub')
   const { p, ready, actions } = useProgress()
+
+  // F-12: per-lesson title in the active locale
+  useEffect(() => {
+    if (lesson && ready !== false) document.title = lesson.title[locale] + ' — Learn AI Interactive'
+  }, [lesson, locale, ready])
   const [doneState, setDoneState] = useState(false)
+  const [wizardSkipped, setWizardSkipped] = useState(true)
+
+  useEffect(() => {
+    try {
+      setWizardSkipped(localStorage.getItem(DISMISS_WIZARD_KEY) === '1')
+    } catch {}
+  }, [])
+
+  const skipWizard = () => {
+    try {
+      localStorage.setItem(DISMISS_WIZARD_KEY, '1')
+    } catch {}
+    setWizardSkipped(true)
+  }
 
   if (!ready) {
     return (
@@ -199,12 +319,13 @@ export default function LessonClient({ lesson, neighbors }) {
   }
 
   const locked = lockState(lesson, p)
-  if (locked.locked) return <LockView reason={locked.reason} />
+  if (locked.locked) return <LockView reason={locked.reason} lesson={lesson} lockInfo={locked} />
 
   const lib = LIBRARIES.find((l) => l.id === lesson.library)
   const done = doneState || !!(p.completed && p.completed[lesson.id])
   const nextLesson = neighbors.next || null
   const nextLocked = nextLesson ? lockState(nextLesson, p) : null
+  const showWizardBanner = lesson.library === 'python' && !p.profile && !wizardSkipped
 
   const handleComplete = () => {
     const ok = actions.completeLesson(lesson.id)
@@ -219,6 +340,7 @@ export default function LessonClient({ lesson, neighbors }) {
             <Link className="btn btn-sm btn-ghost" href={lib ? lib.route : '/learn'}>
               ← {t('lesson.backLib')}
             </Link>
+            <LessonJump lesson={lesson} />
             <span className="chip">
               {t('lesson.lessonOf')} {neighbors.index}/{neighbors.total}
             </span>
@@ -231,14 +353,24 @@ export default function LessonClient({ lesson, neighbors }) {
         <span className="chip info">✨ +{/project/.test(lesson.id) ? 50 : 10} {t('common.points')}</span>
       </div>
 
+      {showWizardBanner && (
+        <div className="wizard-banner" role="status">
+          <span>🧭 {t('lesson.wizardBanner')}</span>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <Link className="btn btn-sm" href="/onboarding">
+              {t('learn.goWizard')}
+            </Link>
+            <button className="btn btn-sm btn-ghost" onClick={skipWizard}>
+              {t('lesson.wizardSkip')} →
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="meta-row">
         <span className="chip">⏱️ {lesson.minutes} {t('common.minutes')}</span>
         <span className="chip">{lesson.level === 'advanced' ? '🚀 ' + t('nav.advanced') : '🌱 ' + t('nav.beginner')}</span>
-        {lesson.tags.map((tag) => (
-          <span key={tag} className="chip">
-            #{tag}
-          </span>
-        ))}
+        <span className="chip">🏷️ {lesson.tags.join(' · ')}</span>
       </div>
 
       <div className="goal-box">
@@ -259,7 +391,7 @@ export default function LessonClient({ lesson, neighbors }) {
 
       {lesson.animation && (
         <section className="exercise-box" style={{ background: 'rgba(34,211,238,.06)', borderColor: 'rgba(34,211,238,.4)' }}>
-          <h3 style={{ marginTop: 0 }}>🎬 {t('lesson.animation')}</h3>
+          <h2 style={{ marginTop: 0 }}>🎬 {t('lesson.animation')}</h2>
           <p className="muted" style={{ marginTop: 0 }}>
             {t('lesson.animationNote')}
           </p>
@@ -283,7 +415,7 @@ export default function LessonClient({ lesson, neighbors }) {
       )}
 
       <section className="card" style={{ marginTop: 26 }}>
-        <h3 style={{ marginTop: 0 }}>⚠️ {t('lesson.errors')}</h3>
+        <h2 style={{ marginTop: 0 }}>⚠️ {t('lesson.errors')}</h2>
         {lesson.errors.map((e, i) => (
           <div key={i} className="err-box">
             <code>{e.bad}</code>
@@ -293,7 +425,7 @@ export default function LessonClient({ lesson, neighbors }) {
       </section>
 
       <section className="card" style={{ marginTop: 16 }}>
-        <h3 style={{ marginTop: 0 }}>📚 {t('lesson.resources')}</h3>
+        <h2 style={{ marginTop: 0 }}>📚 {t('lesson.resources')}</h2>
         <a className="btn btn-sm" href={DOCS[lesson.library] || '#'} target="_blank" rel="noreferrer">
           🔗 {t('lesson.resDocs')} — {lesson.library}
         </a>
