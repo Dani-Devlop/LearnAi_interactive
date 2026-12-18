@@ -177,6 +177,24 @@ export function ProgressProvider({ children }) {
           const fresh = JSON.parse(JSON.stringify(DEFAULT_PROGRESS))
           commit(fresh)
         })
+      },
+      // F-8: import progress previously exported from settings
+      importProgress(incoming) {
+        const fresh = JSON.parse(JSON.stringify(DEFAULT_PROGRESS))
+        const merged = {
+          ...fresh,
+          ...incoming,
+          streak: { ...fresh.streak, ...(incoming.streak || {}) },
+          settings: { ...fresh.settings, ...(incoming.settings || {}) },
+          completed: { ...(incoming.completed || {}) },
+          daily: { ...(incoming.daily || {}) },
+          dayCounts: { ...(incoming.dayCounts || {}) },
+          weeklyPoints: { ...(incoming.weeklyPoints || {}) },
+          challenges: { ...(incoming.challenges || {}) },
+          badges: Array.isArray(incoming.badges) ? incoming.badges.slice() : [],
+          savedCodes: Array.isArray(incoming.savedCodes) ? incoming.savedCodes.slice() : []
+        }
+        commit(merged)
       }
     }
   }, [push, t])

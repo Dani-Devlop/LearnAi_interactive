@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 import { LESSONS, LIBRARIES, byOrder, lockState } from '@/lib/content'
 import { BADGES } from '@/lib/gamification'
@@ -18,8 +18,36 @@ function last7Keys() {
   return keys
 }
 
+/** F-5: last 12 weeks (84 days) activity heatmap, weeks as columns, RTL-safe */
+function heatmapCells(daily) {
+  const cells = []
+  const today = new Date()
+  // end of grid = today; start = 83 days ago; align columns to weeks (7 rows)
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 83)
+  for (let i = 0; i < 84; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
+    const y = d.getFullYear()
+    const m = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
+    const key = y + '-' + m + '-' + dd
+    cells.push({ key, v: daily[key] || 0, isFuture: d > today })
+  }
+  return cells
+}
+
+const HEAT_MAX = 60
+
+function heatLevel(v) {
+  if (!v) return 0
+  if (v < 10) return 1
+  if (v < 30) return 2
+  if (v < HEAT_MAX) return 3
+  return 4
+}
+
 export default function DashboardClient() {
   const { t, locale } = useI18n()
+  usePageMeta('dash.title', 'dash.sub')
   const { p, ready, level, completion, thisWeek, lastWeek } = useProgress()
 
   if (!ready || !p) {
@@ -169,6 +197,26 @@ export default function DashboardClient() {
         </div>
       </div>
 
+      <h2 className="section-title">🗓️ {t('dash.heatmapTitle')}</h2>
+      <div className="card">
+        <div className="heatmap" dir="ltr" role="img" aria-label={t('dash.heatmapTitle')}>
+          {heatmapCells(p.daily).map((c) => (
+            <span
+              key={c.key}
+              className={'heat-cell lv' + (c.isFuture ? ' empty' : heatLevel(c.v))}
+              title={c.key + (c.v ? ': +' + c.v : '')}
+            />
+          ))}
+        </div>
+        <div className="heat-legend" dir="ltr">
+          <span className="muted" style={{ fontSize: 11 }}>{t('dash.heatLess')}</span>
+          {[0, 1, 2, 3, 4].map((lv) => (
+            <span key={lv} className={'heat-cell lv' + lv} aria-hidden="true" />
+          ))}
+          <span className="muted" style={{ fontSize: 11 }}>{t('dash.heatMore')}</span>
+        </div>
+      </div>
+
       <h2 className="section-title">📚 {t('dash.byLibrary')}</h2>
       <div className="grid2">
         {LIBRARIES.map((lib) => {
@@ -213,6 +261,31 @@ export default function DashboardClient() {
             </div>
           )
         })}
+      </div>
+
+      <h2 className="section-title">💾 {t('dash.savedCodes')}</h2>
+      <div className="card">
+        {!p.savedCodes || p.savedCodes.length === 0 ? (
+          <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+            {t('play.empty')}
+          </p>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {p.savedCodes.slice(0, 6).map((c) => (
+              <div key={c.id} className="dash-code-row">
+                <code style={{ fontFamily: 'var(--font-mono)', direction: 'ltr', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1 }}>
+                  {String(c.code || '').split('\n')[0] || c.name}
+                </code>
+                <span className="muted" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
+                  {new Date(c.at).toLocaleDateString(locale === 'fa' ? 'fa-IR' : locale === 'ar' ? 'ar-EG' : 'en-US')}
+                </span>
+                <Link className="btn btn-sm" href={'/playground/#code=' + btoa(encodeURIComponent(c.code || ''))}>
+                  ▶
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

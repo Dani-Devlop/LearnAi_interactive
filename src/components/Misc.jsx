@@ -7,6 +7,14 @@ export function fireConfetti() {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('learnai:confetti'))
 }
 
+function prefersReducedMotion() {
+  if (typeof window === 'undefined') return false
+  try {
+    if (document.documentElement.classList.contains('reduce-motion')) return true
+  } catch {}
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+
 export function ConfettiLayer() {
   const ref = useRef(null)
 
@@ -23,6 +31,8 @@ export function ConfettiLayer() {
     window.addEventListener('resize', resize)
     const colors = ['#6366f1', '#8b5cf6', '#22d3ee', '#34d399', '#fbbf24', '#f87171']
     const onFire = () => {
+      // F-4: respect prefers-reduced-motion / user reduced-motion setting
+      if (prefersReducedMotion()) return
       for (let i = 0; i < 150; i++) {
         parts.push({
           x: Math.random() * canvas.width,
@@ -72,6 +82,7 @@ export function CursorDot() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    if (prefersReducedMotion()) return
     const move = (e) => {
       el.style.left = e.clientX + 'px'
       el.style.top = e.clientY + 'px'
@@ -84,57 +95,83 @@ export function CursorDot() {
     document.documentElement.addEventListener('mouseleave', leave)
     return () => {
       window.removeEventListener('mousemove', move)
-      document.documentElement.removeEventListener('mouseleave', leave)
+      window.removeEventListener('mouseleave', leave)
     }
   }, [])
 
   return <div ref={ref} className="cursor-dot" aria-hidden="true" style={{ opacity: 0 }} />
 }
 
-export function OfflineBar() {
-  const [offline, setOffline] = useState(false)
-  const { t } = useI18n()
+const DISMISS_KEY = 'learnai.installDismissed'
 
-  useEffect(() => {
-    const on = () => setOffline(false)
-    const off = () => setOffline(true)
-    window.addEventListener('online', on)
-    window.addEventListener('offline', off)
-    setOffline(typeof navigator !== 'undefined' && !navigator.onLine)
-    return () => {
-      window.removeEventListener('online', on)
-      window.removeEventListener('offline', off)
-    }
-  }, [])
-
-  if (!offline) return null
-  return <div className="offline-bar">{t('common.offline')}</div>
-}
-
+/**
+ * BUG-5: floating install button must sit ABOVE the bottom navigation
+ * (never covering خانه / مسیر یادگیری labels), on the inline-end edge,
+ * with a dismiss X persisted in localStorage and auto-hide once installed.
+ */
 export function InstallPrompt() {
   const [evt, setEvt] = useState(null)
+  const [dismissed, setDismissed] = useState(true) // hidden until we know
+  const [installed, setInstalled] = useState(false)
   const { t } = useI18n()
 
   useEffect(() => {
+    try {
+      if (localStorage.getItem(DISMISS_KEY) === '1') {
+        setDismissed(true)
+      } else {
+        setDismissed(false)
+      }
+    } catch {}
+    const standalone =
+      window.matchMedia && window.matchMedia('(display-mode: standalone)').matches
+    if (standalone) setInstalled(true)
+    const onInstalled = () => {
+      setInstalled(true)
+      try {
+        localStorage.setItem(DISMISS_KEY, '1')
+      } catch {}
+    }
+    window.addEventListener('appinstalled', onInstalled)
+    // test hook used by scripts/smoke.mjs to measure the real bbox
+    const onTest = () => setEvt({ __test: true, prompt: () => {} })
+    window.addEventListener('learnai:test-install', onTest)
     const handler = (e) => {
       e.preventDefault()
       setEvt(e)
     }
     window.addEventListener('beforeinstallprompt', handler)
-    return () => window.removeEventListener('beforeinstallprompt', handler)
+    return () => {
+      window.removeEventListener('appinstalled', onInstalled)
+      window.removeEventListener('learnai:test-install', onTest)
+      window.removeEventListener('beforeinstallprompt', handler)
+    }
   }, [])
 
-  if (!evt) return null
+  const doDismiss = () => {
+    setDismissed(true)
+    try {
+      localStorage.setItem(DISMISS_KEY, '1')
+    } catch {}
+  }
+
+  if (!evt || dismissed || installed) return null
+
   return (
-    <button
-      className="btn btn-primary btn-sm"
-      style={{ position: 'fixed', bottom: 20, insetInlineStart: 20, zIndex: 80 }}
-      onClick={async () => {
-        evt.prompt()
-        setEvt(null)
-      }}
-    >
-      ⬇️ {t('common.installApp')}
-    </button>
+    <div className="install-float" role="region" aria-label={t('common.installApp')}>
+      <button
+        className="btn btn-primary btn-sm install-btn"
+        data-testid="install-button"
+        onClick={async () => {
+          if (evt.prompt) evt.prompt()
+          setEvt(null)
+        }}
+      >
+        ⬇️ {t('common.installApp')}
+      </button>
+      <button className="install-x" onClick={doDismiss} aria-label={t('common.close')} title={t('common.close')}>
+        ✕
+      </button>
+    </div>
   )
 }
