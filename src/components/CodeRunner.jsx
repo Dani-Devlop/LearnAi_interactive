@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import { runPython, splitOutput, normalizeOutput } from '@/lib/pyodide'
+import { runPython, splitOutput, normalizeOutput, onPyodideStatus, preloadPyodide } from '@/lib/pyodide'
 import { useI18n } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 
@@ -11,6 +11,11 @@ const Editor = dynamic(() => import('./CodeMirrorInner'), {
   loading: () => <div style={{ padding: '14px', color: '#97a3c7', fontFamily: 'monospace', fontSize: 13 }}>...</div>
 })
 
+/**
+ * BUG-3: run button is disabled (with a loading state) until Pyodide is ready;
+ * Pyodide boot is pre-triggered on mount so runs (and offline runs) are instant later.
+ * Empty content shows a visible placeholder; editor always dir="ltr" with line numbers.
+ */
 export default function CodeRunner({
   initialCode,
   height,
@@ -18,7 +23,10 @@ export default function CodeRunner({
   onResult,
   onCodeChange,
   showSave = false,
-  saveId
+  saveId,
+  placeholder,
+  minHeight = '320px',
+  afterToolbar
 }) {
   const { t } = useI18n()
   const { actions } = useProgress()
@@ -26,7 +34,22 @@ export default function CodeRunner({
   const [seg, setSeg] = useState(null)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('idle')
+  const [pyReady, setPyReady] = useState(false)
   const startedRef = useRef(false)
+  const busyRef = useRef(false)
+
+  // BUG-3: preload Pyodide and gate the Run button on readiness
+  useEffect(() => {
+    const off = onPyodideStatus((s) => {
+      setPyReady(s === 'ready')
+      if (!busyRef.current) setStatus(s === 'ready' ? s : s)
+    })
+    preloadPyodide()
+    return () => {
+      off()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const setCode = (v) => {
     setCodeState(v)
@@ -35,6 +58,7 @@ export default function CodeRunner({
 
   const doRun = async () => {
     setBusy(true)
+    busyRef.current = true
     setSeg(null)
     setStatus('busy')
     const res = await runPython(code, {
@@ -43,6 +67,7 @@ export default function CodeRunner({
     })
     setSeg(splitOutput(res.output))
     setBusy(false)
+    busyRef.current = false
     setStatus('ready')
     const hasPlot = segHasPlot(res.output)
     if (onResult) onResult({ ok: res.ok, output: res.output, error: res.error, hasPlot, code })
@@ -66,23 +91,38 @@ export default function CodeRunner({
     actions.saveCode({ id, name: (storageKey || 'code') + ' — ' + new Date().toLocaleString(), code, at: new Date().toISOString() })
   }
 
+  const booting = !pyReady
   const statusText = () => {
+    if (booting && !busy) return t('play.loadingPy')
     if (busy) {
       if (String(status).startsWith('packages:')) return t('play.loadingPkgs')
       if (status === 'boot' || status === 'init') return t('play.loadingPy')
       return t('common.running')
     }
     if (status === 'ready') return t('play.ready')
-    return ''
+    return 'Python / Pyodide'
   }
 
   return (
     <div>
-      <div className="code-wrap">
-        <Editor value={code} onChange={setCode} height={height || '240px'} />
+      <div className="code-wrap" data-testid="code-editor">
+        <Editor
+          value={code}
+          onChange={setCode}
+          height={height || '240px'}
+          minHeight={minHeight}
+          placeholder={placeholder || '# python'}
+          ariaLabel={t('common.codeEditor')}
+        />
         <div className="code-toolbar">
-          <button className="btn btn-primary btn-sm" onClick={doRun} disabled={busy} aria-label={t('common.run')}>
-            {busy ? '⏳' : '▶'} {busy ? t('common.running') : t('common.run')}
+          <button
+            className="btn btn-primary btn-sm"
+            onClick={doRun}
+            disabled={busy || booting}
+            aria-label={t('common.run')}
+            data-testid="run-button"
+          >
+            {busy ? '⏳' : booting ? '⏳' : '▶'} {busy ? t('common.running') : booting ? t('play.loadingPy') : t('common.run')}
           </button>
           <button className="btn btn-sm" onClick={doReset} disabled={busy} aria-label={t('common.reset')}>
             ↺ {t('common.reset')}
@@ -93,10 +133,11 @@ export default function CodeRunner({
             </button>
           )}
           <span className="chip" style={{ marginInlineStart: 'auto' }}>
-            <i className={'status-dot ' + (busy ? 'busy' : status === 'ready' ? 'on' : '')} />
-            {statusText() || 'Python / Pyodide'}
+            <i className={'status-dot ' + (busy || booting ? 'busy' : status === 'ready' ? 'on' : '')} />
+            {statusText()}
           </span>
         </div>
+        {afterToolbar}
       </div>
 
       {seg !== null && (
@@ -114,7 +155,11 @@ export default function CodeRunner({
           )}
         </div>
       )}
-      {seg === null && <div className="output-box"><span className="output-empty">{t('play.runToSee')}</span></div>}
+      {seg === null && (
+        <div className="output-box">
+          <span className="output-empty">{booting ? t('play.loadingPy') : t('play.runToSee')}</span>
+        </div>
+      )}
     </div>
   )
 }

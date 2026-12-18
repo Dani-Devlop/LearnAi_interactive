@@ -28,6 +28,33 @@ def install_mpl_patch():
 let pyodidePromise = null
 const loadedPkgs = new Set()
 
+// ---- status subscription (BUG-3: run button disabled until Pyodide is ready) ----
+const statusListeners = new Set()
+let currentStatus = 'idle'
+
+function setStatus(s) {
+  currentStatus = s
+  for (const cb of statusListeners) {
+    try {
+      cb(s)
+    } catch {}
+  }
+}
+
+export function getPyodideStatus() {
+  return currentStatus
+}
+
+export function onPyodideStatus(cb) {
+  statusListeners.add(cb)
+  cb(currentStatus)
+  return () => statusListeners.delete(cb)
+}
+
+export function preloadPyodide() {
+  getPyodide(setStatus).catch(() => {})
+}
+
 function injectScript(src) {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script')
@@ -44,17 +71,22 @@ export function pyodideStatus() {
 
 export function getPyodide(onStatus) {
   if (typeof window === 'undefined') return Promise.reject(new Error('browser only'))
+  const report = (s) => {
+    setStatus(s)
+    onStatus && onStatus(s)
+  }
   if (!pyodidePromise) {
     pyodidePromise = (async () => {
-      onStatus && onStatus('boot')
+      report('boot')
       await injectScript(CDN + 'pyodide.js')
-      onStatus && onStatus('init')
+      report('init')
       const py = await window.loadPyodide({ indexURL: CDN })
       await py.runPythonAsync(BOOTSTRAP)
-      onStatus && onStatus('ready')
+      report('ready')
       return py
     })().catch((e) => {
       pyodidePromise = null
+      setStatus('idle')
       throw e
     })
   }
@@ -62,12 +94,18 @@ export function getPyodide(onStatus) {
 }
 
 export async function warmPackages(pkgs, onStatus) {
-  const py = await getPyodide(onStatus)
+  const py = await getPyodide((s) => {
+    setStatus(s)
+    onStatus && onStatus(s)
+  })
   const missing = pkgs.filter((p) => !loadedPkgs.has(p))
   if (missing.length) {
-    onStatus && onStatus('packages:' + missing.join(','))
+    const s = 'packages:' + missing.join(',')
+    setStatus(s)
+    onStatus && onStatus(s)
     await py.loadPackage(missing)
     missing.forEach((p) => loadedPkgs.add(p))
+    setStatus('ready')
     onStatus && onStatus('ready')
   }
   return py
@@ -75,7 +113,10 @@ export async function warmPackages(pkgs, onStatus) {
 
 export async function runPython(code, opts = {}) {
   const { onStdout, onStderr, onStatus } = opts
-  const py = await getPyodide(onStatus)
+  const py = await getPyodide((s) => {
+    setStatus(s)
+    onStatus && onStatus(s)
+  })
   const needs = []
   for (const [pkg, re] of PKG_MAP) if (re.test(code) && !loadedPkgs.has(pkg)) needs.push(pkg)
   if (needs.length) {

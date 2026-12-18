@@ -3,29 +3,48 @@
 import { useEffect, useState } from 'react'
 import CodeRunner from '@/components/CodeRunner'
 import { SAMPLES } from '@/lib/content'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 import { useToasts } from '@/components/Toasts'
 import { warmPackages } from '@/lib/pyodide'
 
 const PKGS = ['numpy', 'pandas', 'matplotlib', 'scipy', 'scikit-learn']
 
+const STARTER = `# به پلی‌گراند خوش اومدی! 🎉
+import numpy as np
+
+a = np.array([1, 2, 3, 4, 5])
+print("جمع:", a.sum())
+print("میانگین:", a.mean())
+`
+
+/**
+ * BUG-3: editor starts with friendly starter code (kept: #code= hash override),
+ * run button gated on Pyodide readiness with a loading state.
+ * BUG-7: below 900px a single column: editor -> action row -> output ->
+ * samples snap-carousel -> packages -> saved codes -> history.
+ */
 export default function PlaygroundClient() {
   const { t, locale } = useI18n()
+  usePageMeta('play.title', 'play.sub')
   const { p, ready, actions } = useProgress()
   const { push } = useToasts()
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(STARTER)
   const [name, setName] = useState('')
   const [history, setHistory] = useState([])
   const [pkgReady, setPkgReady] = useState({})
   const [pkgBusy, setPkgBusy] = useState(null)
+  const [codeFromHash, setCodeFromHash] = useState(false)
 
   useEffect(() => {
     const h = window.location.hash || ''
     if (h.startsWith('#code=')) {
       try {
         const c = decodeURIComponent(atob(h.slice(6)))
-        if (c) setCode(c)
+        if (c) {
+          setCode(c)
+          setCodeFromHash(true)
+        }
       } catch {}
     }
   }, [])
@@ -82,44 +101,56 @@ export default function PlaygroundClient() {
     setPkgBusy(null)
   }
 
+  const actionRow = (
+    <div className="pg-actions" data-testid="playground-actions">
+      <input
+        className="search-input pg-name"
+        placeholder={t('play.codeName')}
+        aria-label={t('play.codeName')}
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <button className="btn btn-sm" onClick={doSave} disabled={!ready}>
+        💾 {t('play.saveCode')}
+      </button>
+      <button className="btn btn-sm" onClick={doShare}>
+        🔗 {t('play.share')}
+      </button>
+      <button className="btn btn-sm" onClick={doExport}>
+        ⬇️ {t('play.exportC')}
+      </button>
+      <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
+        ⬆️ {t('play.importC')}
+        <input type="file" accept="application/json" style={{ display: 'none' }} onChange={(e) => e.target.files && doImport(e.target.files[0])} />
+      </label>
+    </div>
+  )
+
   return (
     <div className="page">
       <h1 className="page-title">🎮 {t('play.title')}</h1>
       <p className="page-sub">{t('play.sub')}</p>
 
-      <div className="grid2" style={{ gridTemplateColumns: '2fr 1fr' }}>
-        <div>
-          <CodeRunner initialCode={code || ''} height="420px" showSave onResult={onResult} onCodeChange={setCode} />
-          <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <input
-              className="search-input"
-              style={{ maxWidth: 220 }}
-              placeholder={t('play.codeName')}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-            <button className="btn btn-sm" onClick={doSave} disabled={!ready}>
-              💾 {t('play.saveCode')}
-            </button>
-            <button className="btn btn-sm" onClick={doShare}>
-              🔗 {t('play.share')}
-            </button>
-            <button className="btn btn-sm" onClick={doExport}>
-              ⬇️ {t('play.exportC')}
-            </button>
-            <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
-              ⬆️ {t('play.importC')}
-              <input type="file" accept="application/json" style={{ display: 'none' }} onChange={(e) => e.target.files && doImport(e.target.files[0])} />
-            </label>
-          </div>
+      <div className="pg-grid">
+        <div className="pg-main">
+          <CodeRunner
+            initialCode={code}
+            height="420px"
+            minHeight="320px"
+            showSave
+            onResult={onResult}
+            onCodeChange={setCode}
+            placeholder={codeFromHash ? '' : STARTER.split('\n')[0]}
+            afterToolbar={actionRow}
+          />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="pg-side">
           <div className="card">
-            <h3 style={{ marginTop: 0, fontSize: 16 }}>📦 {t('play.samples')}</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <h2 style={{ marginTop: 0, fontSize: 16 }}>📦 {t('play.samples')}</h2>
+            <div className="pg-samples">
               {SAMPLES.map((s) => (
-                <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div key={s.id} className="pg-sample">
                   <span style={{ flex: 1, fontSize: 13.5 }}>{s.name[locale]}</span>
                   <button className="btn btn-sm" onClick={() => setCode(s.code)}>
                     {t('play.loadSample')}
@@ -130,7 +161,7 @@ export default function PlaygroundClient() {
           </div>
 
           <div className="card">
-            <h3 style={{ marginTop: 0, fontSize: 16 }}>🧰 {t('play.pkgTitle')}</h3>
+            <h2 style={{ marginTop: 0, fontSize: 16 }}>🧰 {t('play.pkgTitle')}</h2>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {PKGS.map((pkg) => (
                 <button key={pkg} className="pkg-chip" onClick={() => preload(pkg)} disabled={!!pkgBusy}>
@@ -141,7 +172,7 @@ export default function PlaygroundClient() {
           </div>
 
           <div className="card">
-            <h3 style={{ marginTop: 0, fontSize: 16 }}>💾 {t('play.myCodes')}</h3>
+            <h2 style={{ marginTop: 0, fontSize: 16 }}>💾 {t('play.myCodes')}</h2>
             {!p || p.savedCodes.length === 0 ? (
               <p className="muted" style={{ fontSize: 13, margin: 0 }}>
                 {t('play.empty')}
@@ -153,10 +184,10 @@ export default function PlaygroundClient() {
                     <span style={{ flex: 1, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {c.name}
                     </span>
-                    <button className="btn btn-sm" onClick={() => setCode(c.code)}>
+                    <button className="btn btn-sm" onClick={() => setCode(c.code)} aria-label={t('common.view')}>
                       ▶
                     </button>
-                    <button className="btn btn-sm btn-ghost" onClick={() => actions.deleteCode(c.id)}>
+                    <button className="btn btn-sm btn-ghost" onClick={() => actions.deleteCode(c.id)} aria-label={t('play.deleteCode')}>
                       🗑
                     </button>
                   </div>
@@ -166,7 +197,7 @@ export default function PlaygroundClient() {
           </div>
 
           <div className="card">
-            <h3 style={{ marginTop: 0, fontSize: 16 }}>🕘 {t('play.history')}</h3>
+            <h2 style={{ marginTop: 0, fontSize: 16 }}>🕘 {t('play.history')}</h2>
             {history.length === 0 ? (
               <p className="muted" style={{ fontSize: 13, margin: 0 }}>
                 {t('play.empty')}
