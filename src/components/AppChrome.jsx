@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
-import { ConfettiLayer, CursorDot, OfflineBar, InstallPrompt } from './Misc'
+import { ConfettiLayer, CursorDot, InstallPrompt } from './Misc'
 import { useI18n } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 
@@ -16,6 +16,16 @@ const NAV = [
   { href: '/challenges', icon: '🏆', key: 'nav.challenges' },
   { href: '/dashboard', icon: '📊', key: 'nav.dashboard' }
 ]
+
+/**
+ * BUG-9: /learn, /learn/<lib> and /lesson/<id> all belong to the same
+ * active group, so bottom-nav + sidebar highlight stays on when browsing lessons.
+ */
+export function activeForNav(pathname, href) {
+  if (href === '/') return pathname === '/'
+  if (href === '/learn') return pathname === '/learn' || pathname.startsWith('/learn/') || pathname.startsWith('/lesson/')
+  return pathname === href || pathname.startsWith(href + '/') || pathname.startsWith(href)
+}
 
 export default function AppChrome({ children }) {
   const pathname = usePathname()
@@ -42,7 +52,10 @@ export default function AppChrome({ children }) {
   useEffect(() => {
     if (!p) return
     const s = p.settings || {}
-    document.documentElement.dataset.theme = s.theme || 'dark'
+    const prefersLight = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+    const theme = s.theme === 'auto' ? (prefersLight ? 'light' : 'dark') : s.theme || 'dark'
+    document.documentElement.dataset.theme = theme
+    document.documentElement.classList.toggle('reduce-motion', !!s.reducedMotion)
     document.documentElement.classList.remove('fs-s', 'fs-m', 'fs-l')
     document.documentElement.classList.add('fs-' + (s.fontSize || 'm'))
   }, [p])
@@ -60,8 +73,12 @@ export default function AppChrome({ children }) {
 
   return (
     <div className={'shell' + (collapsed ? ' sb-collapsed' : '')}>
+      {/* F-11: skip-to-content */}
+      <a className="skip-link" href="#main">
+        {t('common.skipToContent')}
+      </a>
       <Sidebar open={mobileOpen} collapsed={collapsed} onToggle={toggleCollapsed} onClose={() => setMobileOpen(false)} />
-      {mobileOpen && <div className="sidebar-overlay" onClick={() => setMobileOpen(false)} />}
+      {mobileOpen && <div className="sidebar-overlay" onClick={() => setMobileOpen(false)} aria-hidden="true" />}
       <div className="main-col">
         <Topbar onMenu={() => setMobileOpen(true)} />
         <main id="main" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
@@ -70,7 +87,12 @@ export default function AppChrome({ children }) {
       </div>
       <nav className="bottom-nav" aria-label={t('nav.menu')}>
         {NAV.map((n) => (
-          <Link key={n.href} href={n.href} className={n.href === '/' ? (pathname === '/' ? 'active' : '') : pathname.startsWith(n.href) ? 'active' : ''}>
+          <Link
+            key={n.href}
+            href={n.href}
+            className={activeForNav(pathname, n.href) ? 'active' : ''}
+            aria-current={activeForNav(pathname, n.href) ? 'page' : undefined}
+          >
             <span className="ic" aria-hidden="true">
               {n.icon}
             </span>
@@ -78,7 +100,6 @@ export default function AppChrome({ children }) {
           </Link>
         ))}
       </nav>
-      <OfflineBar />
       <ConfettiLayer />
       <CursorDot />
       <InstallPrompt />

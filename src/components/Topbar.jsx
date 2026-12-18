@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useI18n } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
@@ -17,23 +18,52 @@ const TITLE_MAP = [
   ['/onboarding', 'common.wizard']
 ]
 
+function useOnline() {
+  const [online, setOnline] = useState(true)
+  useEffect(() => {
+    const on = () => setOnline(true)
+    const off = () => setOnline(false)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    setOnline(navigator.onLine)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
+  return online
+}
+
 export default function Topbar({ onMenu }) {
   const pathname = usePathname()
   const { t, locale, setLocale } = useI18n()
   const { p, level, ready, actions } = useProgress()
+  const online = useOnline()
 
   const pair = TITLE_MAP.find(([prefix]) => pathname.startsWith(prefix))
   const title = pair ? t(pair[1]) : t('nav.home')
 
-  const theme = p && p.settings ? p.settings.theme : 'dark'
-  const toggleTheme = () => actions.setSetting && actions.setSetting('theme', theme === 'dark' ? 'light' : 'dark')
+  const themeSetting = p && p.settings ? p.settings.theme : 'dark'
+  const resolvedTheme =
+    themeSetting === 'auto'
+      ? typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark'
+      : themeSetting
+  const toggleTheme = () => actions.setSetting && actions.setSetting('theme', resolvedTheme === 'dark' ? 'light' : 'dark')
 
   return (
     <header className="topbar">
-      <button className="icon-btn menu-btn" onClick={onMenu} aria-label={t('nav.menu')}>
+      <button className="icon-btn menu-btn" onClick={onMenu} aria-label={t('nav.menu')} aria-expanded="false">
         ☰
       </button>
       <div className="topbar-title">{title}</div>
+
+      {!online && (
+        <span className="top-chip off" role="status">
+          ⚡ {t('common.offline')}
+        </span>
+      )}
 
       {ready && p && (
         <>
@@ -48,14 +78,19 @@ export default function Topbar({ onMenu }) {
 
       <div className="seg" role="group" aria-label={t('common.language')}>
         {['fa', 'en', 'ar'].map((l) => (
-          <button key={l} className={locale === l ? 'active' : ''} onClick={() => setLocale(l)}>
+          <button
+            key={l}
+            className={locale === l ? 'active' : ''}
+            onClick={() => setLocale(l)}
+            aria-pressed={locale === l}
+          >
             {l === 'fa' ? 'فا' : l === 'en' ? 'EN' : 'ع'}
           </button>
         ))}
       </div>
 
       <button className="icon-btn" onClick={toggleTheme} aria-label={t('common.theme')} title={t('common.theme')}>
-        {theme === 'dark' ? '☀️' : '🌙'}
+        {resolvedTheme === 'dark' ? '☀️' : '🌙'}
       </button>
     </header>
   )
