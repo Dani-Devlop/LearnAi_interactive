@@ -57,3 +57,40 @@ export function useI18n() {
   if (!ctx) return { locale: 'fa', dir: 'rtl', setLocale: () => {}, t: (k) => k }
   return ctx
 }
+
+/**
+ * F-12: per-page SEO/meta in the active locale.
+ * Sets <title>, description, og:* tags and a canonical URL (basePath included).
+ * Works on static export since it runs client-side per locale.
+ */
+export function usePageMeta(titleKey, descKey) {
+  const { t, locale } = useI18n()
+  useEffect(() => {
+    const bp = process.env.NEXT_PUBLIC_BASE_PATH || ''
+    const title = t(titleKey)
+    const desc = descKey ? t(descKey) : t('landing.heroSub')
+    document.title = title + ' — Learn AI Interactive'
+    const setMeta = (attr, key, content) => {
+      let el = document.head.querySelector('meta[' + attr + '="' + key + '"]')
+      if (!el) {
+        el = document.createElement('meta')
+        el.setAttribute(attr, key)
+        document.head.appendChild(el)
+      }
+      el.setAttribute('content', content)
+    }
+    setMeta('name', 'description', desc)
+    setMeta('property', 'og:title', title)
+    setMeta('property', 'og:description', desc)
+    setMeta('property', 'og:image', window.location.origin + bp + '/og-image.png')
+    setMeta('property', 'og:url', window.location.origin + bp + window.location.pathname)
+    setMeta('property', 'og:locale', locale === 'fa' ? 'fa_IR' : locale === 'ar' ? 'ar_AR' : 'en_US')
+    let canonical = document.head.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+    canonical.setAttribute('href', window.location.origin + bp + window.location.pathname)
+  }, [t, locale, titleKey, descKey])
+}

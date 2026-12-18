@@ -1,13 +1,31 @@
 'use client'
 
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { TOTAL_LESSONS, ANIMATIONS } from '@/lib/content'
-import Hero3D from '@/components/Hero3D'
+
+// three.js is heavy — lazy-load the 3D hero so it never blocks first paint
+const Hero3D = dynamic(() => import('@/components/Hero3D'), {
+  ssr: false,
+  loading: () => <div className="hero-canvas hero-canvas-fallback" aria-hidden="true" />
+})
 
 export default function Landing() {
   const { t } = useI18n()
+  usePageMeta('landing.heroTitle1', 'landing.heroSub')
+  // perf: three.js is skipped entirely on small viewports (the canvas is hidden
+  // there, so downloading/parsing ~700KB would only burn main-thread time)
+  const [isDesktop, setIsDesktop] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 901px)')
+    const apply = () => setIsDesktop(mq.matches)
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [])
 
   const features = [
     ['featOfflineT', 'featOfflineD', '📶'],
@@ -27,38 +45,28 @@ export default function Landing() {
   return (
     <div>
       <section className="hero">
-        <Hero3D />
+        {isDesktop && <Hero3D />}
         <div className="hero-content">
-          <motion.span
-            className="hero-badge"
-            initial={{ opacity: 0, y: -14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <span className="hero-badge hero-in d0">
             ⚡ {t('landing.heroBadge')}
-          </motion.span>
-          <motion.h1
-            className="hero-title"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
+          </span>
+          <h1 className="hero-title hero-in d1">
             {t('landing.heroTitle1')}
             <br />
             <span className="grad-text">{t('landing.heroTitle2')}</span>
-          </motion.h1>
-          <motion.p className="hero-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.25 }}>
+          </h1>
+          <p className="hero-sub hero-in d2">
             {t('landing.heroSub')}
-          </motion.p>
-          <motion.div className="hero-ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.35 }}>
+          </p>
+          <div className="hero-ctas hero-in d3">
             <Link className="btn btn-primary" href="/onboarding">
               🚀 {t('landing.ctaStart')}
             </Link>
             <Link className="btn" href="/playground">
               🎮 {t('landing.ctaPlayground')}
             </Link>
-          </motion.div>
-          <motion.div className="hero-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }}>
+          </div>
+          <div className="hero-chips hero-in d4">
             <div className="hero-stat">
               <b>{TOTAL_LESSONS}</b>
               <span>{t('landing.statsLessons')}</span>
@@ -75,7 +83,7 @@ export default function Landing() {
               <b>100%</b>
               <span>{t('landing.statsOffline')}</span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -99,7 +107,7 @@ export default function Landing() {
               <div style={{ fontSize: 34 }} aria-hidden="true">
                 {lib.icon}
               </div>
-              <h3 style={{ margin: '10px 0 6px' }}>{t('nav.' + lib.slug === 'nav.numpy' ? 'nav.numpy' : 'nav.' + lib.slug)}</h3>
+              <h2 style={{ margin: '10px 0 6px' }}>{t('nav.' + lib.slug === 'nav.numpy' ? 'nav.numpy' : 'nav.' + lib.slug)}</h2>
               <p className="muted" style={{ fontSize: 14, margin: '0 0 14px' }}>
                 {lib.d}
               </p>
@@ -131,7 +139,7 @@ export default function Landing() {
               <div style={{ fontSize: 28 }} aria-hidden="true">
                 {icon}
               </div>
-              <h3 style={{ margin: '8px 0 6px', fontSize: 17 }}>{t('landing.' + title)}</h3>
+              <h2 style={{ margin: '8px 0 6px', fontSize: 17 }}>{t('landing.' + title)}</h2>
               <p className="muted" style={{ fontSize: 14, margin: 0 }}>
                 {t('landing.' + desc)}
               </p>
