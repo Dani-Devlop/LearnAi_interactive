@@ -37,22 +37,34 @@ export function neighborIds(lesson) {
   }
 }
 
+/**
+ * Gating rules (v1.1 — BUG-4):
+ * - Beginner lessons of numpy/pandas/matplotlib are NEVER locked (anonymous visitors included).
+ * - python-basics lessons are locked only when the wizard was completed with a non-beginner
+ *   experience. If the wizard was never done (no profile), python lessons stay open and the
+ *   UI shows a soft "do the 30s wizard or skip" banner instead.
+ * - Advanced lessons are locked until ALL beginner lessons of the same library are completed.
+ *   The lock result carries the exact list of remaining lessons for the lock view.
+ */
 export function lockState(lesson, progress) {
   const prof = progress && progress.profile
-  if (!prof) return { locked: true, reason: 'wizard' }
-  if (prof.experience === 'pro') return { locked: false, reason: null }
+  if (prof && prof.experience === 'pro') return { locked: false, reason: null }
+
   if (lesson.library === 'python') {
+    if (!prof) return { locked: false, reason: null }
     return prof.experience === 'none'
       ? { locked: false, reason: null }
       : { locked: true, reason: 'python' }
   }
+
   if (lesson.level === 'advanced') {
     const beg = byOrder(lesson.library, 'beginner')
-    const done = beg.filter((l) => progress.completed[l.id]).length
-    const need = Math.max(1, Math.ceil(beg.length * 0.8))
-    if (done >= need) return { locked: false, reason: null }
-    return { locked: true, reason: 'advanced', need, done }
+    const remaining = beg.filter((l) => !(progress.completed && progress.completed[l.id]))
+    if (remaining.length === 0) return { locked: false, reason: null }
+    return { locked: true, reason: 'advanced', remaining, done: beg.length - remaining.length, need: beg.length }
   }
+
+  // beginner / intermediate lessons of numpy, pandas, matplotlib
   return { locked: false, reason: null }
 }
 

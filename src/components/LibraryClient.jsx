@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 import { LIBRARIES, byOrder, lockState } from '@/lib/content'
 
 export default function LibraryClient({ libId }) {
   const { t, locale } = useI18n()
+  usePageMeta('nav.' + libId, 'learn.sub')
   const { p, ready } = useProgress()
 
   if (!ready) {
@@ -87,7 +88,7 @@ export default function LibraryClient({ libId }) {
         <>
           {(() => {
             const doneB = beg.filter((l) => p.completed[l.id]).length
-            const need = Math.max(1, Math.ceil(beg.length * 0.8))
+            const need = beg.length
             const advOpen = doneB >= need
             if (!advOpen)
               return (

@@ -101,18 +101,30 @@ describe('content integrity', () => {
   })
 })
 
-describe('lock logic', () => {
+describe('lock logic (v1.1 rules — BUG-4)', () => {
   const pyLesson = LESSON_MAP['python-01-variables']
   const numpyBeg = LESSON_MAP['numpy-01-what-is-numpy']
   const numpyAdv = byOrder('numpy', 'advanced')[0]
 
-  it('locks everything before the wizard', () => {
+  it('beginner lessons of numpy/pandas/matplotlib are NEVER locked, even for anonymous visitors', () => {
     const p = { profile: null, completed: {} }
-    expect(lockState(pyLesson, p).locked).toBe(true)
-    expect(lockState(numpyBeg, p).reason).toBe('wizard')
+    expect(lockState(numpyBeg, p).locked).toBe(false)
+    const p2 = { completed: {} }
+    expect(lockState(numpyBeg, p2).locked).toBe(false)
+    for (const lib of ['numpy', 'pandas', 'matplotlib']) {
+      for (const l of byOrder(lib, 'beginner')) {
+        expect(lockState(l, { profile: null, completed: {} }).locked).toBe(false)
+      }
+    }
   })
 
-  it('python basics only open for absolute beginners', () => {
+  it('python basics are open when the wizard was never done (soft banner instead of hard lock)', () => {
+    const p = { profile: null, completed: {} }
+    expect(lockState(pyLesson, p).locked).toBe(false)
+    expect(lockState(pyLesson, p).reason).toBe(null)
+  })
+
+  it('python basics only open for absolute beginners once the wizard is done', () => {
     const p = { profile: { experience: 'none' }, completed: {} }
     expect(lockState(pyLesson, p).locked).toBe(false)
     const p2 = { profile: { experience: 'some' }, completed: {} }
@@ -121,14 +133,23 @@ describe('lock logic', () => {
     expect(lockState(pyLesson, p3).locked).toBe(false)
   })
 
-  it('advanced unlocks at 80% of beginner section', () => {
+  it('advanced unlocks only after ALL beginner lessons are completed, and lists the remaining ones', () => {
     const beg = byOrder('numpy', 'beginner')
-    const need = Math.max(1, Math.ceil(beg.length * 0.8))
     const p = { profile: { experience: 'none' }, completed: {} }
-    expect(lockState(numpyAdv, p).locked).toBe(true)
+    const st = lockState(numpyAdv, p)
+    expect(st.locked).toBe(true)
+    expect(st.remaining.map((l) => l.id).sort()).toEqual(beg.map((l) => l.id).sort())
     const p2 = { profile: { experience: 'none' }, completed: {} }
-    for (const l of beg.slice(0, need)) p2.completed[l.id] = { at: 'x' }
-    expect(lockState(numpyAdv, p2).locked).toBe(false)
+    // one missing beginner keeps the lock
+    for (const l of beg.slice(1)) p2.completed[l.id] = { at: 'x' }
+    const st2 = lockState(numpyAdv, p2)
+    expect(st2.locked).toBe(true)
+    expect(st2.remaining.length).toBe(1)
+    expect(st2.remaining[0].id).toBe(beg[0].id)
+    // all done -> open
+    const p3 = { profile: { experience: 'none' }, completed: {} }
+    for (const l of beg) p3.completed[l.id] = { at: 'x' }
+    expect(lockState(numpyAdv, p3).locked).toBe(false)
   })
 
   it('pro unlocks everything', () => {
