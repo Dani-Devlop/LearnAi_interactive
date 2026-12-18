@@ -71,7 +71,9 @@
     "tags": "Tags",
     "all": "All",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "skipToContent": "Skip to content",
+    "codeEditor": "Python code editor"
   },
   "landing": {
     "heroBadge": "100% free and offline after first load",
@@ -146,7 +148,7 @@
     "wizardFirst": "Finish the 5-question wizard first so we can unlock the right lessons for you.",
     "goWizard": "Open wizard",
     "pythonLocked": "Python Basics is for absolute beginners. In the wizard you chose a different level, so it stays locked for you.",
-    "advLocked": "Complete at least 80% of the beginner section of this library to unlock its advanced lessons.",
+    "advLocked": "To unlock advanced lessons, complete ALL beginner lessons of the same library.",
     "advNeed": "need",
     "lessonsN": "lessons",
     "secBeginner": "Beginner + Intermediate",
@@ -154,7 +156,14 @@
     "progress": "progress",
     "openLesson": "Open lesson",
     "startLib": "Start this library",
-    "doneLib": "Library completed"
+    "doneLib": "Library completed",
+    "roadmapSub": "Your roadmap: from Python basics to Matplotlib, step by step with real progress",
+    "overallProgress": "Overall progress",
+    "desc_python": "Absolute zero: variables, conditionals, loops and functions with simple examples",
+    "desc_numpy": "Arrays, broadcasting, vectorization and Monte-Carlo simulation",
+    "desc_pandas": "DataFrames, groupby, merge, pivot and real data projects",
+    "desc_matplotlib": "Line, bar, scatter, histogram, 3D and dashboard charts",
+    "continueLearning": "Continue learning"
   },
   "lesson": {
     "goal": "Goal of this lesson",
@@ -188,7 +197,12 @@
     "lockedPython": "Python Basics is for absolute beginners. Choose your level in the wizard.",
     "lockedAdvanced": "Complete the beginner section of this library first.",
     "runFirst": "Run your code first",
-    "lessonOf": "Lesson"
+    "lessonOf": "Lesson",
+    "jumpList": "Lesson list",
+    "wizardBanner": "Take the 30-second wizard to tune your path, or skip it right now.",
+    "wizardSkip": "Skip and continue",
+    "remainingCount": "Lessons you need to finish first",
+    "lockGoNumpy": "Go to NumPy instead"
   },
   "game": {
     "streak": "day streak",
@@ -234,7 +248,11 @@
     "badgesEarned": "Badges earned",
     "toNext": "to next level",
     "todayPoints": "Today",
-    "totalPoints": "Total points"
+    "totalPoints": "Total points",
+    "heatmapTitle": "Last 12 weeks activity",
+    "heatLess": "Less",
+    "heatMore": "More",
+    "savedCodes": "Recently saved codes"
   },
   "play": {
     "title": "Playground",
@@ -265,7 +283,8 @@
     "play": "Play",
     "pause": "Pause",
     "replay": "Replay",
-    "speed": "Speed"
+    "speed": "Speed",
+    "whyTitle": "Why does this happen?"
   },
   "glossary": {
     "title": "Glossary",
@@ -292,10 +311,21 @@
     "resetDone": "All data cleared",
     "aboutTitle": "About",
     "aboutText": "Learn AI Interactive is an open-source, offline-first platform for learning AI and data science in Persian, English and Arabic.",
-    "author": "Author"
+    "author": "Author",
+    "themeAuto": "Auto",
+    "reducedMotion": "Reduce motion",
+    "exportBtn": "Export progress",
+    "importBtn": "Import progress",
+    "exportDone": "Progress file saved",
+    "importDone": "Progress restored",
+    "importBad": "Invalid progress file"
   },
   "nf": {
     "title": "Page not found",
-    "back": "Back home"
+    "back": "Back home",
+    "suggested": "Or start one of these beginner lessons:"
+  },
+  "tree": {
+    "searchPh": "Search lessons..."
   }
 }
