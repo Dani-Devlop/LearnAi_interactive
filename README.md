@@ -24,7 +24,7 @@
 
 - Every lesson: plain-language explanation (3 languages), **runnable code examples**, an exercise with auto-checked output, a 3-question quiz, common mistakes and further resources.
 - Every single code sample in the repository was **executed and verified against its printed output** by an automated validator (120 real python runs).
-- Advanced sections stay **locked until you finish 80% of the beginner track** of that library; Python Basics unlocks through the onboarding wizard for absolute beginners.
+- Advanced sections stay **locked until you finish ALL beginner lessons** of that library (the lock screen lists exactly which ones remain, each clickable); beginner lessons of NumPy/Pandas/Matplotlib are always open — including for anonymous visitors. Python Basics unlocks through the onboarding wizard for absolute beginners (with a skippable soft banner instead of a hard lock when the wizard was never done).
 
 ### 🐍 Real Python in the browser (Pyodide)
 - Code editors (CodeMirror 6) inside every lesson and a full **Playground**.
@@ -33,6 +33,7 @@
 
 ### 🎬 Animation lab
 - 12 interactive concept animations (array creation, reshape, broadcasting, indexing, slicing, row filtering, groupby, merge, line/bar/scatter/histogram drawing) with play / pause / replay / speed controls — built with Framer Motion.
+- Each animation has a **"why does this happen?" explanation panel** and deep links (`/animations#reshape`).
 
 ### 🎮 Gamification (Duolingo-style)
 - Daily **streak** 🔥, points, **6 levels** (Beginner → Master), **10 badges**, a fresh **daily challenge** (+50 points), confetti celebrations, and a self-comparison weekly leaderboard (100% local — no fake accounts, no tracking).
@@ -43,15 +44,29 @@
 ### 📱 PWA — works offline
 - Installable (manifest + icons), hand-rolled service worker precaching the app shell and Pyodide runtime, IndexedDB (via `idb`) + localStorage persistence for progress, saved codes and settings. Offline indicator + install prompt included.
 
-### 🧭 Onboarding wizard
+### 🧭 Onboarding wizard & learning path
 - 5 steps (experience, goal, daily time, display mode, language) that personalize the path, lock Python Basics for non-beginners and set the reading mode.
+- **/learn roadmap page**: visual phases Python → NumPy → Pandas → Matplotlib with a progress line, overall progress ring, streak/points/level summary and a "continue learning" jump per library.
+
+### 🌳 Sidebar lesson tree
+- Every library expands into its full lesson tree (🌱 beginner / 🚀 advanced groups, ✅ done / 🔒 locked / ⭕ new status icons, current-lesson highlight) with **search across all three languages**, count badges, a mobile drawer (ESC / overlay close, focus trap, scroll lock) and persisted expand state.
+- Lesson pages get a quick-jump "فهرست درس‌ها" popover, confetti + badge toast on completion (reduced-motion aware).
 
 ### 🎨 Awwwards-flavoured UI
-- Dark/light theme, glassmorphism cards, gradient text, **Three.js 3D hero** (particle sphere + wireframe core with mouse parallax), micro-interactions, custom cursor, confetti, responsive from 320px to 2560px.
+- Dark/light/auto theme, glassmorphism cards, gradient text, **Three.js 3D hero** (particle sphere + wireframe core with mouse parallax — desktop; a gradient backdrop keeps mobile Lighthouse-fast), micro-interactions, custom cursor, confetti, responsive from 320px to 2560px with zero horizontal scroll.
 
-### ♿ Quality
-- 29 automated unit/integrity tests (Vitest) for gamification logic, content schema and i18n key parity.
-- Keyboard-friendly focus states, ARIA labels, reduced-motion support.
+### 📊 Dashboard upgrades
+- 12-week activity **heatmap**, per-library progress bars, badge grid with locked/unlocked states, recently saved codes with one-click reload into the Playground.
+
+### ⚙️ Settings
+- Font size (3 steps), **reduce-motion toggle**, theme (dark/light/**auto**), language switcher, **export/import progress as JSON**, reset with confirmation.
+
+### ♿ Quality & CI
+- **43 automated Vitest tests**: gamification logic, content schema, i18n parity, the new v1.1 gating rules and navigation-route integrity.
+- `npm run check-links` scans every built HTML file for dead internal links and **fails the CI workflow before deploy**; a post-build test suite asserts all 15 quality-bar routes + 52 lesson pages exist.
+- **Playwright smoke suite** (`npm run smoke`) covering hero/library cards, the 52-link drawer, the /learn roadmap, playground run output, install-button/nav non-intersection, 360px horizontal-scroll safety and EN language switching.
+- axe-core clean on home, /learn, a lesson and the playground; Lighthouse mobile: performance 92, accessibility 100, best-practices 100, SEO 100.
+- Skip-to-content link, aria-current navigation, ≥44px touch targets, focus rings, reduced-motion support.
 
 ---
 
@@ -66,8 +81,11 @@ git clone https://github.com/Dani-Devlop/LearnAi_interactive-.git
 cd LearnAi_interactive-
 npm install
 npm run dev        # http://localhost:3000/LearnAi_interactive-
-npm test           # 29 tests
-npm run build      # static export -> ./out
+npm test           # 43 tests
+npm run build      # static export -> ./out (+ lesson manifest for the SW)
+npm run check-links
+npm run test:postbuild
+npm run smoke      # Playwright suite against ./out (needs npx playwright install chromium)
 ```
 
 The app uses a `basePath` of `/LearnAi_interactive-` so it works on GitHub Pages project URLs out of the box.
@@ -75,7 +93,7 @@ The app uses a `basePath` of `/LearnAi_interactive-` so it works on GitHub Pages
 ## 📁 Project structure
 
 ```
-├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── .github/workflows/deploy.yml   # tests -> build -> check-links -> post-build tests -> Pages deploy
 ├── docs/preview.png               # README preview image
 ├── messages/                      # fa.json / en.json / ar.json
 ├── public/                        # manifest.webmanifest, sw.js, icons
@@ -88,6 +106,7 @@ The app uses a `basePath` of `/LearnAi_interactive-` so it works on GitHub Pages
 │   ├── content/                   # 52 lessons + glossary + challenges + samples (.mjs data)
 │   ├── lib/                       # i18n, storage, gamification, pyodide, content, progress
 │   └── styles/globals.css         # design system
+├── scripts/                       # gen-manifest, check-links, smoke (Playwright)
 └── tests/                         # vitest suites
 ```
 
