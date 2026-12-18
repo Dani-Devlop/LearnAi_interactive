@@ -4,11 +4,12 @@ import { useRef, useState } from 'react'
 import CodeRunner from '@/components/CodeRunner'
 import { CHALLENGES } from '@/lib/content'
 import { todayKey } from '@/lib/gamification'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 
 export default function ChallengesPage() {
   const { t, locale } = useI18n()
+  usePageMeta('game.dailyChallenge', 'game.streakKeep')
   const { p, ready, actions } = useProgress()
   const [state, setState] = useState(null)
   const awardedRef = useRef(false)

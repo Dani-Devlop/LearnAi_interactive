@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 import { PROJECT_LESSONS, lockState, LIBRARIES } from '@/lib/content'
 
 export default function ProjectsPage() {
   const { t, locale } = useI18n()
+  usePageMeta('nav.projects', 'landing.libSub')
   const { p, ready } = useProgress()
 
   if (!ready) {
@@ -33,7 +34,7 @@ export default function ProjectsPage() {
               <div style={{ fontSize: 30 }} aria-hidden="true">
                 {lib ? lib.icon : '📦'}
               </div>
-              <h3 style={{ margin: '8px 0 6px' }}>{lesson.title[locale]}</h3>
+              <h2 style={{ margin: '8px 0 6px' }}>{lesson.title[locale]}</h2>
               <p className="muted" style={{ fontSize: 14, margin: '0 0 12px' }}>
                 {lesson.goal[locale]}
               </p>

@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 
 const QUESTIONS = [
@@ -16,6 +16,7 @@ const QUESTIONS = [
 export default function Wizard() {
   const router = useRouter()
   const { t, locale, setLocale } = useI18n()
+  usePageMeta('wizard.title', 'wizard.sub')
   const { actions } = useProgress()
   const [step, setStep] = useState(0)
   const [ans, setAns] = useState({ experience: null, goal: null, time: null, displayMode: null, lang: 'fa' })
