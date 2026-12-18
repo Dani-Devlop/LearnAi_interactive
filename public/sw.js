@@ -1,5 +1,5 @@
 /* Learn AI Interactive - Service Worker (offline-first) */
-const CACHE = 'learnai-v1'
+const CACHE = 'learnai-v2'
 const PYODIDE_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/'
 const PRECACHE = [
   './',
@@ -18,15 +18,30 @@ const PRECACHE = [
   './onboarding/',
   './manifest.webmanifest',
   PYODIDE_BASE + 'pyodide.js',
+  PYODIDE_BASE + 'pyodide.asm.js',
   PYODIDE_BASE + 'pyodide.asm.wasm',
   PYODIDE_BASE + 'python_stdlib.zip'
 ]
+
+// F-10: precache ALL lesson routes + Pyodide core so lessons AND code execution
+// work offline after the first visit. The lesson manifest is generated at build time.
+async function precacheLessons(cache) {
+  try {
+    const res = await fetch(new Request('./lessons-manifest.json', { cache: 'reload' }))
+    if (!res.ok) return
+    const routes = await res.json()
+    if (Array.isArray(routes)) {
+      await Promise.allSettled(routes.map((r) => cache.add(new Request(r, { cache: 'reload' }))))
+    }
+  } catch {}
+}
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
       Promise.allSettled(PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' }))))
+        .then(() => precacheLessons(cache))
     )
   )
 })
