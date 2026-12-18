@@ -38,6 +38,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # BUG-8: a broken build can never deploy — dead links fail the workflow
+      - name: Check internal links
+        run: npm run check-links
+
+      - name: Post-build regression tests
+        run: npm run test:postbuild
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

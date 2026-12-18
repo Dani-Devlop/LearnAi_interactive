@@ -7,7 +7,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prebuild": "node scripts/gen-manifest.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:postbuild": "vitest run tests/postbuild.test.mjs"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.1.6",
@@ -21,6 +25,9 @@
     "three": "^0.169.0"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.0",
+    "playwright": "^1.66.1",
     "vitest": "^2.1.8"
   }
 }
