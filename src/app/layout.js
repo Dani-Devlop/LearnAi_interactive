@@ -1,0 +1,48 @@
+import '../styles/globals.css'
+import { ToastProvider } from '@/components/Toasts'
+import { LocaleProvider } from '@/lib/i18n'
+import { ProgressProvider } from '@/lib/progress'
+import AppChrome from '@/components/AppChrome'
+
+const bp = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
+export const metadata = {
+  title: 'Learn AI Interactive — آموزش تعاملی هوش مصنوعی',
+  description:
+    'Interactive AI & data science learning platform: Python, NumPy, Pandas, Matplotlib. 52 lessons in fa/en/ar, offline-first PWA with gamification.',
+  manifest: bp + '/manifest.webmanifest',
+  icons: {
+    icon: bp + '/icons/favicon-32.png',
+    apple: bp + '/icons/apple-touch-icon.png'
+  }
+}
+
+export const viewport = {
+  themeColor: '#6366f1',
+  width: 'device-width',
+  initialScale: 1
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="fa" dir="rtl" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <ToastProvider>
+          <LocaleProvider>
+            <ProgressProvider>
+              <AppChrome>{children}</AppChrome>
+            </ProgressProvider>
+          </LocaleProvider>
+        </ToastProvider>
+      </body>
+    </html>
+  )
+}
