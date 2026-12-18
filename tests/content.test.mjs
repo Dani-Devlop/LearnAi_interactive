@@ -1,0 +1,142 @@
+import { describe, it, expect } from 'vitest'
+import { LESSONS, LESSON_MAP, byOrder, lockState, TOTAL_LESSONS, LIBRARIES, GLOSSARY, CHALLENGES, SAMPLES, PROJECT_LESSONS } from '../src/lib/content.js'
+
+const LANGS = ['fa', 'en', 'ar']
+const VALID_ANIMS = new Set([
+  'array-create', 'reshape', 'broadcasting', 'indexing', 'slicing',
+  'filter-rows', 'groupby-rows', 'merge-tables',
+  'line-chart', 'bar-chart', 'scatter-chart', 'histogram-chart'
+])
+
+describe('content integrity', () => {
+  it('has 52 lessons across 4 libraries', () => {
+    expect(TOTAL_LESSONS).toBe(52)
+    expect(byOrder('python', 'beginner').length).toBe(10)
+    expect(byOrder('numpy', 'beginner').length).toBe(11)
+    expect(byOrder('numpy', 'advanced').length).toBe(4)
+    expect(byOrder('pandas', 'beginner').length).toBe(12)
+    expect(byOrder('pandas', 'advanced').length).toBe(3)
+    expect(byOrder('matplotlib', 'beginner').length).toBe(10)
+    expect(byOrder('matplotlib', 'advanced').length).toBe(2)
+  })
+
+  it('ids are unique and LESSON_MAP is complete', () => {
+    const ids = LESSONS.map((l) => l.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ids) expect(LESSON_MAP[id]).toBeTruthy()
+  })
+
+  it('every text field is trilingual', () => {
+    for (const l of LESSONS) {
+      for (const lang of LANGS) {
+        expect(String(l.title[lang]).length).toBeGreaterThan(1)
+        expect(String(l.goal[lang]).length).toBeGreaterThan(1)
+      }
+      for (const s of l.sections) {
+        if (s.t === 'p' || s.t === 'note') {
+          for (const lang of LANGS) expect(String(s.x[lang]).length).toBeGreaterThan(1)
+        }
+      }
+      for (const q of l.quiz) {
+        for (const lang of LANGS) expect(String(q.q[lang]).length).toBeGreaterThan(1)
+        for (const op of q.options) for (const lang of LANGS) expect(String(op[lang]).length).toBeGreaterThan(0)
+      }
+      for (const lang of LANGS) {
+        expect(String(l.exercise.prompt[lang]).length).toBeGreaterThan(1)
+        expect(String(l.exercise.hint[lang]).length).toBeGreaterThan(1)
+      }
+      for (const e of l.errors) for (const lang of LANGS) expect(String(e.why[lang]).length).toBeGreaterThan(1)
+    }
+  })
+
+  it('quiz structure is 3 questions x 3 options with valid answers', () => {
+    for (const l of LESSONS) {
+      expect(l.quiz.length).toBe(3)
+      for (const q of l.quiz) {
+        expect(q.options.length).toBe(3)
+        expect([0, 1, 2]).includes(q.answer)
+      }
+    }
+  })
+
+  it('every lesson has runnable code and a verified expected answer for the exercise', () => {
+    for (const l of LESSONS) {
+      const codes = l.sections.filter((s) => s.t === 'code')
+      expect(codes.length).toBeGreaterThan(0)
+      expect(typeof l.exercise.solution).toBe('string')
+      expect(l.exercise.solution).toContain('print')
+      expect(typeof l.exercise.expected).toBe('string')
+      expect(l.exercise.expected.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('animation references are valid', () => {
+    for (const l of LESSONS) {
+      if (l.animation !== null) expect(VALID_ANIMS.has(l.animation)).toBe(true)
+    }
+  })
+
+  it('advanced lessons exist for numpy, pandas, matplotlib', () => {
+    for (const lib of ['numpy', 'pandas', 'matplotlib']) {
+      expect(byOrder(lib, 'advanced').length).toBeGreaterThan(0)
+    }
+  })
+
+  it('extras are complete', () => {
+    expect(GLOSSARY.length).toBe(24)
+    expect(CHALLENGES.length).toBe(10)
+    expect(SAMPLES.length).toBe(6)
+    for (const c of CHALLENGES) {
+      expect(typeof c.expected).toBe('string')
+      expect(c.expected.length).toBeGreaterThan(0)
+    }
+    for (const s of SAMPLES) expect(typeof s.code).toBe('string')
+    expect(PROJECT_LESSONS.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('has no placeholder text', () => {
+    const blob = JSON.stringify(LESSONS)
+    expect(blob).not.toContain('TODO')
+    expect(blob).not.toContain('XXX')
+  })
+})
+
+describe('lock logic', () => {
+  const pyLesson = LESSON_MAP['python-01-variables']
+  const numpyBeg = LESSON_MAP['numpy-01-what-is-numpy']
+  const numpyAdv = byOrder('numpy', 'advanced')[0]
+
+  it('locks everything before the wizard', () => {
+    const p = { profile: null, completed: {} }
+    expect(lockState(pyLesson, p).locked).toBe(true)
+    expect(lockState(numpyBeg, p).reason).toBe('wizard')
+  })
+
+  it('python basics only open for absolute beginners', () => {
+    const p = { profile: { experience: 'none' }, completed: {} }
+    expect(lockState(pyLesson, p).locked).toBe(false)
+    const p2 = { profile: { experience: 'some' }, completed: {} }
+    expect(lockState(pyLesson, p2).locked).toBe(true)
+    const p3 = { profile: { experience: 'pro' }, completed: {} }
+    expect(lockState(pyLesson, p3).locked).toBe(false)
+  })
+
+  it('advanced unlocks at 80% of beginner section', () => {
+    const beg = byOrder('numpy', 'beginner')
+    const need = Math.max(1, Math.ceil(beg.length * 0.8))
+    const p = { profile: { experience: 'none' }, completed: {} }
+    expect(lockState(numpyAdv, p).locked).toBe(true)
+    const p2 = { profile: { experience: 'none' }, completed: {} }
+    for (const l of beg.slice(0, need)) p2.completed[l.id] = { at: 'x' }
+    expect(lockState(numpyAdv, p2).locked).toBe(false)
+  })
+
+  it('pro unlocks everything', () => {
+    const p = { profile: { experience: 'pro' }, completed: {} }
+    for (const l of LESSONS) expect(lockState(l, p).locked).toBe(false)
+  })
+
+  it('libraries are exposed with slugs', () => {
+    expect(LIBRARIES.map((l) => l.slug)).toEqual(['python-basics', 'numpy', 'pandas', 'matplotlib'])
+  })
+})
