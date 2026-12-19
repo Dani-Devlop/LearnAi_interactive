@@ -527,6 +527,382 @@ function HistogramChartAnim() {
   )
 }
 
+// ---------- v3 additions (A: 22 animations total; each has a why-caption) ----------
+
+function AxisAnim() {
+  const a = useAnim(3)
+  const cap = {
+    fa: 'axis=0 یعنی در طول ستون‌ها (کاهش سطری)، axis=1 یعنی در طول سطرها (کاهش ستونی)',
+    en: 'axis=0 collapses down the rows (per column), axis=1 collapses across the columns (per row)',
+    ar: 'axis=0 يعني على طول الأعمدة، axis=1 يعني على طول الصفوف'
+  }
+  const { locale } = useI18n()
+  const grid = [
+    [1, 2, 3],
+    [4, 5, 6]
+  ]
+  return (
+    <Shell a={a} maxSteps={3} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        {grid.map((row, r) => (
+          <div key={r} className="anim-row" style={{ justifyContent: 'center' }}>
+            {row.map((v, c) => (
+              <motion.span
+                key={c}
+                className={'cell' + ((a.step === 1 && r === 0) || (a.step === 2 && c === 0) ? ' good' : '')}
+                layout
+              >
+                {v}
+              </motion.span>
+            ))}
+          </div>
+        ))}
+        {a.step === 1 && <div className="chip info" style={{ marginTop: 10, direction: 'ltr' }}>sum(grid, axis=0) → [5, 7, 9]</div>}
+        {a.step === 2 && <div className="chip info" style={{ marginTop: 10, direction: 'ltr' }}>sum(grid, axis=1) → [6, 15]</div>}
+        {a.step === 0 && <div className="chip" style={{ marginTop: 10 }}>arr 2×3</div>}
+      </div>
+    </Shell>
+  )
+}
+
+function BroadcastGridAnim() {
+  const a = useAnim(2)
+  const cap = {
+    fa: '(3,1) + (1,4): هر سطر با ستون‌ها کش می‌آید و نتیجه یک شبکه ۳×۴ می‌شود',
+    en: '(3,1) + (1,4): the column vector stretches across and the row vector down — result is a 3×4 grid',
+    ar: '(3,1) + (1,4): يتمدد المتجه العمودي والأفقي فتصبح النتيجة شبكة 3×4'
+  }
+  const { locale } = useI18n()
+  const col = [10, 20, 30]
+  const row = [1, 2, 3, 4]
+  return (
+    <Shell a={a} maxSteps={2} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        {a.step === 0 && (
+          <div className="anim-row" style={{ justifyContent: 'center' }}>
+            {col.map((v) => (
+              <motion.span key={v} className="cell" layout>{v}</motion.span>
+            ))}
+            <span className="chip">+</span>
+            {row.map((v) => (
+              <motion.span key={v} className="cell warn" layout>{v}</motion.span>
+            ))}
+          </div>
+        )}
+        {a.step >= 1 && (
+          <div>
+            {col.map((cv, r) => (
+              <div key={r} className="anim-row" style={{ justifyContent: 'center' }}>
+                {row.map((rv, c) => (
+                  <motion.span key={c} className="cell good" layout initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: (r * 4 + c) * 0.04 }}>
+                    {cv + rv}
+                  </motion.span>
+                ))}
+              </div>
+            ))}
+            <div className="chip info" style={{ marginTop: 10, direction: 'ltr' }}>shape (3,4)</div>
+          </div>
+        )}
+      </div>
+    </Shell>
+  )
+}
+
+function WhereMaskAnim() {
+  const a = useAnim(2)
+  const cap = {
+    fa: 'np.where(شرط, x, y): هر خانه که شرط درست باشد از x برمی‌دارد، وگرنه از y',
+    en: 'np.where(cond, x, y): cells where the condition is True take the value from x, the rest from y',
+    ar: 'np.where(cond, x, y): الخلايا الصحيحة تأخذ من x والباقي من y'
+  }
+  const { locale } = useI18n()
+  const vals = [3, 12, 7, 20]
+  return (
+    <Shell a={a} maxSteps={2} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        <div className="anim-row" style={{ justifyContent: 'center' }}>
+          {vals.map((v, i) => (
+            <motion.span key={i} className={'cell' + (a.step >= 1 && v > 8 ? ' warn' : '')} layout>{v}</motion.span>
+          ))}
+        </div>
+        {a.step >= 1 && <div className="chip info" style={{ marginTop: 8, direction: 'ltr' }}>mask = [F, T, F, T]</div>}
+        {a.step === 2 && (
+          <div className="anim-row" style={{ justifyContent: 'center', marginTop: 10 }}>
+            <span className="chip">np.where(mask, vals, -1) →</span>
+            {vals.map((v, i) => (
+              <motion.span key={i} className={'cell ' + (v > 8 ? 'good' : '')} initial={{ scale: 0.6 }} animate={{ scale: 1 }}>
+                {v > 8 ? v : -1}
+              </motion.span>
+            ))}
+          </div>
+        )}
+      </div>
+    </Shell>
+  )
+}
+
+function ConcatStackAnim() {
+  const a = useAnim(2)
+  const cap = {
+    fa: 'concatenate با axis=0 بلوک‌ها را روی هم می‌چسباند (vstack) و با axis=1 کنار هم (hstack)',
+    en: 'concatenate with axis=0 stacks blocks vertically (vstack); axis=1 joins them side by side (hstack)',
+    ar: 'concatenate مع axis=0 يكدس الكتل عمودياً، ومع axis=1 يضعها جنباً إلى جنب'
+  }
+  const { locale } = useI18n()
+  const A = [1, 2]
+  const B = [3, 4]
+  return (
+    <Shell a={a} maxSteps={2} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        <div className="anim-row" style={{ justifyContent: 'center' }}>
+          {A.map((v) => <span key={v} className="cell">{v}</span>)}
+          {B.map((v) => <span key={v} className="cell warn">{v}</span>)}
+        </div>
+        {a.step === 1 && (
+          <div style={{ marginTop: 10 }}>
+            {A.map((v, i) => (
+              <div key={i} className="anim-row" style={{ justifyContent: 'center' }}>
+                <motion.span className="cell good" layout>{v}</motion.span>
+                <motion.span className="cell good" layout>{B[i]}</motion.span>
+              </div>
+            ))}
+            <div className="chip info" style={{ marginTop: 8, direction: 'ltr' }}>concat axis=0 → shape (2,2)</div>
+          </div>
+        )}
+        {a.step === 2 && (
+          <div style={{ marginTop: 10 }}>
+            <div className="anim-row" style={{ justifyContent: 'center' }}>
+              {[...A, ...B].map((v, i) => (
+                <motion.span key={i} className="cell good" layout>{v}</motion.span>
+              ))}
+            </div>
+            <div className="chip info" style={{ marginTop: 8, direction: 'ltr' }}>concat axis=1 → shape (1,4)</div>
+          </div>
+        )}
+      </div>
+    </Shell>
+  )
+}
+
+function GroupbyTransformAnim() {
+  const a = useAnim(3)
+  const cap = {
+    fa: 'groupby+transform: میانگین هر گروه به همهٔ ردیف‌های همان گروه برمی‌گردد؛ تعداد ردیف‌ها ثابت می‌ماند',
+    en: 'groupby + transform: each group mean is written back to every row of that group; row count stays the same',
+    ar: 'groupby + transform: يُعاد متوسط كل مجموعة إلى كل صف من صفوفها وعدد الصفوف لا يتغير'
+  }
+  const { locale } = useI18n()
+  const rows = [
+    ['A', 10],
+    ['A', 20],
+    ['B', 30],
+    ['B', 50]
+  ]
+  return (
+    <Shell a={a} maxSteps={3} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        {rows.map(([g, v], i) => (
+          <div key={i} className="anim-row" style={{ justifyContent: 'center' }}>
+            <span className={'cell ' + (g === 'A' ? '' : 'warn')}>{g}</span>
+            <span className="cell">{v}</span>
+            {a.step === 1 && <span className="chip">{g === 'A' ? 'A mean 15' : 'B mean 40'}</span>}
+            {a.step === 2 && (
+              <motion.span className="cell good" initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ delay: i * 0.1 }}>
+                {g === 'A' ? 15 : 40}
+              </motion.span>
+            )}
+          </div>
+        ))}
+        {a.step === 2 && <div className="chip info" style={{ marginTop: 8, direction: 'ltr' }}>4 rows in → 4 rows out</div>}
+      </div>
+    </Shell>
+  )
+}
+
+function PivotMeltAnim() {
+  const a = useAnim(3)
+  const cap = {
+    fa: 'pivot: ردیف‌های بلند را به جدول عریض می‌چیند؛ melt برعکس، جدول عریض را ذوب می‌کند و بلند می‌سازد',
+    en: 'pivot: folds long rows into a wide table; melt does the reverse and melts wide back to long',
+    ar: 'pivot: يطوي الصفوف الطويلة إلى جدول عريض؛ وmelt يفعل العكس'
+  }
+  const { locale } = useI18n()
+  const long = [
+    ['Jan', 'rev', 100],
+    ['Jan', 'cost', 60],
+    ['Feb', 'rev', 120],
+    ['Feb', 'cost', 70]
+  ]
+  return (
+    <Shell a={a} maxSteps={3} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        {a.step < 2 && (
+          <div>
+            {long.map(([m, k, v], i) => (
+              <div key={i} className="anim-row" style={{ justifyContent: 'center' }}>
+                <span className="cell">{m}</span>
+                <span className="cell warn">{k}</span>
+                <span className="cell">{v}</span>
+              </div>
+            ))}
+            <div className="chip" style={{ marginTop: 8 }}>long: 4 rows</div>
+          </div>
+        )}
+        {a.step === 2 && (
+          <div>
+            <div className="anim-row" style={{ justifyContent: 'center' }}>
+              <span className="cell good"></span>
+              <span className="cell good">rev</span>
+              <span className="cell good">cost</span>
+            </div>
+            {[['Jan', 100, 60], ['Feb', 120, 70]].map(([m, rev, cost], i) => (
+              <div key={i} className="anim-row" style={{ justifyContent: 'center' }}>
+                <span className="cell good">{m}</span>
+                <motion.span className="cell good" initial={{ scale: 0.6 }} animate={{ scale: 1 }}>{rev}</motion.span>
+                <motion.span className="cell good" initial={{ scale: 0.6 }} animate={{ scale: 1 }}>{cost}</motion.span>
+              </div>
+            ))}
+            <div className="chip info" style={{ marginTop: 8 }}>pivot → wide: 2 rows</div>
+          </div>
+        )}
+        {a.step === 3 && (
+          <div className="chip info" style={{ marginTop: 10, direction: 'ltr' }}>melt(wide) → back to long, id_vars=[month]</div>
+        )}
+      </div>
+    </Shell>
+  )
+}
+
+function ResampleRollingAnim() {
+  const a = useAnim(4)
+  const cap = {
+    fa: 'rolling(2).mean(): پنجرهٔ لغزان دو روزه روی سری زمانی حرکت می‌کند و میانگین می‌گیرد',
+    en: 'rolling(2).mean(): a 2-day sliding window moves along the time series and takes the mean',
+    ar: 'rolling(2).mean(): نافذة منزلقة طولها 2 تتحرك على السلسلة الزمنية وتأخذ المتوسط'
+  }
+  const { locale } = useI18n()
+  const series = [10, 20, 30, 40]
+  return (
+    <Shell a={a} maxSteps={4} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        <div className="anim-row" style={{ justifyContent: 'center' }}>
+          {series.map((v, i) => (
+            <motion.span
+              key={i}
+              className={'cell ' + (a.step > 0 && i < a.step ? 'good' : '')}
+              layout
+            >
+              {v}
+            </motion.span>
+          ))}
+        </div>
+        <div style={{ marginTop: 10 }}>
+          {a.step === 0 && <div className="chip">raw series</div>}
+          {a.step === 1 && (
+            <div className="chip info" style={{ direction: 'ltr' }}>
+              window [10] → rolling needs 2 points
+            </div>
+          )}
+          {a.step >= 2 && (
+            <div className="chip info" style={{ direction: 'ltr' }}>
+              window [{series[a.step - 2]}, {series[a.step - 1]}] → mean {(series[a.step - 2] + series[a.step - 1]) / 2}
+            </div>
+          )}
+          {a.step === 4 && <div className="chip info" style={{ marginTop: 6, direction: 'ltr' }}>[–, 15, 25, 35]</div>}
+        </div>
+      </div>
+    </Shell>
+  )
+}
+
+function StrAccessorAnim() {
+  const a = useAnim(2)
+  const cap = {
+    fa: 'str.upper(): برای هر رشتهٔ ستون یک عمل جدا اجرا می‌شود، بدون حلقهٔ دستی',
+    en: 'str.upper(): the operation runs on every string of the column — no hand-written loop',
+    ar: 'str.upper(): تُطبق العملية على كل نص في العمود دون حلقة يدوية'
+  }
+  const { locale } = useI18n()
+  const words = ['ali', 'sara', 'omid']
+  return (
+    <Shell a={a} maxSteps={2} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        {words.map((w, i) => (
+          <div key={i} className="anim-row" style={{ justifyContent: 'center' }}>
+            <motion.span className="cell" layout>{a.step === 0 ? w : w.toUpperCase()}</motion.span>
+          </div>
+        ))}
+        {a.step === 1 && <div className="chip info" style={{ marginTop: 8, direction: 'ltr' }}>df['name'].str.upper()</div>}
+      </div>
+    </Shell>
+  )
+}
+
+function GridspecAnim() {
+  const a = useAnim(3)
+  const cap = {
+    fa: 'gridspec: صفحه را شبکه می‌کند؛ هر نمودار می‌تواند یک یا چند خانه را بگیرد',
+    en: 'gridspec: the figure becomes a grid; each axes can span one or several cells',
+    ar: 'gridspec: يصبح الشكل شبكة ويمكن لكل محور أن يشغل خلية أو أكثر'
+  }
+  const { locale } = useI18n()
+  const cells = [
+    { r: 0, c: 0, s: 3 },
+    { r: 1, c: 0, s: 2 },
+    { r: 1, c: 2, s: 1 }
+  ]
+  return (
+    <Shell a={a} maxSteps={3} caption={cap[locale] || cap.en}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 64px)', gridTemplateRows: 'repeat(2, 56px)', gap: 6, justifyContent: 'center', direction: 'ltr' }}>
+        {cells.map((cell, i) => (
+          <motion.div
+            key={i}
+            className={'cell good'}
+            style={{ gridColumn: `${cell.c + 1} / span ${cell.s}` }}
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: a.step > i ? 1 : 0.15, scale: a.step > i ? 1 : 0.85 }}
+          >
+            ax{i + 1}
+          </motion.div>
+        ))}
+      </div>
+    </Shell>
+  )
+}
+
+function ColormapAnim() {
+  const a = useAnim(3)
+  const cap = {
+    fa: 'cmap: هر عدد به یک رنگ روی طیف نگاشت می‌شود؛ کم → آبی، زیاد → زرد',
+    en: 'cmap: every number maps to a color on the gradient — low → blue, high → yellow',
+    ar: 'cmap: كل رقم يقابل لوناً على التدرج — المنخفض أزرق والمرتفع أصفر'
+  }
+  const { locale } = useI18n()
+  const vals = [2, 5, 8]
+  const colors = ['#3b82f6', '#a78bfa', '#fbbf24']
+  return (
+    <Shell a={a} maxSteps={3} caption={cap[locale] || cap.en}>
+      <div style={{ direction: 'ltr', display: 'inline-block' }}>
+        <div className="anim-row" style={{ justifyContent: 'center' }}>
+          {vals.map((v, i) => (
+            <motion.span
+              key={i}
+              className="cell"
+              style={{ background: a.step > i ? colors[i] : undefined }}
+              animate={{ backgroundColor: a.step > i ? colors[i] : '#1e293b' }}
+            >
+              {v}
+            </motion.span>
+          ))}
+        </div>
+        {a.step === 3 && (
+          <div className="chip info" style={{ marginTop: 8, direction: 'ltr' }}>cmap='viridis' → plt.scatter(x, y, c=vals, cmap=...)</div>
+        )}
+      </div>
+    </Shell>
+  )
+}
+
 const ANIM_MAP = {
   'array-create': ArrayCreateAnim,
   reshape: ReshapeAnim,
@@ -539,7 +915,17 @@ const ANIM_MAP = {
   'line-chart': LineChartAnim,
   'bar-chart': BarChartAnim,
   'scatter-chart': ScatterChartAnim,
-  'histogram-chart': HistogramChartAnim
+  'histogram-chart': HistogramChartAnim,
+  axis: AxisAnim,
+  'broadcast-grid': BroadcastGridAnim,
+  'where-mask': WhereMaskAnim,
+  'concat-stack': ConcatStackAnim,
+  'groupby-transform': GroupbyTransformAnim,
+  'pivot-melt': PivotMeltAnim,
+  'resample-rolling': ResampleRollingAnim,
+  'str-accessor': StrAccessorAnim,
+  gridspec: GridspecAnim,
+  colormap: ColormapAnim
 }
 
 export default function AnimationPlayer({ id, compact = false }) {

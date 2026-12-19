@@ -81,9 +81,9 @@ describe('navigation hrefs resolve to real routes (BUG-8)', () => {
     expect(existsSync(path.join(root, 'src/app/learn/page.js'))).toBe(true)
   })
 
-  it('sidebar lesson tree covers all 52 lessons via content library', async () => {
+  it('sidebar lesson tree covers all lessons via content library', async () => {
     const { LESSONS } = await import(path.join(root, 'src/lib/content.js'))
-    expect(LESSONS.length).toBe(52)
+    expect(LESSONS.length).toBeGreaterThanOrEqual(52)
   })
 
   it('beginner lessons of numpy/pandas/matplotlib are never locked (BUG-4)', async () => {

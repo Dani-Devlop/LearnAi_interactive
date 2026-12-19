@@ -32,12 +32,16 @@ function matchesQuery(lesson, q) {
   if (!q) return true
   const s = q.trim().toLowerCase()
   if (!s) return true
-  return (
-    lesson.title.fa.toLowerCase().includes(s) ||
-    lesson.title.en.toLowerCase().includes(s) ||
-    lesson.title.ar.toLowerCase().includes(s) ||
-    lesson.id.toLowerCase().includes(s)
-  )
+  // search across fa/en plus any other locale title (fallback proxies make
+  // all 10 codes readable, so scan every string value we can get)
+  const titles = new Set()
+  for (const k of ['fa', 'en', 'ar', 'ckb', 'ur', 'tr', 'es', 'fr', 'de', 'ru']) {
+    const v = lesson.title[k]
+    if (typeof v === 'string' && v) titles.add(v.toLowerCase())
+  }
+  titles.add(lesson.id.toLowerCase())
+  for (const tv of titles) if (tv.includes(s)) return true
+  return false
 }
 
 export default function Sidebar({ open, collapsed, onToggle, onClose }) {

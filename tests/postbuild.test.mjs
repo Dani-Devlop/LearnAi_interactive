@@ -47,18 +47,19 @@ describe.skipIf(!hasOut)('post-build checks', () => {
     }
   })
 
-  it('all 52 lesson pages exported', async () => {
+  it('all lesson pages exported', async () => {
     const { LESSONS } = await import(path.join(root, 'src/lib/content.js'))
     const missing = LESSONS.filter((l) => !mustExist('lesson/' + l.id + '/index.html'))
     expect(missing.map((l) => l.id)).toEqual([])
   })
 
-  it('lessons-manifest.json for SW precache exists with 52 lessons', () => {
+  it('lessons-manifest.json for SW precache exists with all lessons', async () => {
     const mf = mustExist('lessons-manifest.json')
     expect(mf).toBe(true)
     if (mf) {
       const list = JSON.parse(readFileSync(path.join(OUT, 'lessons-manifest.json'), 'utf8'))
-      expect(list.filter((r) => r.startsWith('./lesson/')).length).toBe(52)
+      const { LESSONS } = await import(path.join(root, 'src/lib/content.js'))
+      expect(list.filter((r) => r.startsWith('./lesson/')).length).toBe(LESSONS.length)
     }
   })
 })

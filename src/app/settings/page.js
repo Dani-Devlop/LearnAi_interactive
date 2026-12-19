@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { useI18n, usePageMeta } from '@/lib/i18n'
+import { useI18n, usePageMeta, LOCALES } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 import { useToasts } from '@/components/Toasts'
 
@@ -73,15 +73,18 @@ export default function SettingsPage() {
         <h2 style={{ marginTop: 0 }}>🎨 {t('settings.appearance')}</h2>
 
         <p className="muted" style={{ marginBottom: 6, fontSize: 14 }}>{t('common.language')}</p>
-        <Seg
-          value={locale}
-          options={[
-            ['fa', 'فارسی'],
-            ['en', 'English'],
-            ['ar', 'العربية']
-          ]}
-          onChange={setLocale}
-        />
+        <div className="seg seg-wrap">
+          {LOCALES.map((l) => (
+            <button key={l.code} className={locale === l.code ? 'active' : ''} onClick={() => setLocale(l.code)} aria-pressed={locale === l.code}>
+              {l.flag} {l.native}
+            </button>
+          ))}
+        </div>
+
+        <p className="muted" style={{ margin: '16px 0 6px', fontSize: 14 }}>{t('wizard.reopen')}</p>
+        <button className="btn btn-sm" style={{ minHeight: 44 }} onClick={() => (window.location.href = (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/onboarding')}>
+          🧭 {t('wizard.reopen')}
+        </button>
 
         <p className="muted" style={{ margin: '16px 0 6px', fontSize: 14 }}>{t('settings.themeTitle')}</p>
         <Seg

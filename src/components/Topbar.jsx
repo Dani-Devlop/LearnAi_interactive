@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, LOCALES } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 
 const TITLE_MAP = [
@@ -34,9 +34,76 @@ function useOnline() {
   return online
 }
 
+/**
+ * D: 10-locale switcher (native names, grouped RTL/LTR by order), plus the
+ * A-1 wizard reopen button so onboarding can be re-run from the topbar.
+ */
+function LocaleSwitcher() {
+  const { t, locale, setLocale } = useI18n()
+  const [open, setOpen] = useState(false)
+  const boxRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (e) => {
+      if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false)
+    }
+    const esc = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('click', close)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('click', close)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+
+  const cur = LOCALES.find((l) => l.code === locale) || LOCALES[0]
+
+  return (
+    <div className="locale-switcher" ref={boxRef}>
+      <button
+        className="icon-btn"
+        style={{ minWidth: 48, minHeight: 44, fontWeight: 700, fontSize: 13 }}
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={t('common.language') + ': ' + cur.native}
+        title={cur.native}
+      >
+        {cur.flag}
+      </button>
+      {open && (
+        <div className="locale-menu" role="listbox" aria-label={t('common.language')}>
+          {LOCALES.map((l) => (
+            <button
+              key={l.code}
+              role="option"
+              aria-selected={l.code === locale}
+              className={'locale-item' + (l.code === locale ? ' active' : '')}
+              style={{ minHeight: 44, direction: l.dir }}
+              onClick={() => {
+                setLocale(l.code)
+                setOpen(false)
+              }}
+            >
+              <span aria-hidden="true">{l.flag}</span>
+              <span style={{ flex: 1, textAlign: 'start' }}>{l.native}</span>
+              <span className={'chip ' + (l.dir === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 10.5, padding: '1px 7px' }}>
+                {l.dir.toUpperCase()}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function Topbar({ onMenu }) {
   const pathname = usePathname()
-  const { t, locale, setLocale } = useI18n()
+  const { t } = useI18n()
   const { p, level, ready, actions } = useProgress()
   const online = useOnline()
 
@@ -76,18 +143,18 @@ export default function Topbar({ onMenu }) {
         </>
       )}
 
-      <div className="seg" role="group" aria-label={t('common.language')}>
-        {['fa', 'en', 'ar'].map((l) => (
-          <button
-            key={l}
-            className={locale === l ? 'active' : ''}
-            onClick={() => setLocale(l)}
-            aria-pressed={locale === l}
-          >
-            {l === 'fa' ? 'فا' : l === 'en' ? 'EN' : 'ع'}
-          </button>
-        ))}
-      </div>
+      {/* A-1: reopen the onboarding wizard from the topbar */}
+      <button
+        className="icon-btn"
+        onClick={() => (window.location.href = (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/onboarding')}
+        aria-label={t('wizard.reopen')}
+        title={t('wizard.reopen')}
+        style={{ minHeight: 44, minWidth: 44 }}
+      >
+        🧭
+      </button>
+
+      <LocaleSwitcher />
 
       <button className="icon-btn" onClick={toggleTheme} aria-label={t('common.theme')} title={t('common.theme')}>
         {resolvedTheme === 'dark' ? '☀️' : '🌙'}

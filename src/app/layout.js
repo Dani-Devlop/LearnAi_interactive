@@ -3,14 +3,14 @@ import { ToastProvider } from '@/components/Toasts'
 import { LocaleProvider } from '@/lib/i18n'
 import { ProgressProvider } from '@/lib/progress'
 import AppChrome from '@/components/AppChrome'
+import { TOTAL_LESSONS } from '@/lib/content'
 
 const bp = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata = {
   metadataBase: new URL('https://dani-devlop.github.io' + bp + '/'),
   title: 'Learn AI Interactive — آموزش تعاملی هوش مصنوعی',
-  description:
-    'Interactive AI & data science learning platform: Python, NumPy, Pandas, Matplotlib. 52 lessons in fa/en/ar, offline-first PWA with gamification.',
+  description: `Interactive AI & data science learning platform: Python, NumPy, Pandas, Matplotlib. ${TOTAL_LESSONS} lessons in 10 languages (fa/en/ar/ckb/ur/tr/es/fr/de/ru), offline-first PWA with gamification.`,
   manifest: bp + '/manifest.webmanifest',
   icons: {
     icon: bp + '/icons/favicon-32.png',
@@ -18,8 +18,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Learn AI Interactive',
-    description:
-      'Interactive AI & data science learning platform: Python, NumPy, Pandas, Matplotlib — 52 lessons in fa/en/ar, offline-first PWA.',
+    description: `Interactive AI & data science learning platform: Python, NumPy, Pandas, Matplotlib — ${TOTAL_LESSONS} lessons in 10 languages, offline-first PWA.`,
     url: 'https://dani-devlop.github.io' + bp + '/',
     siteName: 'Learn AI Interactive',
     // F-12: absolute URL — resolved relative URLs were double-prefixing the basePath
@@ -46,7 +45,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;500;700;800;900&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap"
           rel="stylesheet"
         />
       </head>

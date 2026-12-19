@@ -2,13 +2,59 @@ import { LESSONS as PY } from '../content/lessons-python.mjs'
 import { LESSONS as NP } from '../content/lessons-numpy.mjs'
 import { LESSONS as PD } from '../content/lessons-pandas.mjs'
 import { LESSONS as MP } from '../content/lessons-matplotlib.mjs'
-import { GLOSSARY } from '../content/glossary.mjs'
-import { CHALLENGES } from '../content/challenges.mjs'
-import { SAMPLES } from '../content/samples.mjs'
+import { GLOSSARY as GLOSSARY_RAW } from '../content/glossary.mjs'
+import { CHALLENGES as CHALLENGES_RAW } from '../content/challenges.mjs'
+import { SAMPLES as SAMPLES_RAW } from '../content/samples.mjs'
 
-export { GLOSSARY, CHALLENGES, SAMPLES }
+/**
+ * D: locale fallback for localized content fields.
+ * Every localized dict inside lesson/challenge/glossary objects is wrapped in
+ * a Proxy so that `obj[locale]` works for ALL 10 locales: if the exact locale
+ * key is missing it falls back to en, then fa. Components keep using
+ * `lesson.title[locale]` unchanged.
+ */
+const LOC_KEYS = new Set(['fa', 'en', 'ar', 'ckb', 'ur', 'tr', 'es', 'fr', 'de', 'ru'])
+const wrapped = new WeakMap()
 
-export const LESSONS = [...PY, ...NP, ...PD, ...MP]
+function wrapLocalized(obj) {
+  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return obj
+  const keys = Object.keys(obj)
+  const isLocalized =
+    keys.length > 0 && keys.every((k) => LOC_KEYS.has(k)) && ('en' in obj || 'fa' in obj)
+  if (!isLocalized) return obj
+  if (wrapped.has(obj)) return wrapped.get(obj)
+  const proxy = new Proxy(obj, {
+    get(target, prop, receiver) {
+      if (prop in target) return Reflect.get(target, prop, receiver)
+      if (typeof prop === 'string' && LOC_KEYS.has(prop)) {
+        return Reflect.get(target, 'en', receiver) ?? Reflect.get(target, 'fa', receiver)
+      }
+      return undefined
+    },
+    has(target, prop) {
+      if (prop in target) return true
+      return typeof prop === 'string' && LOC_KEYS.has(prop)
+    }
+  })
+  wrapped.set(obj, proxy)
+  return proxy
+}
+
+function deepWrap(node, depth = 0) {
+  if (node === null || typeof node !== 'object' || depth > 6) return node
+  if (Array.isArray(node)) return node.map((x) => deepWrap(x, depth + 1))
+  const wrappedNode = wrapLocalized(node)
+  if (wrappedNode !== node) return wrappedNode // localized dict: stop descending
+  for (const k of Object.keys(node)) node[k] = deepWrap(node[k], depth + 1)
+  return node
+}
+
+export const GLOSSARY = deepWrap(GLOSSARY_RAW)
+export const CHALLENGES = deepWrap(CHALLENGES_RAW)
+export const SAMPLES = deepWrap(SAMPLES_RAW)
+
+const RAW_LESSONS = [...PY, ...NP, ...PD, ...MP]
+export const LESSONS = deepWrap(RAW_LESSONS)
 export const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]))
 
 export const LIBRARIES = [
@@ -82,15 +128,25 @@ export const ANIMATIONS = [
   { id: 'array-create', lib: 'numpy' },
   { id: 'reshape', lib: 'numpy' },
   { id: 'broadcasting', lib: 'numpy' },
+  { id: 'broadcast-grid', lib: 'numpy' },
   { id: 'indexing', lib: 'numpy' },
   { id: 'slicing', lib: 'numpy' },
+  { id: 'axis', lib: 'numpy' },
+  { id: 'where-mask', lib: 'numpy' },
+  { id: 'concat-stack', lib: 'numpy' },
   { id: 'filter-rows', lib: 'pandas' },
   { id: 'groupby-rows', lib: 'pandas' },
+  { id: 'groupby-transform', lib: 'pandas' },
   { id: 'merge-tables', lib: 'pandas' },
+  { id: 'pivot-melt', lib: 'pandas' },
+  { id: 'resample-rolling', lib: 'pandas' },
+  { id: 'str-accessor', lib: 'pandas' },
   { id: 'line-chart', lib: 'matplotlib' },
   { id: 'bar-chart', lib: 'matplotlib' },
   { id: 'scatter-chart', lib: 'matplotlib' },
-  { id: 'histogram-chart', lib: 'matplotlib' }
+  { id: 'histogram-chart', lib: 'matplotlib' },
+  { id: 'gridspec', lib: 'matplotlib' },
+  { id: 'colormap', lib: 'matplotlib' }
 ]
 
 export const PROJECT_LESSONS = LESSONS.filter((l) => /project/.test(l.id))

@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
-import { ConfettiLayer, CursorDot, InstallPrompt } from './Misc'
+import { ConfettiLayer, InstallPrompt } from './Misc'
 import { useI18n } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 
@@ -29,10 +29,31 @@ export function activeForNav(pathname, href) {
 
 export default function AppChrome({ children }) {
   const pathname = usePathname()
+  const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
   const { p } = useProgress()
   const { t } = useI18n()
+
+  /**
+   * A-1: first visit to ANY route redirects to /onboarding (client guard).
+   * localStorage flag `onboarding.v3` marks completed onboarding; the original
+   * path is preserved in ?next= so the wizard can return the user where they
+   * were heading. The guard is skipped on /onboarding itself and until the
+   * first client render (avoids SSR mismatch).
+   */
+  const [guardReady, setGuardReady] = useState(false)
+  useEffect(() => {
+    let onboarded = null
+    try {
+      onboarded = localStorage.getItem('onboarding.v3')
+    } catch {}
+    setGuardReady(true)
+    if (!onboarded && pathname !== '/onboarding') {
+      router.replace('/onboarding?next=' + encodeURIComponent(pathname || '/'))
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     try {
@@ -101,7 +122,6 @@ export default function AppChrome({ children }) {
         ))}
       </nav>
       <ConfettiLayer />
-      <CursorDot />
       <InstallPrompt />
     </div>
   )

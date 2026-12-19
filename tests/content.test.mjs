@@ -2,22 +2,26 @@ import { describe, it, expect } from 'vitest'
 import { LESSONS, LESSON_MAP, byOrder, lockState, TOTAL_LESSONS, LIBRARIES, GLOSSARY, CHALLENGES, SAMPLES, PROJECT_LESSONS } from '../src/lib/content.js'
 
 const LANGS = ['fa', 'en', 'ar']
+const ALL_LOCALES = ['fa', 'en', 'ar', 'ckb', 'ur', 'tr', 'es', 'fr', 'de', 'ru']
 const VALID_ANIMS = new Set([
-  'array-create', 'reshape', 'broadcasting', 'indexing', 'slicing',
-  'filter-rows', 'groupby-rows', 'merge-tables',
-  'line-chart', 'bar-chart', 'scatter-chart', 'histogram-chart'
+  'array-create', 'reshape', 'broadcasting', 'broadcast-grid', 'indexing', 'slicing', 'axis', 'where-mask', 'concat-stack',
+  'filter-rows', 'groupby-rows', 'groupby-transform', 'merge-tables', 'pivot-melt', 'resample-rolling', 'str-accessor',
+  'line-chart', 'bar-chart', 'scatter-chart', 'histogram-chart', 'gridspec', 'colormap'
 ])
 
 describe('content integrity', () => {
-  it('has 52 lessons across 4 libraries', () => {
-    expect(TOTAL_LESSONS).toBe(52)
-    expect(byOrder('python', 'beginner').length).toBe(10)
-    expect(byOrder('numpy', 'beginner').length).toBe(11)
-    expect(byOrder('numpy', 'advanced').length).toBe(4)
-    expect(byOrder('pandas', 'beginner').length).toBe(12)
-    expect(byOrder('pandas', 'advanced').length).toBe(3)
-    expect(byOrder('matplotlib', 'beginner').length).toBe(10)
-    expect(byOrder('matplotlib', 'advanced').length).toBe(2)
+  // v3: counts grow with the curriculum — assert structure invariants and a
+  // floor (the original 52) instead of exact totals.
+  it('has >= 52 lessons across 4 libraries and every library has 2 sections', () => {
+    expect(TOTAL_LESSONS).toBeGreaterThanOrEqual(52)
+    for (const lib of ['python', 'numpy', 'pandas', 'matplotlib']) {
+      expect(byOrder(lib, 'beginner').length).toBeGreaterThanOrEqual(10)
+      if (lib !== 'python') expect(byOrder(lib, 'advanced').length).toBeGreaterThanOrEqual(2)
+      for (const l of byOrder(lib, 'beginner')) expect(l.library).toBe(lib)
+    }
+    expect(TOTAL_LESSONS).toBe(
+      LESSONS.length
+    )
   })
 
   it('ids are unique and LESSON_MAP is complete', () => {
@@ -83,9 +87,9 @@ describe('content integrity', () => {
   })
 
   it('extras are complete', () => {
-    expect(GLOSSARY.length).toBe(24)
-    expect(CHALLENGES.length).toBe(10)
-    expect(SAMPLES.length).toBe(6)
+    expect(GLOSSARY.length).toBeGreaterThanOrEqual(24)
+    expect(CHALLENGES.length).toBeGreaterThanOrEqual(10)
+    expect(SAMPLES.length).toBeGreaterThanOrEqual(6)
     for (const c of CHALLENGES) {
       expect(typeof c.expected).toBe('string')
       expect(c.expected.length).toBeGreaterThan(0)
@@ -98,6 +102,20 @@ describe('content integrity', () => {
     const blob = JSON.stringify(LESSONS)
     expect(blob).not.toContain('TODO')
     expect(blob).not.toContain('XXX')
+  })
+
+  it('locale fallback proxies resolve every locale for localized dicts (v3 D)', () => {
+    for (const l of LESSONS) {
+      for (const lang of ALL_LOCALES) {
+        expect(String(l.title[lang]).length, l.id + ' title[' + lang + ']').toBeGreaterThan(1)
+      }
+    }
+  })
+
+  it('docs links, when present, are valid https URLs', () => {
+    for (const l of LESSONS) {
+      if (l.docs) expect(l.docs).toMatch(/^https:\/\//)
+    }
   })
 })
 

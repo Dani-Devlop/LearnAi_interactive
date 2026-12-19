@@ -4,8 +4,8 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useI18n, usePageMeta } from '@/lib/i18n'
-import { TOTAL_LESSONS, ANIMATIONS } from '@/lib/content'
+import { useI18n, usePageMeta, LOCALES } from '@/lib/i18n'
+import { TOTAL_LESSONS, ANIMATIONS, LIBRARIES, lessonsOf } from '@/lib/content'
 
 // three.js is heavy — lazy-load the 3D hero so it never blocks first paint
 const Hero3D = dynamic(() => import('@/components/Hero3D'), {
@@ -36,11 +36,12 @@ export default function Landing() {
     ['featAgesT', 'featAgesD', '🧑‍🤝‍🧑']
   ]
 
-  const libs = [
-    { slug: 'numpy', icon: '🔢', n: 15, d: 'Arrays, broadcasting, vectorization, Monte-Carlo' },
-    { slug: 'pandas', icon: '🐼', n: 15, d: 'DataFrames, groupby, merge, pivot, real projects' },
-    { slug: 'matplotlib', icon: '📈', n: 12, d: 'Line, bar, scatter, histogram, 3D, dashboard' }
-  ]
+  // A-5: all counts computed from content — never hardcoded
+  const libs = LIBRARIES.map((lib) => ({
+    slug: lib.slug,
+    icon: lib.icon,
+    n: lessonsOf(lib.id).length
+  }))
 
   return (
     <div>
@@ -76,7 +77,7 @@ export default function Landing() {
               <span>{t('landing.statsAnims')}</span>
             </div>
             <div className="hero-stat">
-              <b>3</b>
+              <b>{LOCALES.length}</b>
               <span>{t('landing.statsLangs')}</span>
             </div>
             <div className="hero-stat">
@@ -107,9 +108,9 @@ export default function Landing() {
               <div style={{ fontSize: 34 }} aria-hidden="true">
                 {lib.icon}
               </div>
-              <h2 style={{ margin: '10px 0 6px' }}>{t('nav.' + lib.slug === 'nav.numpy' ? 'nav.numpy' : 'nav.' + lib.slug)}</h2>
+              <h2 style={{ margin: '10px 0 6px' }}>{t('nav.' + lib.slug)}</h2>
               <p className="muted" style={{ fontSize: 14, margin: '0 0 14px' }}>
-                {lib.d}
+                {t('learn.desc_' + (lib.slug === 'python-basics' ? 'python' : lib.slug))}
               </p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className="chip info">
@@ -124,7 +125,7 @@ export default function Landing() {
         </div>
 
         <h2 className="section-title" style={{ textAlign: 'center' }}>
-          🧩 چرا این پلتفرم؟
+          🧩 {t('landing.libSub')}
         </h2>
         <div className="grid3">
           {features.map(([title, desc, icon], i) => (
