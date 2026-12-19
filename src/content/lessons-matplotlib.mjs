@@ -1989,5 +1989,1306 @@ export const LESSONS = [
     }
    }
   ]
+ },
+ {
+  "id": "mpl-13-box-violin",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 13,
+  "minutes": 12,
+  "tags": [
+   "boxplot",
+   "violin",
+   "distribution"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.boxplot.html",
+  "title": {
+   "fa": "نمودار جعبه‌ای و ویولن",
+   "en": "Box and Violin Plots",
+   "ar": "المخطط الصندوقي والكماني"
+  },
+  "goal": {
+   "fa": "در پایان این درس با boxplot چارک‌ها و پرت‌ها را می‌بینی، چارک‌ها را با percentile حساب می‌کنی و با violinplot شکل توزیع را نشان می‌دهی.",
+   "en": "By the end of this lesson you see quartiles and outliers with boxplot, compute quartiles with percentile and show a distribution's shape with violinplot.",
+   "ar": "بنهاية هذا الدرس ترى الرباعيات والقيم الشاذة بـ boxplot، وتحسب الرباعيات بـ percentile، وتُظهر شكل التوزيع بـ violinplot."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "جعبه مثل خلاصهٔ رتبه‌بندی است: خط وسط = میانه، لبه‌های جعبه = چارک ۱ و ۳، و خط‌های بیرونی («سبیل») بازهٔ معمول. نقطه‌های جدا از سبیل، پرت (outlier) هستند — همان داده‌های مشکوک که قبل از تصمیم‌گیری باید بررسی شوند.",
+     "en": "The box is a summary of ranking: the middle line is the median, the box edges are quartiles 1 and 3, and the outer lines ('whiskers') are the usual range. Points beyond the whiskers are outliers — the suspicious data you must investigate before deciding.",
+     "ar": "الصندوق خلاصة الترتيب: الخط الأوسط هو الوسيط، وحافتا الصندوق هما الربعان الأول والثالث، والخطوط الخارجية («الشوارب») هي النطاق المعتاد. والنقاط البعيدة عن الشوارب شاذة — بيانات مشبوهة تفحصها قبل القرار."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "ویولن مثل جعبه است اما به‌جای خلاصه، «پیکر توزیع» را نشان می‌دهد: هرجا پهن‌تر است، داده در آن حوالی بیشتر است. برای گزارش مدیریتی جعبه کافی است؛ برای کشف دو-قله‌ای بودن توزیع، ویولن وضوحش بیشتر است.",
+     "en": "A violin is like a box but instead of a summary it shows the 'body of the distribution': wider means more data around there. For a management report the box is enough; for discovering a two-hump distribution the violin is clearer.",
+     "ar": "الكمان مثل الصندوق لكن بدلاً من الخلاصة يعرض «جسد التوزيع»: حيث يتسع هناك بيانات أكثر. للتقرير الإداري يكفي الصندوق؛ وللعثور على توزيع بقمتين فالكمان أوضح."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimport numpy as np\n\ndata = [12, 15, 11, 18, 22, 20, 17]\nplt.boxplot(data)\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: با percentile(data, [25, 75]) همان لبه‌های جعبه را عددي می‌بینی؛ میانه هم percentile(data, 50) است.",
+     "en": "Tip: percentile(data, [25, 75]) gives the box edges as numbers; the median is percentile(data, 50).",
+     "ar": "نصيحة: تعطيك percentile(data, [25, 75]) حافتي الصندوق أرقاماً؛ والوسيط هو percentile(data, 50)."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ndata = [12, 15, 11, 18, 22, 20, 17]\nprint(len(data))\nprint(np.median(data))\nq1, q3 = np.percentile(data, [25, 75])\nprint(q1, q3)",
+    "out": "7\n17.0\n13.5 19.0"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای نمره‌های [8, 9, 15, 16, 17, 18, 19, 20] میانه و چارک‌ها را چاپ کن و IQR (تفاضل q3 و q1) را حساب کن.",
+    "en": "For the scores [8, 9, 15, 16, 17, 18, 19, 20] print the median and quartiles and compute the IQR (q3 - q1).",
+    "ar": "للدرجات [8, 9, 15, 16, 17, 18, 19, 20] اطبع الوسيط والرباعيات واحسب المدى الربيعي IQR (q3 - q1)."
+   },
+   "starter": "import numpy as np\ns = [8, 9, 15, 16, 17, 18, 19, 20]\nq1, q3 = np.percentile(s, [25, 75])\n# print median, q1, q3 and IQR\n",
+   "hint": {
+    "fa": "سه print: np.median(s)؛ بعد q1 و q3؛ آخرش q3 - q1.",
+    "en": "Three prints: np.median(s); then q1 and q3; finally q3 - q1.",
+    "ar": "ثلاثة مطبعات: np.median(s)؛ ثم q1 و q3؛ وأخيراً q3 - q1."
+   },
+   "solution": "import numpy as np\ns = [8, 9, 15, 16, 17, 18, 19, 20]\nq1, q3 = np.percentile(s, [25, 75])\nprint(np.median(s))\nprint(q1, q3)\nprint(q3 - q1)",
+   "expected": "16.5\n13.5 18.25\n4.75"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "خط وسط جعبه چه چیزی است؟",
+     "en": "What is the middle line of the box?",
+     "ar": "ما هو الخط الأوسط للصندوق؟"
+    },
+    "options": [
+     {
+      "fa": "میانه",
+      "en": "the median",
+      "ar": "الوسيط"
+     },
+     {
+      "fa": "میانگین",
+      "en": "the mean",
+      "ar": "المتوسط"
+     },
+     {
+      "fa": "بیشینه",
+      "en": "the max",
+      "ar": "الأقصى"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "نقطه‌های بیرون از سبیل چه نام دارند؟",
+     "en": "What are the points beyond the whiskers called?",
+     "ar": "ماذا تسمى النقاط خلف الشوارب؟"
+    },
+    "options": [
+     {
+      "fa": "پرت (outlier)",
+      "en": "outliers",
+      "ar": "القيم الشاذة"
+     },
+     {
+      "fa": "میانه",
+      "en": "the median",
+      "ar": "الوسيط"
+     },
+     {
+      "fa": "چارک",
+      "en": "quartiles",
+      "ar": "الرباعيات"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "پهنای ویولن چه معنایی دارد؟",
+     "en": "What does the violin's width mean?",
+     "ar": "ماذا يعني اتساع الكمان؟"
+    },
+    "options": [
+     {
+      "fa": "داده در آن حوالی متراکم‌تر است",
+      "en": "more data concentrates there",
+      "ar": "تتركز بيانات أكثر هناك"
+     },
+     {
+      "fa": "عدد بزرگ‌تر است",
+      "en": "the number is bigger",
+      "ar": "الرقم أكبر"
+     },
+     {
+      "fa": "هیچ معنایی ندارد",
+      "en": "it means nothing",
+      "ar": "لا معنى له"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "plt.boxplot(data) با data خالی",
+    "why": {
+     "fa": "با لیست خالی خطا می‌گیری؛ حداقل یک مقدار لازم است. دادهٔ NaN هم جعبه را می‌شکند — اول پاک‌سازی کن.",
+     "en": "An empty list errors; at least one value is required. NaN data breaks the box too — clean first.",
+     "ar": "القائمة الفارغة ترفع خطأ؛ قيمة واحدة على الأقل لازمة. والبيانات ذات NaN تكسر الصندوق — نظّف أولاً."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-14-errorbar",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 14,
+  "minutes": 12,
+  "tags": [
+   "errorbar",
+   "uncertainty"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.errorbar.html",
+  "title": {
+   "fa": "نمودار خطا: صادق‌باش",
+   "en": "Error Bars: Be Honest",
+   "ar": "أشرطة الخطأ: كن صادقاً"
+  },
+  "goal": {
+   "fa": "در پایان این درس اندازهٔ عدم‌قطعیت را با errorbar رسم می‌کنی، بازهٔ بالا/پایین را با NumPy حساب می‌کنی و می‌فهمی چرا نمودار بی‌خطا گاهی دروغ است.",
+   "en": "By the end of this lesson you draw uncertainty with errorbar, compute upper/lower bounds with NumPy and understand why a chart without errors sometimes lies.",
+   "ar": "بنهاية هذا الدرس ترسم عدم اليقين بـ errorbar، وتحسب الحدين الأعلى والأدنى بـ NumPy، وتفهم لماذا قد يكذب الرسم بلا أشرطة خطأ."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "هر اندازه‌گیری خطا دارد: دماسنج نیم‌درجه خطا، نظرسنجی حاشیهٔ آماری. errorbar روی هر نقطه یک خط عمودی می‌کشد که می‌گوید «مقدار واقعی بین این دو است». نموداری که این بازه را پنهان کند، بیننده را به بیش‌اطمینانی می‌کشاند.",
+     "en": "Every measurement carries error: a thermometer off by half a degree, a survey's statistical margin. errorbar draws a vertical line on each point saying 'the true value lies between these two'. A chart hiding this interval pushes the viewer into overconfidence.",
+     "ar": "كل قياس يتحمل خطأ: ميزان حارة بمقدار نصف درجة، وهامش إحصائي لاستطلاع. ترسم errorbar خطاً عمودياً على كل نقطة تقول «القيمة الحقيقية بين هذين». والرسم الذي يخفي هذا المجال يوهم المشاهد بثقة زائدة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "yerr یک آرایه است به همان طول داده: هر عضو می‌گوید «خطا چقدر». بازهٔ پایین = y - err و بازهٔ بالا = y + err؛ این دو را قبل از رسم حساب کن تا بفهمی نمودار دقیقاً چه می‌کشد. capsize=4 سر خط‌ها را کلاه‌دار می‌کند تا خواناتر شود.",
+     "en": "yerr is an array as long as the data: each member says 'how big is the error'. Lower bound = y - err and upper bound = y + err; compute both before plotting to know exactly what the chart draws. capsize=4 caps the lines for readability.",
+     "ar": "yerr مصفوفة بطول البيانات: كل عضو يقول «كم حجم الخطأ». الحد الأدنى = y - err والأعلى = y + err؛ احسبهما قبل الرسم لتفهم ماذا يرسم تماماً. و capsize=4 تجعل رؤوس الخطوط واضحة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.array([1, 2, 3])\ny = np.array([10, 12, 11])\nerr = np.array([1, 2, 1.5])\nplt.errorbar(x, y, yerr=err, capsize=4)\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: اگر خطا بالا و پایین متفاوت است، yerr را به‌صورت آرایهٔ دو سطری بده: yerr=[err_low, err_high] — برای فاصلهٔ اطمینان نامتقارن عالی است.",
+     "en": "Tip: if the error differs up and down, pass yerr as a two-row array: yerr=[err_low, err_high] — great for asymmetric confidence intervals.",
+     "ar": "نصيحة: إذا اختلف الخطأ أعلى وأسفل فمرر yerr كمصفوفة من صفين: yerr=[err_low, err_high] — ممتازة لفترات الثقة غير المتناظرة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ny = np.array([10, 12, 11])\nerr = np.array([1, 2, 1.5])\nprint(y - err)\nprint(y + err)",
+    "out": "[ 9.  10.   9.5]\n[11.  14.  12.5]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای میانگین‌های [20, 21, 19] با خطاهای [1, 1.5, 2] بازهٔ پایین و بالا را چاپ کن و نمودار errorbar با capsize=3 رسم کن.",
+    "en": "For the means [20, 21, 19] with errors [1, 1.5, 2] print the lower and upper bounds and draw the errorbar chart with capsize=3.",
+    "ar": "للمتوسطات [20, 21, 19] بالأخطاء [1, 1.5, 2] اطبع الحدين الأدنى والأعلى وارسم errorbar بـ capsize=3."
+   },
+   "starter": "import numpy as np\nimport matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\ny = np.array([20, 21, 19])\nerr = np.array([1, 1.5, 2])\n# print lower, upper; then errorbar(x=[1,2,3], y, yerr, capsize=3) + show\n",
+   "hint": {
+    "fa": "print(y - err) و print(y + err) بعد plt.errorbar([1, 2, 3], y, yerr=err, capsize=3) و plt.show().",
+    "en": "print(y - err) and print(y + err) then plt.errorbar([1, 2, 3], y, yerr=err, capsize=3) and plt.show().",
+    "ar": "print(y - err) و print(y + err) ثم plt.errorbar([1, 2, 3], y, yerr=err, capsize=3) و plt.show()."
+   },
+   "solution": "import numpy as np\nimport matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\ny = np.array([20, 21, 19])\nerr = np.array([1, 1.5, 2])\nprint(y - err)\nprint(y + err)\nplt.errorbar([1, 2, 3], y, yerr=err, capsize=3)\nplt.show()",
+   "expected": "[19.  19.5 17. ]\n[21.  22.5 21. ]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "yerr چه چیزی را تعیین می‌کند؟",
+     "en": "What does yerr define?",
+     "ar": "ماذا يحدد yerr؟"
+    },
+    "options": [
+     {
+      "fa": "اندازهٔ عدم‌قطعیت عمودی هر نقطه",
+      "en": "each point's vertical uncertainty",
+      "ar": "حجم عدم اليقين العمودي لكل نقطة"
+     },
+     {
+      "fa": "رنگ خط",
+      "en": "the line color",
+      "ar": "لون الخط"
+     },
+     {
+      "fa": "عنوان نمودار",
+      "en": "the chart title",
+      "ar": "عنوان الرسم"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "بازهٔ بالا چگونه حساب می‌شود؟",
+     "en": "How is the upper bound computed?",
+     "ar": "كيف يحسب الحد الأعلى؟"
+    },
+    "options": [
+     {
+      "fa": "y + err",
+      "en": "y + err",
+      "ar": "y + err"
+     },
+     {
+      "fa": "y - err",
+      "en": "y - err",
+      "ar": "y - err"
+     },
+     {
+      "fa": "y * err",
+      "en": "y * err",
+      "ar": "y * err"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "capsize چه می‌کند؟",
+     "en": "What does capsize do?",
+     "ar": "ماذا يفعل capsize؟"
+    },
+    "options": [
+     {
+      "fa": "سر خط‌های خطا را کلاه‌دار می‌کند",
+      "en": "caps the error bar ends",
+      "ar": "يضع قبعات على رؤوس أشرطة الخطأ"
+     },
+     {
+      "fa": "نمودار را کوچک می‌کند",
+      "en": "shrinks the chart",
+      "ar": "يصغر الرسم"
+     },
+     {
+      "fa": "خطا را صفر می‌کند",
+      "en": "zeroes the error",
+      "ar": "تصفر الخطأ"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "plt.errorbar(x, y, yerr=[1, 2]) وقتی y سه عضو دارد",
+    "why": {
+     "fa": "طول yerr باید با طول y برابر باشد؛ وگرنه ValueError می‌گیری. هر نقطه خطای خودش را دارد.",
+     "en": "yerr's length must match y's; otherwise ValueError. Every point carries its own error.",
+     "ar": "يجب أن يطابق طول yerr طول y؛ وإلا حصلت على ValueError. لكل نقطة خطأها."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-15-imshow-contour",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 15,
+  "minutes": 12,
+  "tags": [
+   "imshow",
+   "contour",
+   "image"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html",
+  "title": {
+   "fa": "تصویر و خطوط تراز",
+   "en": "Images and Contour Lines",
+   "ar": "الصور وخطوط الكنتور"
+  },
+  "goal": {
+   "fa": "در پایان این درس یک آرایه دوبعدی را با imshow به‌صورت تصویر می‌بینی، با contour خطوط تراز می‌کشی و می‌فهمی هر پیکسل چه چیزی است.",
+   "en": "By the end of this lesson you view a 2-D array as an image with imshow, draw level lines with contour and understand what a pixel is.",
+   "ar": "بنهاية هذا الدرس ترى مصفوفة ثنائية الأبعاد صورةً بـ imshow، وترسم خطوط التساوي بـ contour، وتفهم ما هو البيكسل."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "هر تصویر دیجیتال یک آرایهٔ دوبعدی (یا سه‌بعدی برای رنگ) است؛ imshow همان آرایه را رنگ می‌کند: عدد بزرگ = رنگ روشن‌تر (در نقشهٔ رنگی پیش‌فرض). تپش‌قلب، نقشهٔ حرارتی وب‌سایت، نقشهٔ بارش — همه با همین یک دستور رسم می‌شوند.",
+     "en": "Every digital image is a 2-D array (3-D for color); imshow paints that array: bigger number = brighter color (in the default map). Heartbeats, website heatmaps, rainfall maps — all drawn with this one command.",
+     "ar": "كل صورة رقمية مصفوفة ثنائية (أو ثلاثية للألوان)؛ ترسم imshow تلك المصفوفة: الرقم الأكبر = لون أفتح (في الخريطة الافتراضية). تخطيط القلب، خرائط حرارة المواقع، خرائط الأمطار — كلها بأمر واحد."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "contour خطوط هم‌ارتفاع می‌کشد — مثل نقشهٔ کوهستان که «۲۰۰ متر» نوشته‌ها دارد. contourf بین خطوط را پر می‌کند. برای دادهٔ علمی، ترکیب imshow + contour مربوطه، خوانایی را بالا می‌برد: پس‌زمینهٔ رنگی + خطوط مرزی دقیق.",
+     "en": "contour draws equal-level lines — like a mountain map with '200 m' labels. contourf fills between the lines. For scientific data, combining imshow + matching contour lifts readability: a colorful background plus precise boundary lines.",
+     "ar": "ترسم contour خطوط التساوي — مثل خريطة جبل بملصقات «200 متر». و contourf تمتلئ بين الخطوط. للبيانات العلمية يرفع دمج imshow + contour المقابلة القراءة: خلفية ملونة مع خطوط حدودية دقيقة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nimg = np.array([[0, 50], [100, 255]])\nplt.imshow(img, cmap='gray')\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: مبدأ مختصات تصویر بالا-چپ است نه پایین-چپ؛ سطر اول آرایه، بالای تصویر است. برای برگرداندن، origin='lower' بده.",
+     "en": "Tip: the image's origin is top-left, not bottom-left; the array's first row is the image's top. To flip, pass origin='lower'.",
+     "ar": "نصيحة: أصل إحداثيات الصورة أعلى-يسار لا أسفل-يسار؛ الصف الأول من المصفوفة هو أعلى الصورة. للعكس مرر origin='lower'."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nimg = np.array([[0, 50], [100, 255]])\nprint(img.shape)\nprint(img.max())",
+    "out": "(2, 2)\n255"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "آرایهٔ ۳×۳ از ۰ تا ۸ بساز (reshape)، شکل و بیشینه‌اش را چاپ کن و با imshow و cmap='viridis' نمایش بده.",
+    "en": "Build a 3-by-3 array from 0 to 8 (reshape), print its shape and max, then display it with imshow and cmap='viridis'.",
+    "ar": "ابنِ مصفوفة 3×3 من 0 إلى 8 (reshape)، واطبع شكلها وأقصاها، ثم اعرضها بـ imshow و cmap='viridis'."
+   },
+   "starter": "import numpy as np\nimport matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimg = np.arange(9).reshape(3, 3)\n# print shape and max, then imshow(img, cmap='viridis') + show\n",
+   "hint": {
+    "fa": "print(img.shape) و print(img.max()) بعد plt.imshow(img, cmap='viridis') و plt.show().",
+    "en": "print(img.shape) and print(img.max()) then plt.imshow(img, cmap='viridis') and plt.show().",
+    "ar": "print(img.shape) و print(img.max()) ثم plt.imshow(img, cmap='viridis') و plt.show()."
+   },
+   "solution": "import numpy as np\nimport matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimg = np.arange(9).reshape(3, 3)\nprint(img.shape)\nprint(img.max())\nplt.imshow(img, cmap='viridis')\nplt.show()",
+   "expected": "(3, 3)\n8"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "imshow چه چیزی را نمایش می‌دهد؟",
+     "en": "What does imshow display?",
+     "ar": "ماذا تعرض imshow؟"
+    },
+    "options": [
+     {
+      "fa": "آرایهٔ دوبعدی را به‌صورت تصویر",
+      "en": "a 2-D array as an image",
+      "ar": "مصفوفة ثنائية كصورة"
+     },
+     {
+      "fa": "لیست را به‌صورت نمودار خطی",
+      "en": "a list as a line chart",
+      "ar": "قائمة كخط بياني"
+     },
+     {
+      "fa": "دیتابیس را",
+      "en": "a database",
+      "ar": "قاعدة بيانات"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "مبدأ تصویر در matplotlib کجاست؟",
+     "en": "Where is the image origin in matplotlib?",
+     "ar": "أين أصل الصورة في matplotlib؟"
+    },
+    "options": [
+     {
+      "fa": "بالا-چپ",
+      "en": "top-left",
+      "ar": "أعلى-يسار"
+     },
+     {
+      "fa": "پایین-چپ",
+      "en": "bottom-left",
+      "ar": "أسفل-يسار"
+     },
+     {
+      "fa": "وسط",
+      "en": "the center",
+      "ar": "المركز"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "contour چه می‌کشد؟",
+     "en": "What does contour draw?",
+     "ar": "ماذا ترسم contour؟"
+    },
+    "options": [
+     {
+      "fa": "خطوط هم‌ارتفاع",
+      "en": "equal-level lines",
+      "ar": "خطوط التساوي"
+     },
+     {
+      "fa": "میله‌ها",
+      "en": "bars",
+      "ar": "أعمدة"
+     },
+     {
+      "fa": "دایره‌ها",
+      "en": "pies",
+      "ar": "دوائر"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "plt.imshow([1, 2, 3])",
+    "why": {
+     "fa": "imshow به آرایهٔ دوبعدی نیاز دارد؛ لیست یک‌بعدی TypeError می‌دهد. reshape کن یا محورها را مشخص کن.",
+     "en": "imshow needs a 2-D array; a 1-D list raises TypeError. Reshape it or specify axes.",
+     "ar": "تحتاج imshow مصفوفة ثنائية؛ القائمة الأحادية ترفع TypeError. أعد تشكيلها أو حدد المحاور."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-16-grid-spines",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 16,
+  "minutes": 12,
+  "tags": [
+   "grid",
+   "spines",
+   "style"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/spines_api.html",
+  "title": {
+   "fa": "شبکه و قاب نمودار",
+   "en": "Grid and Spines",
+   "ar": "الشبكة والإطار"
+  },
+  "goal": {
+   "fa": "در پایان این درس با grid خطوط راهنما می‌ساز، قاب اضافی (spine) را خاموش می‌کنی و محورها را با set_xlim تنظیم می‌کنی.",
+   "en": "By the end of this lesson you add guide lines with grid, turn off extra spines and set axes with set_xlim.",
+   "ar": "بنهاية هذا الدرس تضيف خطوط إرشادية بـ grid، وتطفئ الإطارات الزائدة، وضبط المحاور بـ set_xlim."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "حاشیه‌های چهارگانهٔ نمودار «spine» نام دارند. پیش‌فرض هر چهار طرف قاب دارد؛ اما نمودار تمیز معمولاً قاب بالا و راست را خاموش می‌کند: ax.spines['top'].set_visible(False). شبکهٔ نقطه‌چین هم خواندن مقدارها را آسان می‌کند: ax.grid(alpha=0.3).",
+     "en": "The four borders of a chart are called 'spines'. The default draws all four; a clean chart usually switches off the top and right: ax.spines['top'].set_visible(False). A faint dotted grid makes reading values easier: ax.grid(alpha=0.3).",
+     "ar": "تسمى حدود الرسم الأربعة «spines». يرسم الافتراضي الأربعة؛ لكن الرسم النظيف عادة يطفئ العلوي والأيمن: ax.spines['top'].set_visible(False). والشبكة الخفيفة تسهل قراءة القيم: ax.grid(alpha=0.3)."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "matplotlib دو لایه دارد: plt (روی‌حال سریع) و ax (شئ‌گرا). برای styleهای حرفه‌ای لایهٔ ax بهتر است چون هر تنظیم دقیقاً روی یک نمودار می‌رود. set_xlim و set_ylim هم بازهٔ محور را قفل می‌کنند تا مقایسهٔ دو نمودار منصفانه شود.",
+     "en": "matplotlib has two layers: plt (fast, imperative) and ax (object-oriented). For professional styles the ax layer is better because every setting lands on exactly one chart. set_xlim and set_ylim lock the axis range so two charts compare fairly.",
+     "ar": "لـ matplotlib طبقتان: plt (سريعة) و ax (كائنية). للأنماط الاحترافية أفضل طبقة ax لأن كل إعداد يذهب إلى رسم واحد بالضبط. وتقفل set_xlim و set_ylim مجال المحور لتكون مقارنة رسمين عادلة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [2, 4, 3])\nax.grid(alpha=0.3)\nax.spines['top'].set_visible(False)\nax.spines['right'].set_visible(False)\nax.set_xlim(0, 4)\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: کل این سبک با یک خط هم می‌شود: plt.style.use('seaborn-v0_8-whitegrid') — اما دانستن دستی‌ها برای زمانی است که استایل کافی نباشد.",
+     "en": "Tip: the whole style can be one line: plt.style.use('seaborn-v0_8-whitegrid') — but knowing the manual knobs matters when styles are not enough.",
+     "ar": "نصيحة: يمكن أن يكون النمط كله سطراً: plt.style.use('seaborn-v0_8-whitegrid') — لكن معرفة الضوابط اليدوية تهم حين لا تكفي الأنماط."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.set_xlim(0, 10)\nprint(ax.get_xlim()[0] == 0, ax.get_xlim()[1] == 10)\nax.spines['top'].set_visible(False)\nprint(ax.spines['top'].get_visible(), ax.spines['bottom'].get_visible())",
+    "out": "True True\nFalse True"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "نموداری بساز که شبکه با alpha=0.2 داشته باشد، قاب بالا و راست خاموش باشد و set_ylim(0, 12)؛ بعد با get_ylim چاپ کن که بازه درست است.",
+    "en": "Build a chart with grid alpha=0.2, top and right spines off and set_ylim(0, 12); then verify the range with get_ylim and print it.",
+    "ar": "ابنِ رسماً بشبكة alpha=0.2، وأطفئ الإطارين العلوي والأيمن، وضع set_ylim(0, 12)؛ ثم تحقق بـ get_ylim واطبعها."
+   },
+   "starter": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2], [3, 9])\n# grid alpha=0.2, hide top/right spines, set_ylim(0, 12)\n# print ax.get_ylim()[1] == 12\n",
+   "hint": {
+    "fa": "ax.grid(alpha=0.2)، دو set_visible(False)، ax.set_ylim(0, 12) و print(ax.get_ylim()[1] == 12).",
+    "en": "ax.grid(alpha=0.2), two set_visible(False) calls, ax.set_ylim(0, 12) and print(ax.get_ylim()[1] == 12).",
+    "ar": "ax.grid(alpha=0.2)، ومنادتان بـ set_visible(False)، و ax.set_ylim(0, 12) و print(ax.get_ylim()[1] == 12)."
+   },
+   "solution": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2], [3, 9])\nax.grid(alpha=0.2)\nax.spines['top'].set_visible(False)\nax.spines['right'].set_visible(False)\nax.set_ylim(0, 12)\nprint(ax.get_ylim()[1] == 12)",
+   "expected": "True"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "چهار حاشیهٔ نمودار چه نام دارند؟",
+     "en": "What are the chart's four borders called?",
+     "ar": "ماذا تسمى حدود الرسم الأربعة؟"
+    },
+    "options": [
+     {
+      "fa": "spines",
+      "en": "spines",
+      "ar": "spines"
+     },
+     {
+      "fa": "grids",
+      "en": "grids",
+      "ar": "grids"
+     },
+     {
+      "fa": "ticks",
+      "en": "ticks",
+      "ar": "ticks"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "alpha=0.3 در grid چه می‌کند؟",
+     "en": "What does alpha=0.3 do in grid?",
+     "ar": "ماذا يفعل alpha=0.3 في grid؟"
+    },
+    "options": [
+     {
+      "fa": "خطوط شبکه را کم‌رنگ می‌کند",
+      "en": "makes the grid lines faint",
+      "ar": "يخفف خطوط الشبكة"
+     },
+     {
+      "fa": "خطوط را ضخیم می‌کند",
+      "en": "makes lines thicker",
+      "ar": "يثخّن الخطوط"
+     },
+     {
+      "fa": "شبکه را خاموش می‌کند",
+      "en": "turns the grid off",
+      "ar": "تطفئ الشبكة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "چرا set_ylim برای مقایسه مهم است؟",
+     "en": "Why is set_ylim important for comparison?",
+     "ar": "لماذا يهم set_ylim للمقارنة؟"
+    },
+    "options": [
+     {
+      "fa": "دو نمودار با مقیاس یکسان منصفانه مقایسه می‌شوند",
+      "en": "two charts compare fairly at the same scale",
+      "ar": "يقارن رسمان بنفس المقياس بعدالة"
+     },
+     {
+      "fa": "نمودار زیباتر می‌شود",
+      "en": "the chart gets prettier",
+      "ar": "يصبح الرسم أجمل"
+     },
+     {
+      "fa": "فایل کوچک‌تر می‌شود",
+      "en": "the file gets smaller",
+      "ar": "يصغر الملف"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "ax.spines['top'].visible = False",
+    "why": {
+     "fa": "visible ویژگی مستقیم نیست؛ باید متد set_visible(False) صدا بزنی، وگرنه AttributeError می‌گیری.",
+     "en": "visible is not a direct attribute; call the set_visible(False) method or you get AttributeError.",
+     "ar": "visible ليست صفة مباشرة؛ نادِ set_visible(False) وإلا حصلت على AttributeError."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-17-annotate",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 17,
+  "minutes": 12,
+  "tags": [
+   "annotate",
+   "text",
+   "arrow"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.annotate.html",
+  "title": {
+   "fa": "حاشیه‌نویسی و فلش",
+   "en": "Annotations and Arrows",
+   "ar": "التعليقات والسهام"
+  },
+  "goal": {
+   "fa": "در پایان این درس نقطهٔ مهم نمودار را با annotate و فلش نشانه‌گذاری می‌کنی و متن ساده را با ax.text می‌گذاری.",
+   "en": "By the end of this lesson you mark a chart's key point with annotate and an arrow, and place plain text with ax.text.",
+   "ar": "بنهاية هذا الدرس تعلّم النقطة المهمة في الرسم بـ annotate وسهم، وتضع نصاً بسيطاً بـ ax.text."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "نمودار بی‌حاشیه‌نویسی مثل خبر بی‌تیتر است. annotate دو مختصات دارد: xy نقطهٔ هدف (نوک فلش) و xytext جای متن؛ arrowprops هم فلش بین آن دو را می‌کشد. «قلهٔ فروش»، «شروع افت» — هر قصهٔ داده با یک annotate روایت می‌شود.",
+     "en": "A chart without annotation is like a news story without a headline. annotate takes two coordinates: xy is the target point (arrow tip) and xytext is where the text sits; arrowprops draws the arrow between them. 'sales peak', 'decline starts' — every data story is told with one annotate.",
+     "ar": "الرسم بلا تعليق كخبر بلا عنوان. تأخذ annotate إحداثيين: xy نقطة الهدف (رأس السهم) و xytext مكان النص؛ و arrowprops ترسم السهم بينهما. «ذروة المبيعات» و«بداية الانحدار» — كل قصة بيانات تروى بتعليق واحد."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "برای متن ساده بدون فلش، ax.text(x, y, 'متن') کافی است و ax.text با سطرها هم کار می‌کند (\\n). قانون طلا: حاشیه‌نویسی کم اما هدفمند؛ اگر همه‌جا فلش بگذاری، هیچ‌چیز برجسته نمی‌ماند.",
+     "en": "For plain text without an arrow, ax.text(x, y, 'text') is enough, and it handles newlines (\\n). Golden rule: few but purposeful annotations; arrow everywhere means nothing stands out.",
+     "ar": "للنص البسيط بلا سهم يكفي ax.text(x, y, 'نص')، وتعالج الأسطر الجديدة (\\n). القاعدة الذهبية: تعليقات قليلة هادفة؛ السهم في كل مرة يعني لا شيء بارز."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [2, 8, 5])\nax.annotate('peak', xy=(2, 8), xytext=(3, 9), arrowprops=dict(arrowstyle='->'))\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای عنوان کلی، ax.set_title بهتر از text است چون در گزارش‌های خودکار جای ثابت دارد و RTL هم درست مدیریت می‌شود.",
+     "en": "Tip: for a general title, ax.set_title beats text because it has a fixed slot in automated reports and handles RTL properly too.",
+     "ar": "نصيحة: للعنوان العام تتفوق ax.set_title على text لأن لها مكاناً ثابتاً في التقارير الآلية وتعالج RTL جيداً أيضاً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.annotate('peak', xy=(2, 8), xytext=(3, 9))\ntexts = ax.texts\nprint(len(texts))\nprint(texts[0].get_text())",
+    "out": "1\npeak"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "روی نمودار [1, 9, 2] نقطهٔ اوج را با annotate و متن 'top' نشانه‌گذاری کن (xy=(2, 9), xytext=(3, 10)) و بعد تعداد متن‌های روی محور را چاپ کن.",
+    "en": "Mark the peak of [1, 9, 2] with annotate and the text 'top' (xy=(2, 9), xytext=(3, 10)), then print how many texts sit on the axes.",
+    "ar": "علّم ذروة [1, 9, 2] بـ annotate والنص 'top' (xy=(2, 9), xytext=(3, 10))، ثم اطبع عدد النصوص على المحور."
+   },
+   "starter": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [1, 9, 2])\n# annotate 'top' at xy=(2, 9), xytext=(3, 10)\n# print len(ax.texts)\n",
+   "hint": {
+    "fa": "ax.annotate('top', xy=(2, 9), xytext=(3, 10)) بعد print(len(ax.texts)).",
+    "en": "ax.annotate('top', xy=(2, 9), xytext=(3, 10)) then print(len(ax.texts)).",
+    "ar": "ax.annotate('top', xy=(2, 9), xytext=(3, 10)) ثم print(len(ax.texts))."
+   },
+   "solution": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [1, 9, 2])\nax.annotate('top', xy=(2, 9), xytext=(3, 10))\nprint(len(ax.texts))",
+   "expected": "1"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "xy در annotate کجاست؟",
+     "en": "Where is xy in annotate?",
+     "ar": "أين xy في annotate؟"
+    },
+    "options": [
+     {
+      "fa": "نقطهٔ هدف فلش",
+      "en": "the arrow's target point",
+      "ar": "نقطة هدف السهم"
+     },
+     {
+      "fa": "جای متن",
+      "en": "the text location",
+      "ar": "مكان النص"
+     },
+     {
+      "fa": "عنوان نمودار",
+      "en": "the chart title",
+      "ar": "عنوان الرسم"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "برای متن ساده بدون فلش از چه استفاده می‌کنیم؟",
+     "en": "What do we use for plain text without an arrow?",
+     "ar": "ماذا نستخدم لنص بسيط بلا سهم؟"
+    },
+    "options": [
+     {
+      "fa": "ax.text",
+      "en": "ax.text",
+      "ar": "ax.text"
+     },
+     {
+      "fa": "ax.grid",
+      "en": "ax.grid",
+      "ar": "ax.grid"
+     },
+     {
+      "fa": "plt.show",
+      "en": "plt.show",
+      "ar": "plt.show"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "قانون حاشیه‌نویسی خوب چیست؟",
+     "en": "What is the rule for good annotation?",
+     "ar": "ما قاعدة التعليق الجيد؟"
+    },
+    "options": [
+     {
+      "fa": "کم اما هدفمند",
+      "en": "few but purposeful",
+      "ar": "قليلة هادفة"
+     },
+     {
+      "fa": "هرچه بیشتر بهتر",
+      "en": "the more the better",
+      "ar": "كلما زادت أفضل"
+     },
+     {
+      "fa": "فقط رنگی",
+      "en": "only colorful ones",
+      "ar": "الملونة فقط"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "ax.annotate('peak', xy=(2, 8)) با xy خارج از بازهٔ محور",
+    "why": {
+     "fa": "خطا نمی‌دهد اما بیرون از کادر افتاد و دیده نمی‌شود؛ متن را با xytext داخل بازه بگذار یا بازهٔ محور را گسترش بده.",
+     "en": "It does not error but lands outside the frame and becomes invisible; keep the text inside the range with xytext or widen the axes.",
+     "ar": "لا ترفع خطأ لكنها تخرج عن الإطار فلا تُرى؛ اجعل النص داخل المجال بـ xytext أو وسّع المحاور."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-18-savefig",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 18,
+  "minutes": 12,
+  "tags": [
+   "savefig",
+   "export"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html",
+  "title": {
+   "fa": "ذخیرهٔ نمودار در فایل",
+   "en": "Saving Charts to Files",
+   "ar": "حفظ الرسوم في ملفات"
+  },
+  "goal": {
+   "fa": "در پایان این درس نمودار را با savefig به PNG و SVG ذخیره می‌کنی، dpi را تنظیم می‌کنی و bbox_inches='tight' را برای برش سفیدکاری می‌شناسی.",
+   "en": "By the end of this lesson you save a chart to PNG and SVG with savefig, tune dpi and know bbox_inches='tight' for trimming whitespace.",
+   "ar": "بنهاية هذا الدرس تحفظ الرسم إلى PNG وSVG بـ savefig، وتضبط dpi، وتعرف bbox_inches='tight' لقص الفراغ الأبيض."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "نموداری که ذخیره نشود فقط روی صفحهٔ تو زندگی می‌کند. fig.savefig('chart.png') فایل می‌سازد؛ پسوند پسوند تعیین‌کنندهٔ فرمت است: png تصویر، svg برداری (بی‌نهایت بزرگ‌شو)، pdf برای گزارش چاپی. dpi کیفیت PNG را می‌سازد: 100 برای وب، 300 برای چاپ.",
+     "en": "A chart that is not saved lives only on your screen. fig.savefig('chart.png') creates the file; the extension picks the format: png raster, svg vector (infinite zoom), pdf for print reports. dpi sets PNG quality: 100 for web, 300 for print.",
+     "ar": "الرسم الذي لا يحفظ يعيش على شاشتك فقط. تنشئ fig.savefig('chart.png') الملف؛ والامتداد يحدد الصيغة: png صورة، svg متجهة (تكبير لا نهائي)، pdf للتقارير المطبوعة. و dpi تضبط جودة PNG: 100 للويب و300 للطباعة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "bbox_inches='tight' حاشیهٔ سفید اضافی را قیچی می‌کند — نمودار دقیقاً به اندازهٔ محتوایش می‌شود. برای گزارش خودکار این سه پارامتر کافی است: savefig(name, dpi=150, bbox_inches='tight'). یادت باشد savefig را قبل از show صدا بزنی.",
+     "en": "bbox_inches='tight' scissors the extra white margin — the chart becomes exactly as big as its content. For automated reports these three parameters are enough: savefig(name, dpi=150, bbox_inches='tight'). Remember: call savefig BEFORE show.",
+     "ar": "تقص bbox_inches='tight' الهامش الأبيض الزائد — فيصبح الرسم بحجم محتواه بالضبط. للتقارير الآلية تكفي هذه المعاملات الثلاثة: savefig(name, dpi=150, bbox_inches='tight'). وتذكر: نادِ savefig قبل show."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2], [3, 4])\nfig.savefig('/tmp/fig.png', dpi=100)\nimport os\nprint(os.path.exists('/tmp/fig.png'), os.path.getsize('/tmp/fig.png') > 0)",
+    "out": "True True"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: در playground این سایت فایل در حافظهٔ مرورگر می‌رود؛ روی کامپیوتر خودت همان جا می‌ماند که مسیرش را دادی. transparent=True پس‌زمینهٔ شفاف می‌سازد — برای اسلاید تیره عالی است.",
+     "en": "Tip: in this site's playground the file lands in browser memory; on your own computer it stays where you pointed. transparent=True gives a see-through background — perfect for dark slides.",
+     "ar": "نصيحة: في ملعب هذا الموقع يذهب الملف إلى ذاكرة المتصفح؛ وعلى حاسوبك يبقى حيث حددت المسار. و transparent=True تجعل الخلفية شفافة — مثالية للشرائح الداكنة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2], [3, 4])\nfig.savefig('/tmp/v.svg')\nimport os\nprint(os.path.exists('/tmp/v.svg'))\nprint(open('/tmp/v.svg').read()[:4])",
+    "out": "True\n<?xm"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "نمودار میله‌ای [4, 7] را با dpi=120 در /tmp/bars.png ذخیره کن و بچاپ کن که فایل وجود دارد و اندازه‌اش بزرگ‌تر از صفر است.",
+    "en": "Save the bar chart [4, 7] to /tmp/bars.png with dpi=120 and print that the file exists and is larger than zero.",
+    "ar": "احفظ الرسم العمودي [4, 7] إلى /tmp/bars.png بـ dpi=120 واطبع أن الملف موجود وأكبر من صفر."
+   },
+   "starter": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimport os\nfig, ax = plt.subplots()\nax.bar(['a', 'b'], [4, 7])\n# savefig dpi=120, then print exists and size > 0\n",
+   "hint": {
+    "fa": "fig.savefig('/tmp/bars.png', dpi=120) بعد print(os.path.exists('/tmp/bars.png'), os.path.getsize('/tmp/bars.png') > 0).",
+    "en": "fig.savefig('/tmp/bars.png', dpi=120) then print(os.path.exists('/tmp/bars.png'), os.path.getsize('/tmp/bars.png') > 0).",
+    "ar": "fig.savefig('/tmp/bars.png', dpi=120) ثم print(os.path.exists('/tmp/bars.png'), os.path.getsize('/tmp/bars.png') > 0)."
+   },
+   "solution": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimport os\nfig, ax = plt.subplots()\nax.bar(['a', 'b'], [4, 7])\nfig.savefig('/tmp/bars.png', dpi=120)\nprint(os.path.exists('/tmp/bars.png'), os.path.getsize('/tmp/bars.png') > 0)",
+   "expected": "True True"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "کدام فرمت برداری و بی‌نهایت بزرگ‌شو است؟",
+     "en": "Which format is vector and infinitely scalable?",
+     "ar": "أي صيغة متجهة وقابلة للتكبير اللانهائي؟"
+    },
+    "options": [
+     {
+      "fa": "SVG",
+      "en": "SVG",
+      "ar": "SVG"
+     },
+     {
+      "fa": "PNG",
+      "en": "PNG",
+      "ar": "PNG"
+     },
+     {
+      "fa": "JPG",
+      "en": "JPG",
+      "ar": "JPG"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "bbox_inches='tight' چه می‌کند؟",
+     "en": "What does bbox_inches='tight' do?",
+     "ar": "ماذا يفعل bbox_inches='tight'؟"
+    },
+    "options": [
+     {
+      "fa": "حاشیهٔ سفید اضافی را می‌برید",
+      "en": "trims the extra white margin",
+      "ar": "يقص الهامش الأبيض الزائد"
+     },
+     {
+      "fa": "کیفیت را کم می‌کند",
+      "en": "lowers quality",
+      "ar": "يخفض الجودة"
+     },
+     {
+      "fa": "فایل را رمز می‌کند",
+      "en": "encrypts the file",
+      "ar": "يشفر الملف"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "savefig را کجا صدا بزنیم؟",
+     "en": "When should savefig be called?",
+     "ar": "متى نادى savefig؟"
+    },
+    "options": [
+     {
+      "fa": "قبل از show",
+      "en": "before show",
+      "ar": "قبل من show"
+     },
+     {
+      "fa": "بعد از show",
+      "en": "after show",
+      "ar": "بعد من show"
+     },
+     {
+      "fa": "فرقی ندارد",
+      "en": "it makes no difference",
+      "ar": "لا فرق"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "plt.savefig('/tmp/x.png') بعد از plt.show()",
+    "why": {
+     "fa": "بعد از show نمودار پاک می‌شود و فایل خالی/خطا می‌گیری؛ ترتیب: رسم → savefig → show.",
+     "en": "After show the figure is cleared and you get an empty file/error; order: draw -> savefig -> show.",
+     "ar": "بعد من show يفرغ الرسم فتحصل على ملف فارغ أو خطأ؛ الترتيب: ارسم -> savefig -> show."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-19-twinx",
+  "library": "matplotlib",
+  "level": "beginner",
+  "order": 19,
+  "minutes": 12,
+  "tags": [
+   "twinx",
+   "two-axes"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html",
+  "title": {
+   "fa": "دو محور y با twinx",
+   "en": "Two y-Axes with twinx",
+   "ar": "محورا y مع twinx"
+  },
+  "goal": {
+   "fa": "در پایان این درس با twinx محور دوم می‌سازی، دو واحد مختلف را روی یک نمودار مقایسه می‌کنی و برای هر خط رنگ جدا می‌گذاری.",
+   "en": "By the end of this lesson you build a second axis with twinx, compare two different units on one chart and give each line its own color.",
+   "ar": "بنهاية هذا الدرس تبني محوراً ثانياً بـ twinx، وتقارن وحدتين مختلفتين على رسم واحد، وتعطي كل خط لونه."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "دما (۲۰ درجه) و فروش (۲۰٬۰۰۰ تومان) را روی یک محور نکش — فروش همه را می‌بلعد. ax2 = ax1.twinx() محور دوم راست را می‌سازد که محور x مشترک دارد؛ هر خط با محور y خودش. نتیجه: مقایسهٔ «شکل روند» ممکن می‌شود بدون قربانی‌کردن مقیاس.",
+     "en": "Do not draw temperature (20 degrees) and sales (20,000 toman) on one axis — sales swallows everything. ax2 = ax1.twinx() builds a second right axis sharing the same x; each line gets its own y. Result: comparing 'trend shape' becomes possible without sacrificing scale.",
+     "ar": "لا ترسم الحرارة (20 درجة) والمبيعات (20,000) على محور واحد — تلتهم المبيعات كل شيء. تبني ax2 = ax1.twinx() محوراً ثانياً يمينياً يشارك المحور الأفقي؛ ولكل خط محوره. النتيجة: تصبح مقارنة «شكل الاتجاه» ممكنة دون التضحية بالمقياس."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "سه قانون twinx: رنگ هر خط را صریح بده (color='#22d3ee') تا معلوم باشد کدام به کدام محور است؛ legend را دستی ترکیب کن (از خطوط هر دو محور) و برچسب هر محور را با set_ylabel جدا بنویس.",
+     "en": "Three twinx rules: give each line an explicit color (color='#22d3ee') so it is clear which axis it belongs to; combine the legend manually (from both axes' lines); and label each axis separately with set_ylabel.",
+     "ar": "ثلاث قواعد لـ twinx: أعط كل خط لوناً صريحاً (color='#22d3ee') ليعرف أين ينتمي؛ وادمج مفتاح الرسم يدوياً من خطي المحورين؛ وضع كل محور علامة مستقلة بـ set_ylabel."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax1 = plt.subplots()\nax2 = ax1.twinx()\nax1.plot([1, 2, 3], [20, 21, 22], color='#f59e0b')\nax2.plot([1, 2, 3], [100, 250, 180], color='#22d3ee')\nax1.set_ylabel('temp')\nax2.set_ylabel('sales')\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: twiny هم هست: محور دوم بالای نمودار با محور y مشترک — برای «عمق چاه در متر و فوت» کاربرد دارد.",
+     "en": "Tip: there is also twiny: a second axis on top sharing the y — handy for 'well depth in meters and feet'.",
+     "ar": "نصيحة: توجد أيضاً twiny: محور ثانٍ في الأعلى يشترك في المحور العمودي — مفيدة لـ«عمق البئر بالمتر والقدم»."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax1 = plt.subplots()\nax2 = ax1.twinx()\nax2.set_ylabel('second axis')\nprint(ax2.yaxis.get_label().get_text())\nprint(ax1.figure is ax2.figure)",
+    "out": "second axis\nTrue"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با twinx دما [20, 22] روی ax1 و رطوبت [60, 55] روی ax2 بکش؛ عنوان محور دوم 'humidity' بگذار و چاپ کن؛ بعد بگو هر دو روی یک figure هستند (True/False).",
+    "en": "With twinx draw temp [20, 22] on ax1 and humidity [60, 55] on ax2; label the second axis 'humidity', print it, and say whether both share one figure (True/False).",
+    "ar": "بـ twinx ارسم الحرارة [20, 22] على ax1 والرطوبة [60, 55] على ax2؛ وضع علامة المحور الثاني 'humidity' واطبعها، وقل هل يشتركان في شكل واحد (صح/خطأ)."
+   },
+   "starter": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax1 = plt.subplots()\nax2 = ax1.twinx()\nax1.plot([1, 2], [20, 22])\nax2.plot([1, 2], [60, 55])\n# label ax2 'humidity', print it, print ax1.figure is ax2.figure\n",
+   "hint": {
+    "fa": "ax2.set_ylabel('humidity') بعد print(ax2.yaxis.get_label().get_text()) و print(ax1.figure is ax2.figure).",
+    "en": "ax2.set_ylabel('humidity') then print(ax2.yaxis.get_label().get_text()) and print(ax1.figure is ax2.figure).",
+    "ar": "ax2.set_ylabel('humidity') ثم print(ax2.yaxis.get_label().get_text()) و print(ax1.figure is ax2.figure)."
+   },
+   "solution": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, ax1 = plt.subplots()\nax2 = ax1.twinx()\nax1.plot([1, 2], [20, 22])\nax2.plot([1, 2], [60, 55])\nax2.set_ylabel('humidity')\nprint(ax2.yaxis.get_label().get_text())\nprint(ax1.figure is ax2.figure)",
+   "expected": "humidity\nTrue"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "twinx محور دوم را کجا می‌سازد؟",
+     "en": "Where does twinx put the second axis?",
+     "ar": "أين تبني twinx المحور الثاني؟"
+    },
+    "options": [
+     {
+      "fa": "سمت راست با محور x مشترک",
+      "en": "on the right, sharing the x axis",
+      "ar": "يميناً بمشاركة المحور الأفقي"
+     },
+     {
+      "fa": "بالا",
+      "en": "on top",
+      "ar": "في الأعلى"
+     },
+     {
+      "fa": "در شکل جدا",
+      "en": "in a separate figure",
+      "ar": "في شكل منفصل"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "چرا رنگ صریح لازم است؟",
+     "en": "Why is an explicit color needed?",
+     "ar": "لماذا نحتاج لوناً صريحاً؟"
+    },
+    "options": [
+     {
+      "fa": "تا معلوم شود هر خط به کدام محور تعلق دارد",
+      "en": "so each line's axis is unambiguous",
+      "ar": "ليتضح انتماء كل خط لمحوره"
+     },
+     {
+      "fa": "تا فایل کوچک شود",
+      "en": "to shrink the file",
+      "ar": "ليصغر الملف"
+     },
+     {
+      "fa": "لا لازم نیست",
+      "en": "not needed at all",
+      "ar": "غير لازمة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "ax1.figure is ax2.figure چه می‌گوید؟",
+     "en": "What does ax1.figure is ax2.figure say?",
+     "ar": "ماذا تقول ax1.figure is ax2.figure؟"
+    },
+    "options": [
+     {
+      "fa": "هر دو روی یک figure هستند",
+      "en": "both axes share one figure",
+      "ar": "المحوران في شكل واحد"
+     },
+     {
+      "fa": "دو figure جدا هستند",
+      "en": "they are two separate figures",
+      "ar": "شكلان منفصلان"
+     },
+     {
+      "fa": "خطا می‌دهد",
+      "en": "it errors",
+      "ar": "ترفع خطأ"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "plt.plot(...) بعد از ax2 = ax1.twinx()",
+    "why": {
+     "fa": "plt بعد از twinx روی محور فعال (دوم) می‌کشد؛ برای کنترل دقیق روی همان محوری بکش که می‌خواهی: ax1.plot / ax2.plot.",
+     "en": "After twinx, plt draws on the active (second) axis; for precise control draw on the axis you mean: ax1.plot / ax2.plot.",
+     "ar": "بعد twinx ترسم plt على المحور النشط (الثاني)؛ للتحكم الدقيق ارسم على المحور المقصود: ax1.plot / ax2.plot."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mpl-20-project-scientific-figure",
+  "library": "matplotlib",
+  "level": "advanced",
+  "order": 3,
+  "minutes": 20,
+  "tags": [
+   "project",
+   "figure",
+   "capstone"
+  ],
+  "points": 10,
+  "animation": "gridspec",
+  "docs": "https://matplotlib.org/stable/gallery/subplots_axes_and_figures/subplots_demo.html",
+  "title": {
+   "fa": "پروژه: شکل علمی چندپنلی",
+   "en": "Project: A Multi-Panel Scientific Figure",
+   "ar": "مشروع: شكل علمي متعدد اللوحات"
+  },
+  "goal": {
+   "fa": "در پایان این پروژه یک شکل علمی سه‌پنلی می‌سازی: خط، میله و پراکندگی با subplots، عنوان کلی با suptitle، تنظیم فاصله‌ها و ذخیرهٔ نهایی با dpi — خروجی قابل‌فرستادن به استاد یا تیم.",
+   "en": "By the end of this project you build a three-panel scientific figure: line, bar and scatter with subplots, a common title via suptitle, spacing tuning and a final dpi save — ready to send to a professor or team.",
+   "ar": "بنهاية هذا المشروع تبني شكلاً علمياً من ثلاث لوحات: خط وأعمدة وتشتت بـ subplots، وعنواناً عاماً بـ suptitle، وتنظيم المسافات وحفظ نهائي بـ dpi — جاهز لإرساله لأستاذ أو فريق."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "گزارش علمی خوب یک شکل با چند پنل است، نه ده فایل پراکنده. plt.subplots(1, 3) سه محور در یک ردیف می‌سازد و axes به‌صورت آرایه برمی‌گردد؛ axes[0].plot(...) پنل اول را می‌کشد. fig.suptitle عنوان کلی بالای هر سه پنل می‌گذارد.",
+     "en": "A good scientific report is one figure with several panels, not ten scattered files. plt.subplots(1, 3) builds three axes in one row and returns them as an array; axes[0].plot(...) draws the first panel. fig.suptitle puts a common title above all three.",
+     "ar": "التقرير العلمي الجيد شكل واحد بعدة لوحات لا عشرة ملفات متفرقة. تبني plt.subplots(1, 3) ثلاثة محاور في صف وتعيدها كمصفوفة؛ وترسم axes[0].plot(...) اللوحة الأولى. و fig.suptitle تضع العنوان العام فوق الثلاثة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "مقیاس‌گذاری منصفانه: هر پنل set_ylim خودش را بگیرد تا داده‌ها واقعی بمانند؛ اما برای مقایسهٔ مستقیم دو پنل، بازه‌ها را یکی کن. در آخر tight_layout() فاصله‌ها را می‌چیند و savefig با dpi=150 خروجی گزارش را می‌سازد — سه خط، شکل حرفه‌ای.",
+     "en": "Fair scaling: let each panel take its own set_ylim so data stays honest; but for a direct two-panel comparison, unify the ranges. Finally tight_layout() arranges spacing and savefig with dpi=150 produces the report output — three lines, a professional figure.",
+     "ar": "المقياس العادل: اجعل لكل لوحة set_ylim خاصاً لتبقى البيانات صادقة؛ لكن لمقارنة مباشرة بين لوحتين وحّد المجالات. أخيراً ترتب tight_layout() المسافات وينتج savefig بـ dpi=150 ناتج التقرير — ثلاثة أسطر، شكل احترافي."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, axes = plt.subplots(1, 3)\naxes[0].plot([1, 2, 3], [2, 8, 5])\naxes[1].bar(['a', 'b'], [3, 5])\naxes[2].scatter([1, 2, 3], [2, 5, 7])\nfig.suptitle('report')\nplt.show()",
+    "out": null
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای چیدمان‌های پیچیده (پنل بزرگ + دو پنل کوچک) از gridspec استفاده کن: fig.add_gridspec(2, 2) و ax = fig.add_subplot(gs[0, :]) — پنل اول کل سطر بالا را می‌گیرد.",
+     "en": "Tip: for complex layouts (one big + two small panels) use gridspec: fig.add_gridspec(2, 2) and ax = fig.add_subplot(gs[0, :]) — the first panel takes the whole top row.",
+     "ar": "نصيحة: للتخطيطات المعقدة (لوحة كبيرة + اثنتان صغيرتان) استخدم gridspec: fig.add_gridspec(2, 2) و ax = fig.add_subplot(gs[0, :]) — تأخذ اللوحة الأولى الصف العلوي كاملاً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, axes = plt.subplots(1, 2)\naxes[0].plot([1, 2], [1, 4])\naxes[1].bar(['a', 'b'], [3, 5])\nfig.suptitle('report')\nprint(len(axes))\nprint(fig._suptitle.get_text())",
+    "out": "2\nreport"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "شکل دوبنلی بساز: پنل اول plot، پنل دوم hist از [1, 2, 2, 3]؛ suptitle='study'؛ تعداد محورها و متن suptitle را چاپ کن و با dpi=100 در /tmp/rep.png ذخیره کن.",
+    "en": "Build a two-panel figure: panel one a plot, panel two a hist of [1, 2, 2, 3]; suptitle='study'; print the axes count and the suptitle text, and save to /tmp/rep.png with dpi=100.",
+    "ar": "ابنِ شكلاً بلوحتين: الأولى plot والثانية hist لـ [1, 2, 2, 3]؛ suptitle='study'؛ اطبع عدد المحاور ونص suptitle واحفظ في /tmp/rep.png بـ dpi=100."
+   },
+   "starter": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nfig, axes = plt.subplots(1, 2)\n# axes[0].plot, axes[1].hist([1,2,2,3])\n# suptitle 'study', print len(axes) and suptitle text, savefig\n",
+   "hint": {
+    "fa": "fig.suptitle('study') بعد print(len(axes))، print(fig._suptitle.get_text()) و fig.savefig('/tmp/rep.png', dpi=100).",
+    "en": "fig.suptitle('study') then print(len(axes)), print(fig._suptitle.get_text()) and fig.savefig('/tmp/rep.png', dpi=100).",
+    "ar": "fig.suptitle('study') ثم print(len(axes)) و print(fig._suptitle.get_text()) و fig.savefig('/tmp/rep.png', dpi=100)."
+   },
+   "solution": "import matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as plt\nimport os\nfig, axes = plt.subplots(1, 2)\naxes[0].plot([1, 2], [1, 3])\naxes[1].hist([1, 2, 2, 3])\nfig.suptitle('study')\nprint(len(axes))\nprint(fig._suptitle.get_text())\nfig.savefig('/tmp/rep.png', dpi=100)\nprint(os.path.exists('/tmp/rep.png'))",
+   "expected": "2\nstudy\nTrue"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "plt.subplots(1, 3) چه می‌سازد؟",
+     "en": "What does plt.subplots(1, 3) build?",
+     "ar": "ماذا يبني plt.subplots(1, 3)؟"
+    },
+    "options": [
+     {
+      "fa": "سه محور در یک ردیف",
+      "en": "three axes in one row",
+      "ar": "ثلاثة محاور في صف"
+     },
+     {
+      "fa": "سه شکل جدا",
+      "en": "three separate figures",
+      "ar": "ثلاثة أشكال منفصلة"
+     },
+     {
+      "fa": "یک محور سه‌گانه",
+      "en": "one triple axis",
+      "ar": "محور ثلاثي واحد"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "suptitle کجاست و چه می‌کند؟",
+     "en": "Where is suptitle and what does it do?",
+     "ar": "أين suptitle وماذا تفعل؟"
+    },
+    "options": [
+     {
+      "fa": "بالای شکل؛ عنوان کلی همهٔ پنل‌ها",
+      "en": "above the figure; a common title for all panels",
+      "ar": "فوق الشكل؛ عنوان عام لكل اللوحات"
+     },
+     {
+      "fa": "پایین؛ برچسب محور",
+      "en": "below; an axis label",
+      "ar": "في الأسفل؛ علامة محور"
+     },
+     {
+      "fa": "داخل پنل؛ متن",
+      "en": "inside a panel; text",
+      "ar": "داخل اللوحة؛ نص"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "tight_layout چه می‌کند؟",
+     "en": "What does tight_layout do?",
+     "ar": "ماذا تفعل tight_layout؟"
+    },
+    "options": [
+     {
+      "fa": "فاصلهٔ پنل‌ها را خودکار می‌چیند",
+      "en": "auto-arranges panel spacing",
+      "ar": "ترتب مسافات اللوحات تلقائياً"
+     },
+     {
+      "fa": "رنگ‌ها را یکدست می‌کند",
+      "en": "unifies colors",
+      "ar": "توحد الألوان"
+     },
+     {
+      "fa": "داده را مرتب می‌کند",
+      "en": "sorts the data",
+      "ar": "ترتب البيانات"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "axes.plot(...) بدون اندیس",
+    "why": {
+     "fa": "axes یک آرایه است؛ باید axes[0].plot(...) بزنی. خطا 'numpy.ndarray' object has no attribute 'plot' می‌بینی.",
+     "en": "axes is an array; write axes[0].plot(...). You see 'numpy.ndarray' object has no attribute 'plot'.",
+     "ar": "axes مصفوفة؛ اكتب axes[0].plot(...). سترى 'numpy.ndarray' object has no attribute 'plot'."
+    }
+   }
+  ]
  }
 ]
