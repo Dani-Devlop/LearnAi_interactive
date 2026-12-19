@@ -2554,5 +2554,3105 @@ export const LESSONS = [
     }
    }
   ]
+ },
+ {
+  "id": "pandas-16-excel",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 16,
+  "minutes": 12,
+  "tags": [
+   "excel",
+   "io"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html",
+  "title": {
+   "fa": "خواندن و نوشتن Excel",
+   "en": "Reading and Writing Excel",
+   "ar": "قراءة وكتابة Excel"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی جدول را در فایل xlsx بنویسی و دوباره بخوانی، نام برگه را انتخاب کنی و بدانی Excel چه وقت ابزار درستی برای تبادل داده است.",
+   "en": "By the end of this lesson you can write a table to an xlsx file and read it back, choose a sheet name and know when Excel is the right exchange format.",
+   "ar": "بنهاية هذا الدرس تستطيع كتابة جدول في ملف xlsx وقراءته مجدداً، واختيار اسم الورقة، ومعرفة متى يكون Excel الصيغة المناسبة لتبادل البيانات."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "دنیای واقعی پر از فایل Excel است؛ pandas با دو دستور عضویت این باشگاه را می‌دهد: df.to_excel('file.xlsx') برای نوشتن و pd.read_excel('file.xlsx') برای خواندن. اگر در محیط واقعی خطای engine گرفتی، کتابخانهٔ openpyxl را نصب کن — pandas خودش از آن استفاده می‌کند.",
+     "en": "The real world is full of Excel files; pandas grants membership with two commands: df.to_excel('file.xlsx') to write and pd.read_excel('file.xlsx') to read. If you get an engine error in a real environment, install openpyxl — pandas uses it under the hood.",
+     "ar": "العالم الحقيقي مليء بملفات Excel؛ تمنحك pandas العضوية بأمرين: df.to_excel('file.xlsx') للكتابة و pd.read_excel('file.xlsx') للقراءة. إذا ظهر خطأ في المحرك فثبت openpyxl — pandas تستخدمه من الداخل."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "فایل Excel چند «برگه» دارد؛ با پارامتر sheet_name کدام برگه را می‌خواهی انتخاب می‌کنی. index=False موقع نوشتن یعنی ستون شمارهٔ ردیف را ننویس — تا موقع خواندن ستون بی‌نام اضافه نشود. برای جدول‌های چند برگه‌ای هم pd.ExcelFile همه را یک‌جا می‌دهد.",
+     "en": "An Excel file has several 'sheets'; the sheet_name parameter picks which one. index=False while writing means 'do not write the row-number column' — so reading does not add an unnamed column. For multi-sheet workbooks pd.ExcelFile gives you everything at once.",
+     "ar": "ملف Excel يحتوي عدة «أوراق»؛ معامل sheet_name يختار أي ورقة. و index=False عند الكتابة تعني «لا تكتب عمود رقم الصف» — فلا تظهر عمود بلا اسم عند القراءة. وللملفات متعددة الأوراق تعطيك pd.ExcelFile كل شيء دفعة واحدة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'city': ['tehran', 'shiraz'], 'pop': [9, 1.5]})\ndf.to_excel('/tmp/x.xlsx', index=False)\ndf2 = pd.read_excel('/tmp/x.xlsx')\nprint(df2.shape)\nprint(df2['city'].tolist())\nprint(df2['pop'].sum())",
+    "out": "(2, 2)\n['tehran', 'shiraz']\n10.5"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای نوشتن چند DataFrame در برگه‌های مختلف، pd.ExcelWriter بساز و با هر df.to_excel(writer, sheet_name='...') برگه بساز؛ در آخر writer.close().",
+     "en": "Tip: to write several DataFrames into different sheets, build pd.ExcelWriter and call df.to_excel(writer, sheet_name='...') per frame; finish with writer.close().",
+     "ar": "نصيحة: لكتابة عدة DataFrames في أوراق مختلفة، أنشئ pd.ExcelWriter ونادِ df.to_excel(writer, sheet_name='...') لكل جدول؛ وأنهِ بـ writer.close()."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'name': ['ali', 'sara'], 'score': [18, 15]})\ndf.to_excel('/tmp/y.xlsx', index=False, sheet_name='grades')\nback = pd.read_excel('/tmp/y.xlsx', sheet_name='grades')\nprint(back['score'].tolist())\nprint(list(back.columns))",
+    "out": "[18, 15]\n['name', 'score']"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "جدول فروش ('item', 'price') را در /tmp/sales.xlsx ذخیره کن (بدون index)، بخوان و مجموع قیمت‌ها را چاپ کن.",
+    "en": "Save a sales table ('item', 'price') into /tmp/sales.xlsx (without index), read it back and print the sum of prices.",
+    "ar": "احفظ جدول مبيعات ('item', 'price') في /tmp/sales.xlsx (بدون index)، ثم اقرأه واطبع مجموع الأسعار."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'item': ['pen', 'book'], 'price': [3000, 15000]})\n# save without index, read back, print price sum\n",
+   "hint": {
+    "fa": "df.to_excel('/tmp/sales.xlsx', index=False) بعد df2 = pd.read_excel(...) و print(df2['price'].sum()).",
+    "en": "df.to_excel('/tmp/sales.xlsx', index=False) then df2 = pd.read_excel(...) and print(df2['price'].sum()).",
+    "ar": "df.to_excel('/tmp/sales.xlsx', index=False) ثم df2 = pd.read_excel(...) و print(df2['price'].sum())."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'item': ['pen', 'book'], 'price': [3000, 15000]})\ndf.to_excel('/tmp/sales.xlsx', index=False)\ndf2 = pd.read_excel('/tmp/sales.xlsx')\nprint(df2['price'].sum())",
+   "expected": "18000"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "کدام پارامتر جلوی ستون اضافهٔ بی‌نام را می‌گیرد؟",
+     "en": "Which parameter prevents the extra unnamed column?",
+     "ar": "أي معامل يمنع العمود الإضافي غير المسماة؟"
+    },
+    "options": [
+     {
+      "fa": "index=False",
+      "en": "index=False",
+      "ar": "index=False"
+     },
+     {
+      "fa": "sheet_name",
+      "en": "sheet_name",
+      "ar": "sheet_name"
+     },
+     {
+      "fa": "header=0",
+      "en": "header=0",
+      "ar": "header=0"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "برگهٔ موردنظر با کدام پارامتر انتخاب می‌شود؟",
+     "en": "Which parameter picks the sheet?",
+     "ar": "أي معامل يختار الورقة؟"
+    },
+    "options": [
+     {
+      "fa": "sheet_name",
+      "en": "sheet_name",
+      "ar": "sheet_name"
+     },
+     {
+      "fa": "index",
+      "en": "index",
+      "ar": "index"
+     },
+     {
+      "fa": "columns",
+      "en": "columns",
+      "ar": "columns"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "پیش‌نیاز خواندن xlsx در محیط واقعی چیست؟",
+     "en": "What do you need to read xlsx in a real environment?",
+     "ar": "ما تحتاجه لقراءة xlsx في بيئة حقيقية؟"
+    },
+    "options": [
+     {
+      "fa": "کتابخانهٔ openpyxl",
+      "en": "the openpyxl library",
+      "ar": "مكتبة openpyxl"
+     },
+     {
+      "fa": "matplotlib",
+      "en": "matplotlib",
+      "ar": "matplotlib"
+     },
+     {
+      "fa": "هیچی؛ خود pandas کافی است",
+      "en": "nothing; pandas alone is enough",
+      "ar": "لا شيء؛ pandas تكفي"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "pd.read_excel('file.xlsx') با نصب‌نبودن openpyxl",
+    "why": {
+     "fa": "پیام ImportError دربارهٔ openpyxl می‌بینی؛ با pip install openpyxl حل می‌شود — در Pyodide با micropip.",
+     "en": "You see an ImportError about openpyxl; fix with pip install openpyxl — via micropip in Pyodide.",
+     "ar": "ترى ImportError عن openpyxl؛ الحل pip install openpyxl — عبر micropip في Pyodide."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-17-json-sql",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 17,
+  "minutes": 12,
+  "tags": [
+   "json",
+   "sql",
+   "io"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.read_json.html",
+  "title": {
+   "fa": "JSON و SQL: دو دروازهٔ دیگر",
+   "en": "JSON and SQL: Two More Gateways",
+   "ar": "JSON وSQL: بوابتان أخريان"
+  },
+  "goal": {
+   "fa": "در پایان این درس جدول را از/to JSON می‌بری، با sqlite3 یک پایگاه واقعی می‌سازی و نتیجهٔ یک کوئری SQL را مستقیم در DataFrame می‌بینی.",
+   "en": "By the end of this lesson you go to/from JSON, build a real database with sqlite3 and see an SQL query's result land straight in a DataFrame.",
+   "ar": "بنهاية هذا الدرس تنتقل من وإلى JSON، وتبني قاعدة بيانات حقيقية بـ sqlite3، وترى نتيجة استعلام SQL تهبط مباشرة في DataFrame."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "وب‌APIها عمدتاً با JSON حرف می‌زنند؛ df.to_json() و pd.read_json() این زبان را برای DataFrame ترجمه می‌کنند. حالت orient مهم است: 'records' یعنی لیستی از رکوردها — رایج‌ترین شکل در APIها. برای خروجی نهایی گزارش‌ها هم JSON سبک و همه‌جا قابل‌خواندن است.",
+     "en": "Web APIs mostly speak JSON; df.to_json() and pd.read_json() translate that language for a DataFrame. The orient option matters: 'records' means a list of records — the most common shape in APIs. JSON is also light and universally readable for final report exports.",
+     "ar": "تتحدث واجهات الويب غالباً بلغة JSON؛ تترجم df.to_json() و pd.read_json() هذه اللغة إلى DataFrame. وخيار orient مهم: 'records' تعني قائمة سجلات — الشكل الأكثر شيوعاً في الواجهات. و JSON خفيف ومقروء عالمياً لتصدير التقارير النهائية أيضاً."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "پایگاه دادهٔ واقعی نزدیک‌تر از فکر توست: sqlite3 در کتابخانهٔ استاندارد پایتون است. با df.to_sql جدول را می‌نویسی و با pd.read_sql هر کوئری SELECT را اجرا می‌کنی. مزیت: فیلتر و جمع را SQL انجام می‌دهد و فقط نتیجه به pandas می‌آید — برای دادهٔ بزرگ خیلی اقتصادی است.",
+     "en": "A real database is closer than you think: sqlite3 ships with Python's standard library. Write tables with df.to_sql and run any SELECT through pd.read_sql. The benefit: SQL does the filtering and aggregation and only the result reaches pandas — very economical for big data.",
+     "ar": "قاعدة البيانات الحقيقية أقرب مما تظن: sqlite3 ضمن مكتبة بايثون القياسية. اكتب الجداول بـ df.to_sql ونفذ أي SELECT عبر pd.read_sql. الميزة: تقوم SQL بالتصفية والتجميع ولا يصل إلى pandas إلا النتيجة — اقتصادية جداً للبيانات الكبيرة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'name': ['ali', 'sara'], 'score': [18, 15]})\nprint(df.to_json(orient='records'))\nback = pd.read_json(df.to_json(orient='records'))\nprint(back['score'].tolist())",
+    "out": "[{\"name\":\"ali\",\"score\":18},{\"name\":\"sara\",\"score\":15}]\n[18, 15]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: در این sandbox مسیر /tmp برای فایل پایگاه داده آزاد است؛ در پروژهٔ واقعی معمولاً ':memory:' می‌گذاری تا پایگاه در حافظه ساخته شود و سرعت پرواز کند.",
+     "en": "Tip: in this sandbox the /tmp path is free for database files; in a real project you usually pass ':memory:' so the database is built in RAM and flies.",
+     "ar": "نصيحة: في هذه البيئة مسار /tmp حر لملفات قواعد البيانات؛ وفي مشروع حقيقي تمرر عادة ':memory:' لتُبنى القاعدة في الذاكرة وتطير."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nimport sqlite3\nconn = sqlite3.connect('/tmp/t.db')\ndf = pd.DataFrame({'name': ['ali', 'sara'], 'age': [30, 25]})\ndf.to_sql('people', conn, if_exists='replace', index=False)\nback = pd.read_sql('SELECT name, age FROM people WHERE age > 26', conn)\nprint(back['name'].tolist())\nprint(len(back))",
+    "out": "['ali']\n1"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "جدول scores را در sqlite بنویس و با کوئری SQL فقط نمره‌های بالاتر یا مساوی ۱۷ را بگیر و لیست نام‌هایشان را چاپ کن.",
+    "en": "Write the scores table into sqlite and use an SQL query to fetch only scores >= 17, then print the list of their names.",
+    "ar": "اكتب جدول الدرجات في sqlite واستعلام SQL لجلب الدرجات >= 17 فقط، ثم اطبع قائمة الأسماء."
+   },
+   "starter": "import pandas as pd\nimport sqlite3\nconn = sqlite3.connect('/tmp/q.db')\ndf = pd.DataFrame({'name': ['ali', 'sara', 'omid'], 'score': [15, 17, 19]})\n# write to sql, SELECT score >= 17, print names list\n",
+   "hint": {
+    "fa": "WHERE score >= 17 در کوئری؛ بعد print(res['name'].tolist()).",
+    "en": "WHERE score >= 17 in the query; then print(res['name'].tolist()).",
+    "ar": "WHERE score >= 17 في الاستعلام؛ ثم print(res['name'].tolist())."
+   },
+   "solution": "import pandas as pd\nimport sqlite3\nconn = sqlite3.connect('/tmp/q.db')\ndf = pd.DataFrame({'name': ['ali', 'sara', 'omid'], 'score': [15, 17, 19]})\ndf.to_sql('scores', conn, if_exists='replace', index=False)\nres = pd.read_sql('SELECT name FROM scores WHERE score >= 17', conn)\nprint(res['name'].tolist())",
+   "expected": "['sara', 'omid']"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "orient='records' چه شکلی می‌سازد؟",
+     "en": "What shape does orient='records' build?",
+     "ar": "أي شكل يبنيه orient='records'؟"
+    },
+    "options": [
+     {
+      "fa": "لیستی از دیکشنری‌ها",
+      "en": "a list of dictionaries",
+      "ar": "قائمة قواميس"
+     },
+     {
+      "fa": "یک متن ساده",
+      "en": "a plain string",
+      "ar": "نصاً بسيطاً"
+     },
+     {
+      "fa": "یک ماتریس NumPy",
+      "en": "a NumPy matrix",
+      "ar": "مصفوفة NumPy"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "sqlite3 از کجا می‌آید؟",
+     "en": "Where does sqlite3 come from?",
+     "ar": "من أين يأتي sqlite3؟"
+    },
+    "options": [
+     {
+      "fa": "کتابخانهٔ استاندارد پایتون",
+      "en": "Python's standard library",
+      "ar": "المكتبة القياسية لباطن"
+     },
+     {
+      "fa": "خود pandas",
+      "en": "pandas itself",
+      "ar": "pandas نفسها"
+     },
+     {
+      "fa": "باید نصبش کنی",
+      "en": "you must install it",
+      "ar": "يجب تثبيتها"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "مزیت اجرای کوئری در SQL چیست؟",
+     "en": "What is the benefit of running queries in SQL?",
+     "ar": "ما فائدة تنفيذ الاستعلام في SQL؟"
+    },
+    "options": [
+     {
+      "fa": "فیلتر و جمع در موتور دیتابیس انجام می‌شود",
+      "en": "filtering and aggregation happen in the database engine",
+      "ar": "تتم التصفية والتجميع في محرك القاعدة"
+     },
+     {
+      "fa": "خروجی زیباتر است",
+      "en": "the output looks prettier",
+      "ar": "المخرجات أجمل"
+     },
+     {
+      "fa": "DataFrame را بزرگ‌تر می‌کند",
+      "en": "it enlarges the DataFrame",
+      "ar": "يكبّر DataFrame"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "pd.read_json('...') با نتیجهٔ تخت و بدون orient",
+    "why": {
+     "fa": "اگر شکل JSON با پیش‌فرض نمی‌خواند ستون‌ها به‌هم می‌ریزند؛ orient='records' یا 'columns' را صریح بده تا تفسیر مشخص شود.",
+     "en": "If the JSON shape does not match the default the columns scramble; pass orient='records' or 'columns' explicitly to fix interpretation.",
+     "ar": "إذا لم يطابق شكل JSON الافتراضية فستختلط الأعمدة؛ مرر orient='records' أو 'columns' صراحةً."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-18-index-reset",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 18,
+  "minutes": 12,
+  "tags": [
+   "index",
+   "reset",
+   "set"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html",
+  "title": {
+   "fa": "اندیس: set_index و reset_index",
+   "en": "The Index: set_index and reset_index",
+   "ar": "الفهرس: set_index و reset_index"
+  },
+  "goal": {
+   "fa": "در پایان این درس ستونی را به اندیس تبدیل می‌کنی، با loc مقدار از روی برچسب می‌گیری و با reset_index همه‌چیز را به شمارهٔ ساده برمی‌گردانی.",
+   "en": "By the end of this lesson you turn a column into the index, fetch a value by label with loc and bring everything back to plain numbers with reset_index.",
+   "ar": "بنهاية هذا الدرس تحوّل عموداً إلى فهرس، وتأخذ قيمة بالملصق عبر loc، وتعيد كل شيء إلى أرقام بسيطة بـ reset_index."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "اندیس مثل فهرست کتاب است: به‌جای «صفحهٔ سوم» می‌گویی «فصل جنگ». با set_index('city') شهر می‌شود کلید جست‌وجو و df.loc['tehran'] مستقیم آن ردیف را می‌دهد. اندیس خوب، سرعت و خوانایی را با هم می‌آورد.",
+     "en": "The index is like a book's table of contents: instead of 'page three' you say 'chapter war'. With set_index('city') the city becomes the lookup key and df.loc['tehran'] hands you that row directly. A good index brings speed AND readability.",
+     "ar": "الفهرس مثل فهرس كتاب: بدل «الصفحة الثالثة» تقول «فصل الحرب». مع set_index('city') يصبح المفتاح، و df.loc['tehran'] يعطيك الصف مباشرة. الفهرس الجيد يجلب السرعة والوضوح معاً."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "reset_index نقطهٔ مقابل است: اندیس را به ستون عادی برمی‌گرداند. drop=True یعنی «اندیس قدیمی را کلاً دور بریز» — معمولاً بعد از فیلتر یا groupby می‌خواهی شماره‌های تمیز از صفر. بدون drop، اندیس قدیمی به‌عنوان ستون جدید می‌ماند و گاهی دقیقاً همان چیزی است که می‌خواهی.",
+     "en": "reset_index is the opposite point: it turns the index back into a regular column. drop=True means 'throw the old index away' — you usually want clean numbers from zero after filtering or groupby. Without drop the old index stays as a new column, sometimes exactly what you want.",
+     "ar": "reset_index هي النقطة المقابلة: تعيد الفهرس عموداً عادياً. drop=True تعني «ارمِ الفهرس القديم» — تريد عادة أرقاماً نظيفة من الصفر بعد التصفية أو groupby. بدون drop يبقى الفهرس القديم عموداً جديداً، وأحياناً هذا بالضبط ما تريد."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'score': [10, 20, 30]}, index=['a', 'b', 'c'])\nprint(df.loc['b', 'score'])\ndf2 = df.reset_index(drop=True)\nprint(df2['score'].tolist())\ndf3 = df.set_index('score')\nprint(df3.loc[20].name)",
+    "out": "20\n[10, 20, 30]\n20"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: اندیس لزوماً یکتا نیست؛ روی اندیس تکراری loc یک گروه از ردیف‌ها می‌دهد. برای اندیس یکتا می‌توانی df.index.is_unique را چک کنی.",
+     "en": "Tip: the index need not be unique; on a repeated index loc returns a GROUP of rows. Check df.index.is_unique to confirm uniqueness.",
+     "ar": "نصيحة: الفهرس ليس بالضرورة فريداً؛ على فهرس مكرر تعيد loc مجموعة صفوف. تحقق من df.index.is_unique للتأكد."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'city': ['tehran', 'shiraz', 'tehran'], 'pop': [9, 1.5, 8.5]})\nd = df.set_index('city')\nprint(d.loc['tehran', 'pop'].tolist())\nprint(d.index.is_unique)",
+    "out": "[9.0, 8.5]\nFalse"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "اندیس را به شهر set کن، با loc جمعیت shiraz را بگیر و بعد با reset_index(drop=True) شماره‌های تمیز بساز و ردیف اول را چاپ کن.",
+    "en": "set_index to city, fetch shiraz's population with loc, then reset_index(drop=True) for clean numbers and print the first row.",
+    "ar": "اجعل الفهرس city، وخذ سكان shiraz بـ loc، ثم reset_index(drop=True) وأطبع الصف الأول."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'city': ['tehran', 'shiraz'], 'pop': [9, 1.5]})\n# 1) set_index('city')\n# 2) print df.loc['shiraz', 'pop']\n# 3) reset_index(drop=True) and print first row values\n",
+   "hint": {
+    "fa": "بعد از reset، سه خط چاپ کن: print(d.loc['shiraz', 'pop'])، print(d2['city'].iloc[0]) و print(d2['pop'].iloc[0]).",
+    "en": "After the reset, print three lines: print(d.loc['shiraz', 'pop']), print(d2['city'].iloc[0]) and print(d2['pop'].iloc[0]).",
+    "ar": "بعد إعادة الضبط اطبع ثلاثة أسطر: print(d.loc['shiraz', 'pop']) و print(d2['city'].iloc[0]) و print(d2['pop'].iloc[0])."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'city': ['tehran', 'shiraz'], 'pop': [9, 1.5]})\nd = df.set_index('city')\nprint(d.loc['shiraz', 'pop'])\nd2 = df.reset_index(drop=True)\nprint(d2['city'].iloc[0])\nprint(d2['pop'].iloc[0])",
+   "expected": "1.5\ntehran\n9.0"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "df.loc['tehran'] بر چه اساسی جست‌وجو می‌کند؟",
+     "en": "What does df.loc['tehran'] search by?",
+     "ar": "عما يبحث df.loc['tehran']؟"
+    },
+    "options": [
+     {
+      "fa": "برچسب اندیس",
+      "en": "the index label",
+      "ar": "ملصق الفهرس"
+     },
+     {
+      "fa": "شمارهٔ ردیف",
+      "en": "the row number",
+      "ar": "رقم الصف"
+     },
+     {
+      "fa": "مقدار ستون اول",
+      "en": "the first column's value",
+      "ar": "قيمة العمود الأول"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "reset_index(drop=True) چه می‌کند؟",
+     "en": "What does reset_index(drop=True) do?",
+     "ar": "ماذا تفعل reset_index(drop=True)؟"
+    },
+    "options": [
+     {
+      "fa": "اندیس را می‌اندازد و شماره می‌گذارد",
+      "en": "drops the index and numbers rows",
+      "ar": "ترمي الفهرس وترقّم الصفوف"
+     },
+     {
+      "fa": "اندیس را مرتب می‌کند",
+      "en": "sorts the index",
+      "ar": "ترتب الفهرس"
+     },
+     {
+      "fa": "ستون‌ها را حذف می‌کند",
+      "en": "deletes columns",
+      "ar": "تحذف الأعمدة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "اندیس می‌تواند تکراری باشد؟",
+     "en": "Can the index be duplicated?",
+     "ar": "هل يمكن تكرار الفهرس؟"
+    },
+    "options": [
+     {
+      "fa": "بله؛ loc آن‌وقت گروه می‌دهد",
+      "en": "yes; loc then returns a group",
+      "ar": "نعم؛ تعيد loc مجموعة"
+     },
+     {
+      "fa": "نه، هرگز",
+      "en": "no, never",
+      "ar": "لا، أبداً"
+     },
+     {
+      "fa": "فقط برای اعداد",
+      "en": "only for numbers",
+      "ar": "للأرقام فقط"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df.loc[0] روی اندیس برچسب‌دار",
+    "why": {
+     "fa": "loc با برچسب کار می‌کند نه شماره؛ اگر ۰ برچسب نداشته باشد KeyError می‌گیری. برای شماره از iloc استفاده کن.",
+     "en": "loc works by label, not position; if 0 is not a label you get KeyError. Use iloc for positions.",
+     "ar": "loc تعمل بالملصق لا بالموضع؛ إذا لم يكن 0 ملصقاً تحصل على KeyError. استخدم iloc للمواضع."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-19-dupes-dtypes",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 19,
+  "minutes": 12,
+  "tags": [
+   "duplicates",
+   "dtypes",
+   "cleaning"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html",
+  "title": {
+   "fa": "تکراری‌ها و dtypeها",
+   "en": "Duplicates and dtypes",
+   "ar": "المكررات والأنواع"
+  },
+  "goal": {
+   "fa": "در پایان این درس ردیف‌های تکراری را پیدا و حذف می‌کنی، dtype ستون‌ها را می‌بینی و تبدیل نوع برای آماده‌سازی داده را بلدی.",
+   "en": "By the end of this lesson you find and drop duplicate rows, inspect column dtypes and convert types to prepare data.",
+   "ar": "بنهاية هذا الدرس تجد الصفوف المكررة وتحذفها، وتفحص أنواع الأعمدة، وتحوّل الأنواع لتجهيز البيانات."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "دادهٔ واقعی تکرار دارد: یک فرم دوبار ثبت شده یا سنجر چند بار ترکیب شده. df.duplicated() برای هر ردیف می‌گوید «قبلاً دیدمت؟» و drop_duplicates() تکراری‌ها را می‌اندازد؛ با subset فقط چند ستون مشخص را ملاک قرار می‌دهی.",
+     "en": "Real data has duplicates: a form submitted twice or a phone merged twice. df.duplicated() tells each row 'seen you before?' and drop_duplicates() drops them; with subset you pick specific columns as the criterion.",
+     "ar": "البيانات الحقيقية بها مكررات: استمارة أُرسلت مرتين أو هاتف دُمج مرتين. df.duplicated() تقول لكل صف «رأيتك سابقاً؟» و drop_duplicates() تُسقطها؛ و subset تحدد أعمدة معينة كمعيار."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "دوtester سلامت داده: df.dtypes نوع هر ستون را نشان می‌دهد و astype تبدیل می‌کند. کلاسیک‌ترین bug داده‌ای: عدد که به‌صورت متن خوانده شده ('۱۲')؛ با astype(int) یا pd.to_numeric درستش کن. dtype درست = محاسبهٔ درست.",
+     "en": "Two data-health testers: df.dtypes shows each column's type and astype converts. The classic data bug: a number read as text ('12'); fix with astype(int) or pd.to_numeric. Right dtype = right math.",
+     "ar": "مختبران صحة البيانات: df.dtypes تعرض نوع كل عمود و astype تحوّل. الخطأ الكلاسيكي: رقم قُرئ كنص ('12')؛ أصلحه بـ astype(int) أو pd.to_numeric. النوع الصحيح = الحساب الصحيح."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 2, 3], 'y': ['a', 'b', 'b', 'c']})\nprint(df.duplicated().sum())\nprint(df.drop_duplicates().shape[0])\nprint(df['x'].dtype)",
+    "out": "1\n3\nint64"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: keep='last' یعنی از هر گروه تکراری، آخرین را نگه دار؛ برای «آخرین وضعیت ثبت‌نام» طلایی است.",
+     "en": "Tip: keep='last' keeps the LAST row of each duplicate group; golden for 'latest registration status'.",
+     "ar": "نصيحة: keep='last' تحتفظ بآخر صف من كل مجموعة مكررة؛ ذهبية لـ«آخر حالة تسجيل»."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'age': ['12', '30', '25']})\nprint(df['age'].dtype)\nprint(df['age'].astype(int).sum())\nprint(pd.to_numeric(df['age'], errors='coerce').tolist())",
+    "out": "object\n67\n[12, 30, 25]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "از جدول فروش تکراری‌ها را حذف کن (ملاک: ستون id) و تعداد ردیف‌های باقی‌مانده را چاپ کن؛ بعد dtype ستون price متنی را به عدد ببر و مجموع را چاپ کن.",
+    "en": "Drop duplicates from the sales table (criterion: the id column) and print the remaining row count; then convert the textual price column to numbers and print the sum.",
+    "ar": "احذف المكررات من جدول المبيعات (المعيار: عمود id) واطبع عدد الصفوف المتبقية؛ ثم حوّل عمود السعر النصي إلى أرقام واطبع المجموع."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'id': [1, 2, 2, 3], 'price': ['10', '20', '20', '30']})\n# 1) drop_duplicates(subset=['id']) -> row count\n# 2) convert price to int, print sum\n",
+   "hint": {
+    "fa": "d = df.drop_duplicates(subset=['id']) بعد len(d) و d['price'].astype(int).sum().",
+    "en": "d = df.drop_duplicates(subset=['id']) then len(d) and d['price'].astype(int).sum().",
+    "ar": "d = df.drop_duplicates(subset=['id']) ثم len(d) و d['price'].astype(int).sum()."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'id': [1, 2, 2, 3], 'price': ['10', '20', '20', '30']})\nd = df.drop_duplicates(subset=['id'])\nprint(len(d))\nprint(d['price'].astype(int).sum())",
+   "expected": "3\n60"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "df.duplicated() چه چیزی می‌دهد؟",
+     "en": "What does df.duplicated() give?",
+     "ar": "ماذا تعيد df.duplicated()؟"
+    },
+    "options": [
+     {
+      "fa": "آرایهٔ bool برای هر ردیف",
+      "en": "a bool array per row",
+      "ar": "مصفوفة منطقية لكل صف"
+     },
+     {
+      "fa": "تعداد تکراری‌ها فقط",
+      "en": "just the duplicate count",
+      "ar": "عدد المكررات فقط"
+     },
+     {
+      "fa": "جدول بدون تکراری‌ها",
+      "en": "the table without duplicates",
+      "ar": "الجدول بلا مكررات"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "ستون '12' از نوع object است؛ چطور عددش کنی؟",
+     "en": "Column '12' is object; how to make it numeric?",
+     "ar": "العمود '12' من نوع object؛ كيف تجعله رقماً؟"
+    },
+    "options": [
+     {
+      "fa": "astype(int) یا pd.to_numeric",
+      "en": "astype(int) or pd.to_numeric",
+      "ar": "astype(int) أو pd.to_numeric"
+     },
+     {
+      "fa": "drop_duplicates",
+      "en": "drop_duplicates",
+      "ar": "drop_duplicates"
+     },
+     {
+      "fa": "set_index",
+      "en": "set_index",
+      "ar": "set_index"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "subset=['email'] در drop_duplicates چه می‌کند؟",
+     "en": "What does subset=['email'] do in drop_duplicates?",
+     "ar": "ماذا تفعل subset=['email'] في drop_duplicates؟"
+    },
+    "options": [
+     {
+      "fa": "فقط بر اساس ایمیل مقایسه می‌کند",
+      "en": "compares only by email",
+      "ar": "تقارن بالبريد فقط"
+     },
+     {
+      "fa": "ستون ایمیل را حذف می‌کند",
+      "en": "deletes the email column",
+      "ar": "تحذف عمود البريد"
+     },
+     {
+      "fa": "ایمیل‌ها را مرتب می‌کند",
+      "en": "sorts emails",
+      "ar": "ترتب البريدات"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df['age'].astype(int) وقتی 'ab' در داده است",
+    "why": {
+     "fa": "متن غیرعددی ValueError می‌دهد؛ اگر می‌خواهی بی‌خطر باشد pd.to_numeric(..., errors='coerce') — مقدار بد می‌شود NaN.",
+     "en": "Non-numeric text raises ValueError; to stay safe use pd.to_numeric(..., errors='coerce') — bad values become NaN.",
+     "ar": "النص غير الرقمي يرفع ValueError؛ لتكون آمناً استخدم pd.to_numeric(..., errors='coerce') — القيم السيئة تصبح NaN."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-20-strings",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 20,
+  "minutes": 12,
+  "tags": [
+   "str",
+   "text",
+   "accessor"
+  ],
+  "points": 10,
+  "animation": "str-accessor",
+  "docs": "https://pandas.pydata.org/docs/user_guide/text.html",
+  "title": {
+   "fa": "str: جعبه‌ابزار متن",
+   "en": "str: The Text Toolbox",
+   "ar": "str: صندوق أدوات النص"
+  },
+  "goal": {
+   "fa": "در پایان این درس با accesor .str روی کل ستون متن کار می‌کنی: بزرگ‌کردن، طول، برش، جایگزینی و جست‌وجو — بدون حتی یک حلقه.",
+   "en": "By the end of this lesson you work on a whole text column with the .str accessor: uppercasing, length, slicing, replacing and searching — without a single loop.",
+   "ar": "بنهاية هذا الدرس تعمل على عمود نصي كامل بـ .str: التكبير، الطول، التقطيع، الاستبدال والبحث — دون أي حلقة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "accesor .str مثل جعبه‌ابزاری است که روی هر عضو ستون، همان متد رشتهٔ پایتونی را اجرا می‌کند: df['name'].str.upper() همه را بزرگ می‌کند. زیرش همان مقایسهٔ برداری NumPy است؛ برای صدها هزار ردیف هم لحظه‌ای تمام می‌شود.",
+     "en": "The .str accessor is a toolbox that runs Python's string methods on every member of a column: df['name'].str.upper() uppercases all. Under the hood it is NumPy's vectorization; even hundreds of thousands of rows finish in a moment.",
+     "ar": "الملحق .str صندوق أدوات ينفذ دوال نص بايثون على كل عضو في العمود: df['name'].str.upper() تكبر الجميع. تحت الغطاء هي التعميم الشعاعي لـ NumPy؛ مئات الآلاف من الصفوف تنتهي في لحظة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "ابزارهای پرکاربرد: str.len() طول، str[:3] برش، str.replace('x', 'y') جایگزینی، str.contains('a') جست‌وجو (خروجی bool برای mask!) و str.strip() پاک‌سازی فاصله‌ها. ترکیب چند تای آن‌ها یک خط «پاک‌سازی نام» می‌سازد.",
+     "en": "Popular tools: str.len() length, str[:3] slicing, str.replace('x', 'y') replacement, str.contains('a') search (a bool output for masks!) and str.strip() whitespace cleanup. Combining a few builds a one-line 'name cleanup'.",
+     "ar": "الأدوات الشائعة: str.len() الطول، str[:3] التقطيع، str.replace('x', 'y') الاستبدال، str.contains('a') البحث (ناتج منطقي للأقنعة!) و str.strip() تنظيف المسافات. ودمج بعضها يبني «تنظيف الأسماء» بسطر واحد."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'name': ['ali', 'sara', 'OMID']})\nprint(df['name'].str.upper().tolist())\nprint(df['name'].str.len().tolist())\nprint(df['name'].str.contains('a').sum())",
+    "out": "['ALI', 'SARA', 'OMID']\n[3, 4, 4]\n2"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: str.contains به بزرگی و کوچکی حساس است؛ case=False بده تا 'ALI' هم با 'ali' پیدا شود. برای الگوهای پیچیده، regex هم می‌پذیرد.",
+     "en": "Tip: str.contains is case-sensitive; pass case=False so 'ALI' matches 'ali'. It also accepts regex for complex patterns.",
+     "ar": "نصيحة: str.contains حساسة لحالة الأحرف؛ مرر case=False ليتطابق 'ALI' مع 'ali'. وتقبل regex للأنماط المعقدة أيضاً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nraw = pd.DataFrame({'name': ['  ali ', 'sara!', 'OMID']})\nclean = raw['name'].str.strip().str.rstrip('!').str.title()\nprint(clean.tolist())\nprint(raw['name'].str[:2].tolist())",
+    "out": "['Ali', 'Sara', 'Omid']\n['  ', 'sa', 'OM']"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای ستون product با مقادیر [' chair ', 'TABLE', 'sofa'] :فاصله‌ها را strip کن، به حروف بزرگ ببر و طول هرکدام را چاپ کن.",
+    "en": "For the product column with values [' chair ', 'TABLE', 'sofa']: strip whitespace, uppercase and print each length.",
+    "ar": "لعمود المنتجات [' chair ', 'TABLE', 'sofa']: نظّف المسافات، كبّر الحروف واطبع طول كل واحد."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'product': [' chair ', 'TABLE', 'sofa']})\n# 1) strip then upper -> print list\n# 2) print lengths list\n",
+   "hint": {
+    "fa": "c = df['product'].str.strip().str.upper() بعد print(c.tolist()) و print(c.str.len().tolist()).",
+    "en": "c = df['product'].str.strip().str.upper() then print(c.tolist()) and print(c.str.len().tolist()).",
+    "ar": "c = df['product'].str.strip().str.upper() ثم print(c.tolist()) و print(c.str.len().tolist())."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'product': [' chair ', 'TABLE', 'sofa']})\nc = df['product'].str.strip().str.upper()\nprint(c.tolist())\nprint(c.str.len().tolist())",
+   "expected": "['CHAIR', 'TABLE', 'SOFA']\n[5, 5, 4]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": ".str.upper() روی چه چیزی اجرا می‌شود؟",
+     "en": "What does .str.upper() run on?",
+     "ar": "على ماذا تنفذ .str.upper()؟"
+    },
+    "options": [
+     {
+      "fa": "همهٔ عضوهای ستون هم‌زمان",
+      "en": "every member of the column at once",
+      "ar": "كل أعضاء العمود دفعة واحدة"
+     },
+     {
+      "fa": "فقط ردیف اول",
+      "en": "only the first row",
+      "ar": "الصف الأول فقط"
+     },
+     {
+      "fa": "کل DataFrame",
+      "en": "the whole DataFrame",
+      "ar": "كامل DataFrame"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "خروجی str.contains چه نوعی است؟",
+     "en": "What type does str.contains return?",
+     "ar": "أي نوع تعيد str.contains؟"
+    },
+    "options": [
+     {
+      "fa": "آرایهٔ bool برای mask",
+      "en": "a bool array for masking",
+      "ar": "مصفوفة منطقية للقناع"
+     },
+     {
+      "fa": "رشته",
+      "en": "a string",
+      "ar": "سلسلة"
+     },
+     {
+      "fa": "عدد",
+      "en": "a number",
+      "ar": "رقم"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "case=False در contains چه می‌کند؟",
+     "en": "What does case=False do in contains?",
+     "ar": "ماذا تفعل case=False في contains؟"
+    },
+    "options": [
+     {
+      "fa": "حساس به بزرگ/کوچکی را خاموش می‌کند",
+      "en": "turns off case sensitivity",
+      "ar": "تطفئ حساسية الحالة"
+     },
+     {
+      "fa": "خروجی را مرتب می‌کند",
+      "en": "sorts the output",
+      "ar": "ترتب الناتج"
+     },
+     {
+      "fa": "regex را خاموش می‌کند",
+      "en": "turns off regex",
+      "ar": "تطفئ regex"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df['name'].upper()",
+    "why": {
+     "fa": "DataFrame متد upper ندارد؛ باید از accesor رد شوی: df['name'].str.upper().",
+     "en": "A DataFrame has no upper method; go through the accessor: df['name'].str.upper().",
+     "ar": "لا يملك DataFrame دالة upper؛ اعبر الملحق: df['name'].str.upper()."
+    }
+   },
+   {
+    "bad": "df['name'].str.upper() روی ستون عددی",
+    "why": {
+     "fa": "str فقط برای dtype متن کار می‌کند و AttributeError می‌دهد؛ اول با astype(str) متنش کن.",
+     "en": "str works only on text dtypes and raises AttributeError; first convert with astype(str).",
+     "ar": "تعمل str على أنواع النص فقط وترفع AttributeError؛ حوّل أولاً بـ astype(str)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-21-apply-map",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 21,
+  "minutes": 12,
+  "tags": [
+   "apply",
+   "map",
+   "assign"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html",
+  "title": {
+   "fa": "apply و map: تابع خودت روی داده",
+   "en": "apply and map: Your Function on Data",
+   "ar": "apply وmap: دالتك على البيانات"
+  },
+  "goal": {
+   "fa": "در پایان این درس تابع دلخواهت را با map روی یک ستون، با apply روی ردیف‌ها اجرا می‌کنی و ستون جدید را بی‌خطر با assign می‌سازی.",
+   "en": "By the end of this lesson you run your own function on a column with map, on rows with apply, and build new columns safely with assign.",
+   "ar": "بنهاية هذا الدرس تنفذ دالتك على عمود بـ map، وعلى الصفوف بـ apply، وتبني أعمدة جديدة بأمان بـ assign."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "وقتی منطق تو از عملگرهای آماده پیچیده‌تر است، تابع خودت را بنویس و بسپار pandas روی همهٔ ردیف‌ها اجرا کند: map برای یک ستون (هر مقدار جداگانه)، apply برای ردیف کامل (axis=1 یعنی هر بار یک ردیف). خروجی مستقیم یک ستون/جدول جدید است.",
+     "en": "When your logic is more complex than the ready-made operators, write your function and let pandas run it over the data: map for one column (each value separately), apply for a whole row (axis=1 means one row at a time). The output is directly a new column/table.",
+     "ar": "عندما يكون منطقك أعقد من العوامل الجاهزة، اكتب دالتك ودع pandas تنفذها على البيانات: map لعمود واحد (كل قيمة على حدة)، و apply لصف كامل (axis=1 تعني صفاً في كل مرة). الناتج مباشرة عمود/جدول جديد."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "قانون طلایی: اگر عمل با توابع pandas قابل‌نوشتن است، همان را بزن — ده‌ها برابر سریع‌تر است چون map/apply پایتون را دونه‌دونه صدا می‌زنند. assign هم ستون جدید را در جدول موقتی می‌سازد بدون تغییر نسخهٔ اصلی — دوست زنجیره‌سازی در درس پیشرفته.",
+     "en": "Golden rule: if the operation is writable with pandas functions, prefer them — tens of times faster because map/apply call Python per item. assign builds a new column in a temporary table without touching the original — the friend of chaining in the advanced lesson.",
+     "ar": "القاعدة الذهبية: إذا كان يمكن كتابة العملية بدوال pandas ففضلها — أسرع عشرات المرات لأن map/apply تستدعي بايثون لعنصر عنصر. و assign تبني عموداً جديداً في جدول مؤقت دون تغيير الأصل — صديقة التسلسل في الدرس المتقدم."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'price': [10, 25, 40]})\nprint(df['price'].map(lambda p: p * 2).tolist())\nprint(df.apply(lambda row: row['price'] + 1, axis=1).tolist())\nprint(df.assign(new=df['price'] * 3)['new'].tolist())",
+    "out": "[20, 50, 80]\n[11, 26, 41]\n[30, 75, 120]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: map با دیکشنری هم کار می‌کند: df['team'].map({'A': 'Ali', 'B': 'Sara'}) — هر کلید به مقدارش ترجمه می‌شود و کلید غایب NaN می‌شود.",
+     "en": "Tip: map also takes a dictionary: df['team'].map({'A': 'Ali', 'B': 'Sara'}) — each key translates to its value and missing keys become NaN.",
+     "ar": "نصيحة: تقبل map قاموساً أيضاً: df['team'].map({'A': 'Ali', 'B': 'Sara'}) — كل مفتاح يترجم لقيمته والمفاتيح الغائبة تصبح NaN."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'name': ['ali', 'sara'], 'score': [19, 14]})\ngrade = df['score'].map(lambda s: 'great' if s >= 18 else 'ok')\nprint(grade.tolist())\nprint(df.assign(dbl=df['score'] * 2)['dbl'].tolist())",
+    "out": "['great', 'ok']\n[38, 28]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای قیمت‌های [8, 12, 20] با map یک ستون «گرون/ارزون» بساز (>=۱۰ گرون) و لیستش را چاپ کن؛ بعد با assign ستون price_with_tax (۱۱ درصد) بساز و گردشدهٔ چاپ کن.",
+    "en": "For prices [8, 12, 20] build an 'expensive/cheap' column with map (>=10 expensive) and print the list; then with assign build price_with_tax (+11%) and print it rounded.",
+    "ar": "للأسعار [8, 12, 20] ابني عمود «غالي/رخيص» بـ map (>=10 غالي) واطبع القائمة؛ ثم بـ assign ابني price_with_tax (+11%) واطبعها مقربة."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'price': [8, 12, 20]})\n# 1) map -> 'expensive' if >= 10 else 'cheap'\n# 2) assign price_with_tax = price * 1.11 rounded\n",
+   "hint": {
+    "fa": "print(df['price'].map(lambda p: 'expensive' if p >= 10 else 'cheap').tolist()) و df.assign(tax=(df['price'] * 1.11).round(2))['tax'].tolist().",
+    "en": "print(df['price'].map(lambda p: 'expensive' if p >= 10 else 'cheap').tolist()) and df.assign(tax=(df['price'] * 1.11).round(2))['tax'].tolist().",
+    "ar": "print(df['price'].map(lambda p: 'expensive' if p >= 10 else 'cheap').tolist()) و df.assign(tax=(df['price'] * 1.11).round(2))['tax'].tolist()."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'price': [8, 12, 20]})\nprint(df['price'].map(lambda p: 'expensive' if p >= 10 else 'cheap').tolist())\ntax = df.assign(tax=(df['price'] * 1.11).round(2))\nprint(tax['tax'].tolist())",
+   "expected": "['cheap', 'expensive', 'expensive']\n[8.88, 13.32, 22.2]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "map روی چه چیزی اجرا می‌شود؟",
+     "en": "What does map run on?",
+     "ar": "على ماذا تنفذ map؟"
+    },
+    "options": [
+     {
+      "fa": "یک ستون (Series)، عضو به عضو",
+      "en": "one column (Series), member by member",
+      "ar": "عمود واحد، عضواً عضواً"
+     },
+     {
+      "fa": "کل جدول",
+      "en": "the whole table",
+      "ar": "الجدول كله"
+     },
+     {
+      "fa": "فقط اندیس",
+      "en": "the index only",
+      "ar": "الفهرس فقط"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "axis=1 در apply یعنی چه؟",
+     "en": "What does axis=1 mean in apply?",
+     "ar": "ماذا يعني axis=1 في apply؟"
+    },
+    "options": [
+     {
+      "fa": "هر بار یک ردیف کامل داده می‌شود",
+      "en": "a full row is given each time",
+      "ar": "يُعطى صف كامل كل مرة"
+     },
+     {
+      "fa": "هر بار یک ستون",
+      "en": "a column each time",
+      "ar": "عمود كل مرة"
+     },
+     {
+      "fa": "مستقیم روی NumPy",
+      "en": "straight on NumPy",
+      "ar": "مباشرة على NumPy"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "چرا توابع pandas از map سریع‌ترند؟",
+     "en": "Why are pandas functions faster than map?",
+     "ar": "لماذا دوال pandas أسرع من map؟"
+    },
+    "options": [
+     {
+      "fa": "برداری‌اند؛ پایتون دونه‌دونه صدا نمی‌زند",
+      "en": "they are vectorized; no per-item Python calls",
+      "ar": "شعاعية؛ لا تستدعي بايثون لعنصر عنصر"
+     },
+     {
+      "fa": "چون map کپی می‌گیرد",
+      "en": "because map copies",
+      "ar": "لأن map تنسخ"
+     },
+     {
+      "fa": "تصادفی است",
+      "en": "it is random",
+      "ar": "عشوائي"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df.apply(lambda r: r + 1) با فرض ردیف",
+    "why": {
+     "fa": "پیش‌فرض apply axis=0 است یعنی ستون‌به‌ستون؛ برای ردیف صریح بنویس axis=1 تا هر بار کل ردیف بگیرد.",
+     "en": "apply defaults to axis=0 (column by column); write axis=1 explicitly to receive a whole row each time.",
+     "ar": "افتراض apply هو axis=0 (عموداً بعمود)؛ اكتب axis=1 صراحةً لتأخذ صفاً كاملاً كل مرة."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-22-groupby-transform",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 22,
+  "minutes": 12,
+  "tags": [
+   "groupby",
+   "transform"
+  ],
+  "points": 10,
+  "animation": "groupby-transform",
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.GroupBy.transform.html",
+  "title": {
+   "fa": "groupby + transform",
+   "en": "groupby + transform",
+   "ar": "groupby + transform"
+  },
+  "goal": {
+   "fa": "در پایان این درس فرق agg و transform را می‌فهمی، میانگین هر گروه را به همهٔ ردیف‌های همان گروه برمی‌گردانی و «انحراف از میانگین گروه» را حساب می‌کنی.",
+   "en": "By the end of this lesson you understand agg vs transform, broadcast each group's mean back onto every row of that group and compute 'deviation from the group mean'.",
+   "ar": "بنهاية هذا الدرس تفهم الفرق بين agg و transform، وتعيد متوسط كل مجموعة إلى كل صفوفها، وتحسب «الانحراف عن متوسط المجموعة»."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "agg هر گروه را به یک عدد خلاصه می‌کند (۴ گروه = ۴ سطر)؛ اما transform نتیجه را به همان اندازهٔ اولیه برمی‌گرداند (۴ گروه = همچنان همهٔ ردیف‌ها). یعنی transform جواب گروه را «تا هر ردیف می‌رساند» — برای ستون‌سازی آماری عالی است.",
+     "en": "agg shrinks each group to one number (4 groups = 4 rows); transform returns the result at the ORIGINAL size (4 groups but still every row). So transform 'delivers the group's answer to each row' — perfect for building statistical columns.",
+     "ar": "تقلص agg كل مجموعة إلى رقم واحد (4 مجموعات = 4 صفوف)؛ أما transform فتعيد النتيجة بالحجم الأصلي (4 مجموعات وكل الصفوف تبقى). أي أن transform «توصل جواب المجموعة إلى كل صف» — مثالية لبناء أعمدة إحصائية."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "پرکاربردترین الگو: ستون میانگین تیم کنار هر بازیکن؛ بعد تفریق ساده = «سهم فرد از تیم». همین الگو در «نمره نسبت به میانگین کلاس»، «فروش نسبت به میانگین فروشگاه» و هر جا مقایسهٔ فرد با گروهش زندگی می‌کند.",
+     "en": "The most used pattern: a column with the team's mean next to every player; then a simple subtraction = 'the individual's contribution to the team'. The same pattern lives in 'score vs class average' and 'sales vs store average' — anywhere you compare an individual with its group.",
+     "ar": "النمط الأكثر استخداماً: عمود متوسط الفريق بجانب كل لاعب؛ ثم طرح بسيط = «مساهمة الفرد في الفريق». يعيش النمط نفسه في «الدرجة مقابل متوسط الصف» و«المبيعات مقابل متوسط المتجر» — أينما قارنت الفرد بمجموعته."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'team': ['A', 'A', 'B', 'B'], 'pts': [10, 20, 30, 40]})\nprint(df.groupby('team')['pts'].transform('mean').tolist())\nprint((df['pts'] - df.groupby('team')['pts'].transform('mean')).tolist())",
+    "out": "[15.0, 15.0, 35.0, 35.0]\n[-5.0, 5.0, -5.0, 5.0]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: transform با lambda هم کار می‌کند: transform(lambda x: x.max() - x.min()) — برای هر گروه یک بازه می‌سازد و به همهٔ ردیف‌ها برمی‌گرداند.",
+     "en": "Tip: transform also takes a lambda: transform(lambda x: x.max() - x.min()) — builds a range per group and hands it back to every row.",
+     "ar": "نصيحة: تقبل transform دالة lambda أيضاً: transform(lambda x: x.max() - x.min()) — تبني مدى لكل مجموعة وتعيده لكل صفوفها."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'team': ['A', 'A', 'B'], 'pts': [10, 30, 40]})\nnormalized = df['pts'] / df.groupby('team')['pts'].transform('sum')\nprint(normalized.round(2).tolist())",
+    "out": "[0.25, 0.75, 1.0]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای سه مغازه با فروش‌های مختلف، ستون «فروش نسبت به میانگین مغازهٔ خودش» بساز و مقادیرش را با round(2) چاپ کن.",
+    "en": "For three stores with different sales, build a 'sales relative to its own store's mean' column and print its values rounded to 2 decimals.",
+    "ar": "لثلاثة متاجر بمبيعات مختلفة، ابنِ عمود «المبيعات نسبةً لمتوسط متجرها» واطبع القيم مقربة لمنزلتين."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'store': ['X', 'X', 'Y'], 'sales': [100, 200, 50]})\n# ratio = sales / group mean, print rounded list\n",
+   "hint": {
+    "fa": "ratio = df['sales'] / df.groupby('store')['sales'].transform('mean') بعد print(ratio.round(2).tolist()).",
+    "en": "ratio = df['sales'] / df.groupby('store')['sales'].transform('mean') then print(ratio.round(2).tolist()).",
+    "ar": "ratio = df['sales'] / df.groupby('store')['sales'].transform('mean') ثم print(ratio.round(2).tolist())."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'store': ['X', 'X', 'Y'], 'sales': [100, 200, 50]})\nratio = df['sales'] / df.groupby('store')['sales'].transform('mean')\nprint(ratio.round(2).tolist())",
+   "expected": "[0.67, 1.33, 1.0]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "خروجی transform چه اندازه‌ای دارد؟",
+     "en": "What size is transform's output?",
+     "ar": "أي حجم لناتج transform؟"
+    },
+    "options": [
+     {
+      "fa": "هم‌اندازهٔ جدول اولیه",
+      "en": "the same size as the original table",
+      "ar": "بنفس حجم الجدول الأصلي"
+     },
+     {
+      "fa": "به تعداد گروه‌ها",
+      "en": "one row per group",
+      "ar": "صف لكل مجموعة"
+     },
+     {
+      "fa": "یک عدد",
+      "en": "one number",
+      "ar": "رقم واحد"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "کدام «انحراف از میانگین گروه» را می‌سازد؟",
+     "en": "Which builds 'deviation from the group mean'?",
+     "ar": "أي منها تبني «الانحراف عن متوسط المجموعة»؟"
+    },
+    "options": [
+     {
+      "fa": "value - groupby(...).transform('mean')",
+      "en": "value - groupby(...).transform('mean')",
+      "ar": "value - groupby(...).transform('mean')"
+     },
+     {
+      "fa": "groupby(...).agg('mean')",
+      "en": "groupby(...).agg('mean')",
+      "ar": "groupby(...).agg('mean')"
+     },
+     {
+      "fa": "value.mean()",
+      "en": "value.mean()",
+      "ar": "value.mean()"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "agg با ۴ گروه چند سطر می‌دهد؟",
+     "en": "With 4 groups, how many rows does agg give?",
+     "ar": "مع 4 مجموعات كم صفاً تعطي agg؟"
+    },
+    "options": [
+     {
+      "fa": "۴",
+      "en": "4",
+      "ar": "4"
+     },
+     {
+      "fa": "تعداد ردیف‌های جدول",
+      "en": "the table's row count",
+      "ar": "عدد صفوف الجدول"
+     },
+     {
+      "fa": "۱",
+      "en": "1",
+      "ar": "1"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df['pts'] - df.groupby('team')['pts'].mean()",
+    "why": {
+     "fa": "mean() فقط یکی در هر گروه می‌دهد و تراز ردیف‌ها به‌هم می‌ریزد؛ باید transform('mean') باشد تا به هر ردیف مقدار گروهش برسد.",
+     "en": "mean() gives one value per group and the rows misalign; it must be transform('mean') to hand each row its group's value.",
+     "ar": "mean() تعطي قيمة لكل مجموعة فيختل تراصف الصفوف؛ يجب transform('mean') ليوصل لكل صف قيمة مجموعته."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-23-melt-crosstab",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 23,
+  "minutes": 12,
+  "tags": [
+   "melt",
+   "crosstab",
+   "reshape"
+  ],
+  "points": 10,
+  "animation": "pivot-melt",
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.melt.html",
+  "title": {
+   "fa": "melt و crosstab: بلند و عریض",
+   "en": "melt and crosstab: Long and Wide",
+   "ar": "melt وcrosstab: طويل وعريض"
+  },
+  "goal": {
+   "fa": "در پایان این درس جدول عریض را با melt به فرمت بلند می‌بری، جدول فراوانی دو ستون را با crosstab می‌سازی و می‌فهمی هر فرمت برای چه کاری ساخته شده.",
+   "en": "By the end of this lesson you take a wide table to long format with melt, build a two-column frequency table with crosstab and know what each format is for.",
+   "ar": "بنهاية هذا الدرس تنقل الجدول العريض إلى الصيغة الطويلة بـ melt، وتبني جدول تكرار لعمودين بـ crosstab، وتعرف لماذا صُنع كل صيغة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "دو فرهنگ داده: «عریض» — هر موضوع یک ستون (خوانا برای گزارش) و «بلند» — همهٔ اندازه‌ها در دو ستون کلید/مقدار (استاندارد رسم، groupby و یادگیری ماشین). melt کارخانهٔ تبدیل عریض به بلند است؛ id_vars می‌گوید کدام ستون‌ها هویت بمانند.",
+     "en": "Two data cultures: 'wide' — one column per topic (readable for reports) and 'long' — all measurements in two key/value columns (the standard for plotting, groupby and machine learning). melt is the wide-to-long factory; id_vars says which columns stay as identity.",
+     "ar": "ثقافتان للبيانات: «عريض» — عمود لكل موضوع (مقروء للتقارير) و«طويل» — كل القياسات في عمودين مفتاح/قيمة (المعيار للرسم و groupby وتعلم الآلة). melt هي مصنع التحويل من العريض إلى الطويل؛ و id_vars تحدد الأعمدة التي تبقى هوية."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "crosstab مثل جدول تشکیل کلاس است: سطرها یک دسته، ستون‌ها دستهٔ دوم و هر خانه تعداد دیده‌شدن آن ترکیب. pd.crosstab(df['month'], df['k']) در یک خط جدول فراوانی می‌سازد؛ با normalize='index' به درصد سطری تبدیل می‌شود — عالی برای گزارش.",
+     "en": "crosstab is like a seating chart: rows are one category, columns a second, and each cell counts how often that combination appeared. pd.crosstab(df['month'], df['k']) builds a frequency table in one line; normalize='index' turns it into row percentages — great for reports.",
+     "ar": "crosstab مثل جدول تقسيم الفصول: الصفوف فئة، والأعمدة فئة ثانية، وكل خلية تحسب عدد ظهور ذلك المزيج. تبني pd.crosstab(df['month'], df['k']) جدول تكرار في سطر؛ و normalize='index' تحوله لنسب صفية — ممتازة للتقارير."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'month': ['jan', 'jan', 'feb'], 'k': ['rev', 'cost', 'rev'], 'v': [100, 60, 120]})\nwide = df.pivot(index='month', columns='k', values='v')\nprint(wide['rev'].tolist())\nprint(pd.melt(wide.reset_index(), id_vars=['month']).shape[0])\nprint(pd.crosstab(df['month'], df['k']).values.sum())",
+    "out": "[120.0, 100.0]\n4\n3"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: خروجی melt همیشه ستون‌های variable و value دارد؛ با var_name و value_name اسم‌های فارسی/دلخواه بگذار تا گزارش خواناتر شود.",
+     "en": "Tip: melt's output always has the columns variable and value; give them custom names with var_name and value_name for a friendlier report.",
+     "ar": "نصيحة: ناتج melt دائماً فيه عمودا variable و value؛ سمّهما بما تشاء بـ var_name و value_name ليقرأ التقرير أسهل."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'gender': ['m', 'f', 'm', 'f'], 'pref': ['a', 'a', 'b', 'b']})\nct = pd.crosstab(df['gender'], df['pref'], normalize='index')\nprint(ct.round(2).values.tolist())",
+    "out": "[[0.5, 0.5], [0.5, 0.5]]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "جدول عریض sales_wide با ستون‌های month، rev و cost را با melt بلند کن و تعداد ردیف‌های نتیجه را چاپ کن؛ بعد جمع ستون value را چاپ کن.",
+    "en": "Melt the wide table sales_wide with columns month, rev and cost into long form, print the result's row count, then print the sum of the value column.",
+    "ar": "حوّل الجدول العريض sales_wide بأعمدة month و rev و cost إلى الطويل بـ melt، واطبع عدد صفوف الناتج، ثم اطبع مجموع عمود value."
+   },
+   "starter": "import pandas as pd\nsales_wide = pd.DataFrame({'month': ['jan', 'feb'], 'rev': [100, 120], 'cost': [60, 70]})\n# melt with id_vars=['month'] -> row count and value sum\n",
+   "hint": {
+    "fa": "m = pd.melt(sales_wide, id_vars=['month']) بعد print(len(m)) و print(m['value'].sum()).",
+    "en": "m = pd.melt(sales_wide, id_vars=['month']) then print(len(m)) and print(m['value'].sum()).",
+    "ar": "m = pd.melt(sales_wide, id_vars=['month']) ثم print(len(m)) و print(m['value'].sum())."
+   },
+   "solution": "import pandas as pd\nsales_wide = pd.DataFrame({'month': ['jan', 'feb'], 'rev': [100, 120], 'cost': [60, 70]})\nm = pd.melt(sales_wide, id_vars=['month'])\nprint(len(m))\nprint(m['value'].sum())",
+   "expected": "4\n350"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "فرمت «بلند» برای چه مناسب است؟",
+     "en": "What is 'long' format good for?",
+     "ar": "لماذا تصلح الصيغة «الطويلة»؟"
+    },
+    "options": [
+     {
+      "fa": "رسم، groupby و یادگیری ماشین",
+      "en": "plotting, groupby and machine learning",
+      "ar": "الرسم و groupby وتعلم الآلة"
+     },
+     {
+      "fa": "فقط چاپ زیبا",
+      "en": "pretty printing only",
+      "ar": "الطباعة الجميلة فقط"
+     },
+     {
+      "fa": "هیچ‌کدام",
+      "en": "none of these",
+      "ar": "ولا واحدة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "id_vars در melt چه نقشی دارد؟",
+     "en": "What role does id_vars play in melt?",
+     "ar": "ما دور id_vars في melt؟"
+    },
+    "options": [
+     {
+      "fa": "ستون‌های هویت که دست‌نخورده می‌مانند",
+      "en": "identity columns that stay untouched",
+      "ar": "أعمدة الهوية التي تبقى كما هي"
+     },
+     {
+      "fa": "ستون‌های حذف‌شدنی",
+      "en": "columns to delete",
+      "ar": "أعمدة تحذف"
+     },
+     {
+      "fa": "نام ستون خروجی",
+      "en": "the output column name",
+      "ar": "اسم عمود الناتج"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "crosstab چه جدولی می‌سازد؟",
+     "en": "What kind of table does crosstab build?",
+     "ar": "أي جدول تبنيه crosstab؟"
+    },
+    "options": [
+     {
+      "fa": "جدول فراوانی دو دسته",
+      "en": "a two-category frequency table",
+      "ar": "جدول تكرار لفئتين"
+     },
+     {
+      "fa": "جدول میانگین‌ها",
+      "en": "a table of means",
+      "ar": "جدول المتوسطات"
+     },
+     {
+      "fa": "جدول زمانی",
+      "en": "a time table",
+      "ar": "جدول زمني"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "pd.melt(wide) بدون reset_index",
+    "why": {
+     "fa": "اگر اندیس جدول عریض برچسب‌دار است، melt اندیس را نمی‌بیند؛ اول reset_index کن تا به ستون تبدیل شود.",
+     "en": "If the wide table has a labeled index, melt does not see it; reset_index first so it becomes a column.",
+     "ar": "إذا كان للجدول العريض فهرس بملصقات فلن تراه melt؛ أعد الضبط أولاً ليصبح عموداً."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-24-concat",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 24,
+  "minutes": 12,
+  "tags": [
+   "concat",
+   "combine"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.concat.html",
+  "title": {
+   "fa": "concat: چسباندن جدول‌ها",
+   "en": "concat: Gluing Tables",
+   "ar": "concat: لصق الجداول"
+  },
+  "goal": {
+   "fa": "در پایان این درس چند جدول را زیر هم (axis=0) و کنار هم (axis=1) می‌چسبانی، ignore_index را به‌جا به کار می‌بری و ستون‌های ناهماهنگ را مدیریت می‌کنی.",
+   "en": "By the end of this lesson you glue tables below each other (axis=0) and side by side (axis=1), use ignore_index at the right moment and manage mismatched columns.",
+   "ar": "بنهاية هذا الدرس تلصق جداول تحت بعضها (axis=0) وجانباً لجانب (axis=1)، وتستخدم ignore_index في مكانها، وتدير الأعمدة غير المتطابقة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "ماه ژانویه و ماه فوریه دو فایل فروش جدا هستند؛ concat آن‌ها را به یک جدول تبدیل می‌کند. axis=0 یعنی ردیف‌ها پشت هم (جدول بلندتر) و axis=1 یعنی ستون‌ها کنار هم (جدول پهن‌تر). آرایه‌ها را همیشه داخل یک لیست بده: pd.concat([d1, d2]).",
+     "en": "January and February are two separate sales files; concat turns them into one table. axis=0 puts rows after each other (taller table) and axis=1 puts columns side by side (wider). Always pass the frames inside one list: pd.concat([d1, d2]).",
+     "ar": "يناير وفبراير ملفا مبيعات منفصلان؛ concat تحولهما إلى جدول واحد. axis=0 تضع الصفوف تباعاً (أطول) و axis=1 تضع الأعمدة جانباً لجانب (أعرض). مرر الجداول دائماً في قائمة واحدة: pd.concat([d1, d2])."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "دو نکتهٔ حرفه‌ای: اول ignore_index=True تا شماره‌های تکراری ۰،۱،۲،۰،۱،۲ نشود؛ دوم اگر ستون‌های دو جدول یکی نباشند، pandas ستون‌های گمشده را NaN می‌کند — گاهی خواسته‌ی تو است، گاهی نه؛ join='inner' فقط ستون‌های مشترک را نگه می‌دارد.",
+     "en": "Two pro notes: first ignore_index=True so numbers do not repeat 0,1,2,0,1,2; second, if the two tables' columns differ, pandas fills missing ones with NaN — sometimes wanted, sometimes not; join='inner' keeps only shared columns.",
+     "ar": "ملاحظتان محترفتان: أولاً ignore_index=True حتى لا تتكرر الأرقام 0،1،2،0،1،2؛ ثانياً إذا اختلفت أعمدة الجدولين فتملأ pandas الناقص بـ NaN — أحياناً مرغوب وأحياناً لا؛ و join='inner' تحفظ الأعمدة المشتركة فقط."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nd1 = pd.DataFrame({'x': [1, 2]})\nd2 = pd.DataFrame({'x': [3, 4]})\nprint(pd.concat([d1, d2], ignore_index=True)['x'].tolist())\nprint(pd.concat([d1, d2], axis=1).shape)",
+    "out": "[1, 2, 3, 4]\n(2, 2)"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای چسباندن هوشمند با کلید (مثل join) به درس merge برو؛ concat فقط می‌چسباند و کلیدها را نمی‌سنجد.",
+     "en": "Tip: for smart gluing by a key (like a join) go to the merge lesson; concat only stacks and does not check keys.",
+     "ar": "نصيحة: للصق الذكي بمفتاح (مثل join) راجع درس merge؛ concat ترصّ فقط ولا تفحص المفاتيح."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nd1 = pd.DataFrame({'x': [1], 'y': [2]})\nd2 = pd.DataFrame({'x': [3], 'z': [4]})\nc = pd.concat([d1, d2], ignore_index=True)\nprint(sorted(c.columns))\nprint(c['z'].isna().sum())",
+    "out": "['x', 'y', 'z']\n1"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "سه ماه فروش را با ignore_index=True زیر هم بچسبان و مجموع فروش و تعداد ردیف‌ها را چاپ کن.",
+    "en": "Glue three monthly sales tables with ignore_index=True and print the total sales and the row count.",
+    "ar": "الصق ثلاثة جداول مبيعات شهرية بـ ignore_index=True واطبع مجموع المبيعات وعدد الصفوف."
+   },
+   "starter": "import pandas as pd\njan = pd.DataFrame({'sales': [100, 150]})\nfeb = pd.DataFrame({'sales': [120]})\nmar = pd.DataFrame({'sales': [80, 60, 40]})\n# concat vertically with ignore_index, print sum and len\n",
+   "hint": {
+    "fa": "c = pd.concat([jan, feb, mar], ignore_index=True) بعد print(c['sales'].sum()) و print(len(c)).",
+    "en": "c = pd.concat([jan, feb, mar], ignore_index=True) then print(c['sales'].sum()) and print(len(c)).",
+    "ar": "c = pd.concat([jan, feb, mar], ignore_index=True) ثم print(c['sales'].sum()) و print(len(c))."
+   },
+   "solution": "import pandas as pd\njan = pd.DataFrame({'sales': [100, 150]})\nfeb = pd.DataFrame({'sales': [120]})\nmar = pd.DataFrame({'sales': [80, 60, 40]})\nc = pd.concat([jan, feb, mar], ignore_index=True)\nprint(c['sales'].sum())\nprint(len(c))",
+   "expected": "550\n6"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "axis=1 در concat چه می‌کند؟",
+     "en": "What does axis=1 do in concat?",
+     "ar": "ماذا تفعل axis=1 في concat؟"
+    },
+    "options": [
+     {
+      "fa": "جدول‌ها را کنار هم می‌گذارد",
+      "en": "puts tables side by side",
+      "ar": "تضع الجداول جانباً لجانب"
+     },
+     {
+      "fa": "زیر هم",
+      "en": "stacks below",
+      "ar": "ترصّ تحت بعضها"
+     },
+     {
+      "fa": "با کلید می‌چسباند",
+      "en": "joins by key",
+      "ar": "تلصق بمفتاح"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "اگر ستون‌ها یکی نباشند چه می‌شود؟",
+     "en": "What happens if columns differ?",
+     "ar": "ماذا يحدث إذا اختلفت الأعمدة؟"
+    },
+    "options": [
+     {
+      "fa": "ستون‌های گم‌شده NaN می‌شوند",
+      "en": "missing columns get NaN",
+      "ar": "الأعمدة الناقصة تملأ بـ NaN"
+     },
+     {
+      "fa": "خطا می‌دهد",
+      "en": "it raises an error",
+      "ar": "ترفع خطأ"
+     },
+     {
+      "fa": "خودکار ستون‌ها را یکی می‌کند",
+      "en": "it auto-merges columns",
+      "ar": "تدمج الأعمدة تلقائياً"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "join='inner' چه می‌کند؟",
+     "en": "What does join='inner' do?",
+     "ar": "ماذا تفعل join='inner'؟"
+    },
+    "options": [
+     {
+      "fa": "فقط ستون‌های مشترک را نگه می‌دارد",
+      "en": "keeps only shared columns",
+      "ar": "تحفظ الأعمدة المشتركة فقط"
+     },
+     {
+      "fa": "همهٔ ستون‌ها را نگه می‌دارد",
+      "en": "keeps all columns",
+      "ar": "تحفظ كل الأعمدة"
+     },
+     {
+      "fa": "ردیف‌ها را فیلتر می‌کند",
+      "en": "filters rows",
+      "ar": "تصفي الصفوف"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "pd.concat(d1, d2)",
+    "why": {
+     "fa": "پارامتر اول باید لیست باشد؛ دو DataFrame جدا TypeError می‌دهد: pd.concat([d1, d2]).",
+     "en": "The first parameter must be a list; two separate DataFrames raise TypeError: pd.concat([d1, d2]).",
+     "ar": "الوسيط الأول يجب أن يكون قائمة؛ جدولان منفصلان يرفعان TypeError: pd.concat([d1, d2])."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-25-datetime",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 25,
+  "minutes": 12,
+  "tags": [
+   "datetime",
+   "to_datetime"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/timeseries.html",
+  "title": {
+   "fa": "تاریخ و زمان در pandas",
+   "en": "Dates and Times in pandas",
+   "ar": "التواريخ والأوقات في pandas"
+  },
+  "goal": {
+   "fa": "در پایان این درس متن تاریخ را با to_datetime به datetime64 تبدیل می‌کنی، با dt ماه/روز‌هفته را می‌کشی و اختلاف دو تاریخ را به روز حساب می‌کنی.",
+   "en": "By the end of this lesson you convert date text with to_datetime to datetime64, extract month/weekday via dt and compute the gap between two dates in days.",
+   "ar": "بنهاية هذا الدرس تحوّل نص التاريخ بـ to_datetime إلى datetime64، وتستخرج الشهر/يوم الأسبوع عبر dt، وتحسب الفرق بين تاريخين بالأيام."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "تاریخ در فایل‌های خام فقط متن است ('2024-01-15')؛ pandas نمی‌داند ماه است یا متن بی‌معنا. pd.to_datetime آن را به نوع واقعی زمان (datetime64) تبدیل می‌کند. بعد از این تبدیل، dt باز می‌شود: dt.month ماه، dt.day_name نام روز هفته، dt.year سال.",
+     "en": "In raw files a date is just text ('2024-01-15'); pandas cannot tell it is a month. pd.to_datetime converts it to the real time type (datetime64). After that the dt accessor opens: dt.month for month, dt.day_name for weekday name, dt.year for year.",
+     "ar": "في الملفات الخام التاريخ مجرد نص ('2024-01-15')؛ ولا تعرف pandas أنه شهر. تحوّل pd.to_datetime إياه إلى نوع الزمن الحقيقي (datetime64). وبعد ذلك يفتح الملحق dt: dt.month للشهر، و dt.day_name لاسم يوم الأسبوع، و dt.year للسنة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "جمع و تفریق تاریخ‌ها timedelta می‌دهد: (df['d'].max() - df['d'].min()).days یعنی کل طول دوره به روز. برای تاریخ جاری pd.Timestamp('today') داری. در دادهٔ ایرانی هم to_datetime با پارامتر format خوب کار می‌کند تا ترتیب روز/ماه قاطی نشود.",
+     "en": "Adding/subtracting dates gives a timedelta: (df['d'].max() - df['d'].min()).days is the whole span in days. For today you have pd.Timestamp('today'). For ambiguous formats pass the format parameter to to_datetime so day/month order never mixes up.",
+     "ar": "جمع وطرح التواريخ يعطي timedelta: (df['d'].max() - df['d'].min()).days هي كامل المدة بالأيام. وللحصول على اليوم لديك pd.Timestamp('today'). وللصيغ الملتبشة مرر معامل format إلى to_datetime حتى لا يختلط ترتيب اليوم/الشهر."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'d': pd.to_datetime(['2024-01-15', '2024-03-01'])})\nprint(df['d'].dt.month.tolist())\nprint(df['d'].dt.day_name().tolist())\nprint((df['d'].max() - df['d'].min()).days)",
+    "out": "[1, 3]\n['Monday', 'Friday']\n46"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: اگر تبدیل شکست بخورد، errors='coerce' بده تا تاریخ‌های بد NaN شوند و بعداً فیلترشان کنی؛ بدون آن ValueError می‌گیری.",
+     "en": "Tip: if conversion fails, pass errors='coerce' so bad dates become NaN and you can filter them later; without it you get ValueError.",
+     "ar": "نصيحة: إذا فشل التحويل مرر errors='coerce' فتصبح التواريخ السيئة NaN وتصفّيها لاحقاً؛ وإلا حصلت على ValueError."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'d': ['15/01/2024', '01/03/2024']})\nparsed = pd.to_datetime(df['d'], format='%d/%m/%Y')\nprint(parsed.dt.day.tolist())\nprint(parsed.dt.strftime('%Y-%m').tolist())",
+    "out": "[15, 1]\n['2024-01', '2024-03']"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "دو تاریخ '2024-06-01' و '2024-06-10' را تبدیل کن، نام روز هفتهٔ دومی را چاپ کن و فاصله‌شان را به روز بگو.",
+    "en": "Convert '2024-06-01' and '2024-06-10', print the second date's weekday name and their gap in days.",
+    "ar": "حوّل '2024-06-01' و '2024-06-10'، واطبع اسم يوم الأسبوع للتاريخ الثاني والفارق بينهما بالأيام."
+   },
+   "starter": "import pandas as pd\nd = pd.to_datetime(['2024-06-01', '2024-06-10'])\n# 1) print weekday name of second\n# 2) print gap in days\n",
+   "hint": {
+    "fa": "s = pd.Series(d) بعد s.dt.day_name() و (s.max() - s.min()).days.",
+    "en": "s = pd.Series(d) then s.dt.day_name() and (s.max() - s.min()).days.",
+    "ar": "s = pd.Series(d) ثم s.dt.day_name() و (s.max() - s.min()).days."
+   },
+   "solution": "import pandas as pd\nd = pd.to_datetime(['2024-06-01', '2024-06-10'])\ns = pd.Series(d)\nprint(s.dt.day_name().tolist()[1])\nprint((s.max() - s.min()).days)",
+   "expected": "Monday\n9"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "pd.to_datetime چه می‌کند؟",
+     "en": "What does pd.to_datetime do?",
+     "ar": "ماذا تفعل pd.to_datetime؟"
+    },
+    "options": [
+     {
+      "fa": "متن تاریخ را به نوع واقعی زمان تبدیل می‌کند",
+      "en": "converts date text to the real time type",
+      "ar": "تحوّل نص التاريخ إلى نوع الزمن الحقيقي"
+     },
+     {
+      "fa": "تاریخ را حذف می‌کند",
+      "en": "deletes the date",
+      "ar": "تحذف التاريخ"
+     },
+     {
+      "fa": "تاریخ را مرتب می‌کند",
+      "en": "sorts the date",
+      "ar": "ترتب التاريخ"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "dt.day_name چه می‌دهد؟",
+     "en": "What does dt.day_name give?",
+     "ar": "ماذا تعطي dt.day_name؟"
+    },
+    "options": [
+     {
+      "fa": "نام روز هفته",
+      "en": "the weekday name",
+      "ar": "اسم يوم الأسبوع"
+     },
+     {
+      "fa": "شمارهٔ روز ماه",
+      "en": "the day-of-month number",
+      "ar": "رقم اليوم في الشهر"
+     },
+     {
+      "fa": "ساعت",
+      "en": "the hour",
+      "ar": "الساعة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "اختلاف دو تاریخ چه چیزی می‌دهد؟",
+     "en": "What does subtracting two dates give?",
+     "ar": "ماذا يعطي طرح تاريخين؟"
+    },
+    "options": [
+     {
+      "fa": "timedelta",
+      "en": "timedelta",
+      "ar": "timedelta"
+     },
+     {
+      "fa": "رشته",
+      "en": "a string",
+      "ar": "سلسلة"
+     },
+     {
+      "fa": "datetime",
+      "en": "datetime",
+      "ar": "datetime"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "pd.to_datetime(['03/04/2024']) بدون format",
+    "why": {
+     "fa": "۳ آوریل یا ۴ مارس؟ pandas حدس می‌زند و ممکن است غلط بزند؛ format='%d/%m/%Y' بده تا قطعی شود.",
+     "en": "April 3rd or March 4th? pandas guesses and may guess wrong; pass format='%d/%m/%Y' to be certain.",
+     "ar": "3 أبريل أم 4 مارس؟ تخمّن pandas وقد تخطئ؛ مرر format='%d/%m/%Y' للحسم."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-26-timeseries",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 26,
+  "minutes": 12,
+  "tags": [
+   "timeseries",
+   "resample",
+   "rolling"
+  ],
+  "points": 10,
+  "animation": "resample-rolling",
+  "docs": "https://pandas.pydata.org/docs/user_guide/timeseries.html",
+  "title": {
+   "fa": "سری زمانی: resample و rolling",
+   "en": "Time Series: resample and rolling",
+   "ar": "السلاسل الزمنية: resample و rolling"
+  },
+  "goal": {
+   "fa": "در پایان این درس با date_range یک تقویم می‌سازی، با resample دادهٔ روزانه را هفتگی جمع می‌کنی و میانگین متحرک با rolling می‌گیری.",
+   "en": "By the end of this lesson you build a calendar with date_range, aggregate daily data to weekly with resample and take a moving average with rolling.",
+   "ar": "بنهاية هذا الدرس تبني تقويم بـ date_range، وتجمع البيانات اليومية إلى أسبوعية بـ resample، وتأخذ المتوسط المتحرك بـ rolling."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "سری زمانی یعنی داده‌ای که اندیسش تاریخ است. pd.date_range('2024-01-01', periods=6, freq='D') شش روز پشت‌سرهم می‌سازد؛ به‌جای D می‌توانی W هفتگی، M ماهانه و h ساعتی بخواهی. وقتی اندیس تاریخ شد، همهٔ ابزار زمانی باز می‌شوند.",
+     "en": "A time series is data whose index is a date. pd.date_range('2024-01-01', periods=6, freq='D') builds six consecutive days; swap D for W (weekly), M (monthly) or h (hourly). Once the index is a date, every time tool opens up.",
+     "ar": "السلسلة الزمنية بيانات فهرسها تاريخ. تبني pd.date_range('2024-01-01', periods=6, freq='D') ستة أيام متتالية؛ بدّل D بـ W أسبوعي أو M شهري أو h ساعي. وبمجرد أن يصبح الفهرس تاريخاً تنفتح كل أدوات الزمن."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "دو ابرقدرت زمان: resample('2D') دادهٔ ریز را در بازه‌های بزرگ‌تر خلاصه می‌کند (جمع/میانگین هر دو روز) — شاید با sum/mean تمام شود. rolling(2).mean() پنجرهٔ لغزان است: میانگین دو نقطهٔ آخر در هر قدم؛ برای حذف نویز از نمودارها بی‌رقیب است.",
+     "en": "Two time superpowers: resample('2D') summarizes fine data into bigger buckets (sum/mean every two days). rolling(2).mean() is a sliding window: the mean of the last two points at every step; unbeatable for de-noising charts.",
+     "ar": "قوتان زمنيتان: تلخص resample('2D') البيانات الدقيقة في دلاء أكبر (مجموع/متوسط كل يومين). و rolling(2).mean() نافذة منزلقة: متوسط آخر نقطتين في كل خطوة؛ لا تُغلب لإزالة الضوضاء من الرسوم."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nidx = pd.date_range('2024-01-01', periods=6, freq='D')\nts = pd.Series([1, 2, 3, 4, 5, 6], index=idx)\nprint(ts.resample('2D').sum().tolist())\nprint(ts.rolling(2).mean().round(1).tolist())",
+    "out": "[3, 7, 11]\n[nan, 1.5, 2.5, 3.5, 4.5, 5.5]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: اولین مقدار rolling NaN است چون هنوز پنجره پر نشده؛ با min_periods=1 می‌توانی از روز اول مقدار بگیری.",
+     "en": "Tip: rolling's first value is NaN because the window is not full yet; with min_periods=1 you get values from day one.",
+     "ar": "نصيحة: أول قيمة في rolling هي NaN لأن النافذة لم تمتلئ؛ مع min_periods=1 تحصل على قيم من اليوم الأول."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nidx = pd.date_range('2024-01-01', periods=4, freq='D')\nts = pd.Series([10, 20, 30, 40], index=idx)\nprint(ts.rolling(2).mean().round(1).tolist())\nprint(ts.resample('4D').max().tolist())",
+    "out": "[nan, 15.0, 25.0, 35.0]\n[40]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای فروش هفت روزه، میانگین پنجرهٔ ۳ روزه را با rolling بگیر و بیشترین مقدار آن را (dropna) چاپ کن؛ بعد مجموع هفته با resample('7D') را چاپ کن.",
+    "en": "For seven days of sales, take a 3-day rolling mean and print its max after dropping NaN; then print the week's total via resample('7D').",
+    "ar": "لمبيعات سبعة أيام، خذ متوسطاً متحركاً لثلاثة أيام واطبع أقصاه بعد إسقاط NaN؛ ثم اطبع مجموع الأسبوع عبر resample('7D')."
+   },
+   "starter": "import pandas as pd\nw = pd.Series([12, 15, 11, 18, 22, 20, 17], index=pd.date_range('2024-06-03', periods=7, freq='D'))\n# 1) rolling(3).mean() -> max after dropna\n# 2) resample('7D').sum()\n",
+   "hint": {
+    "fa": "r = w.rolling(3).mean().dropna() بعد print(r.max()) و print(w.resample('7D').sum().iloc[0]).",
+    "en": "r = w.rolling(3).mean().dropna() then print(r.max()) and print(w.resample('7D').sum().iloc[0]).",
+    "ar": "r = w.rolling(3).mean().dropna() ثم print(r.max()) و print(w.resample('7D').sum().iloc[0])."
+   },
+   "solution": "import pandas as pd\nw = pd.Series([12, 15, 11, 18, 22, 20, 17], index=pd.date_range('2024-06-03', periods=7, freq='D'))\nr = w.rolling(3).mean().dropna()\nprint(r.max())\nprint(w.resample('7D').sum().iloc[0])",
+   "expected": "20.0\n115"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "resample چه کاری می‌کند؟",
+     "en": "What does resample do?",
+     "ar": "ماذا تفعل resample؟"
+    },
+    "options": [
+     {
+      "fa": "داده را در بازه‌های زمانی خلاصه می‌کند",
+      "en": "summarizes data into time buckets",
+      "ar": "تلخص البيانات في دلاء زمنية"
+     },
+     {
+      "fa": "ستون اضافه می‌کند",
+      "en": "adds a column",
+      "ar": "تضيف عموداً"
+     },
+     {
+      "fa": "اندیس را حذف می‌کند",
+      "en": "drops the index",
+      "ar": "تحذف الفهرس"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "اولین مقدار rolling(2) چیست؟",
+     "en": "What is rolling(2)'s first value?",
+     "ar": "ما أول قيمة في rolling(2)؟"
+    },
+    "options": [
+     {
+      "fa": "NaN چون پنجره پر نیست",
+      "en": "NaN because the window is not full",
+      "ar": "NaN لأن النافذة غير ممتلئة"
+     },
+     {
+      "fa": "همان مقدار اول",
+      "en": "the first raw value",
+      "ar": "القيمة الأولى الخام"
+     },
+     {
+      "fa": "صفر",
+      "en": "zero",
+      "ar": "صفر"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "freq='W' چه معنایی دارد؟",
+     "en": "What does freq='W' mean?",
+     "ar": "ماذا تعني freq='W'؟"
+    },
+    "options": [
+     {
+      "fa": "هفتگی",
+      "en": "weekly",
+      "ar": "أسبوعي"
+     },
+     {
+      "fa": "روزانه",
+      "en": "daily",
+      "ar": "يومي"
+     },
+     {
+      "fa": "سالانه",
+      "en": "yearly",
+      "ar": "سنوي"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "ts.resample('2D') روی اندیس غیرتاریخی",
+    "why": {
+     "fa": "resample فقط با اندیس DatetimeIndex کار می‌کند؛ اول set_index با ستون تاریخ یا to_datetime کن.",
+     "en": "resample works only with a DatetimeIndex; first set_index on the date column or to_datetime it.",
+     "ar": "تعمل resample مع DatetimeIndex فقط؛ اضبط الفهرس على عمود التاريخ أولاً أو حوّله بـ to_datetime."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-27-window-rank",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 27,
+  "minutes": 12,
+  "tags": [
+   "rank",
+   "rolling",
+   "pct_change"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.Series.rank.html",
+  "title": {
+   "fa": "رتبه‌بندی و پنجره‌ها",
+   "en": "Ranking and Windows",
+   "ar": "الترتيب والنوافذ"
+  },
+  "goal": {
+   "fa": "در پایان این درس با rank به هر عضو رتبه می‌دهی، با rolling بیشینهٔ پنجره را می‌گیری و درصد تغییر با pct_change را می‌خوانی.",
+   "en": "By the end of this lesson you rank members with rank, grab a window's max with rolling and read percent change with pct_change.",
+   "ar": "بنهاية هذا الدرس ترتب الأعضاء بـ rank، وتأخذ أقصى النافذة بـ rolling، وتقرأ النسبة المئوية للتغير بـ pct_change."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "rank به هر مقدار می‌گوید «تو چندمی هستی؟» — با ascending=False می‌شوی رتبهٔ مسابقه (۱ = بهترین). وقتی دو مقدار برابرند، روش میانگین پیش‌فرض به هر دو رتبهٔ نیمه می‌دهد؛ با method='min' هر دو رتبهٔ یکسان می‌گیرند.",
+     "en": "rank tells each value 'you are which place?' — with ascending=False it becomes a competition rank (1 = best). When two values tie, the default average method gives both a half rank; method='min' gives both the same rank.",
+     "ar": "تخبر rank كل قيمة «أنت في أي مكان؟» — مع ascending=False تصبح ترتيب مسابقة (1 = الأفضل). عند التعادل تعطي طريقة المتوسط الافتراضية رتبة نصفية للطرفين؛ و method='min' تعطيهما نفس الرتبة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "پنجره‌ها فقط میانگین نیستند: rolling(2).max() «بهترین در دو روز اخیر» را می‌دهد؛ pct_change() درصد رشد نسبت به قبلی — زبان بورس و فروش. سه‌تای آن‌ها گزارش‌های هفتگی را در چند خط می‌سازد.",
+     "en": "Windows are not only means: rolling(2).max() gives 'best in the last two days'; pct_change() is percent growth vs the previous one — the language of stocks and sales. The trio builds weekly reports in a few lines.",
+     "ar": "النوافذ ليست متوسطات فقط: rolling(2).max() تعطي «الأفضل في آخر يومين»؛ و pct_change() نسبة النمو مقارنة بالسابق — لغة الأسهم والمبيعات. الثلاثية تبني التقارير الأسبوعية في أسطر قليلة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'name': ['ali', 'sara', 'omid'], 'score': [15, 20, 17]})\nprint(df['score'].rank(ascending=False).tolist())\nprint(df['score'].rolling(2).max().tolist())",
+    "out": "[3.0, 1.0, 2.0]\n[nan, 20.0, 20.0]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: rank روی ستون متنی هم کار می‌کند (ترتیب الفبایی)؛ برای «چندمین فروشنده» از rank استفاده کن نه sort — چون rank جوابش را دونه‌دونه به ردیف‌ها می‌رساند.",
+     "en": "Tip: rank also works on text columns (alphabetical order); for 'which salesperson is nth' use rank not sort — because rank delivers the answer to each row.",
+     "ar": "نصيحة: تعمل rank على الأعمدة النصية أيضاً (ترتيب أبجدي)؛ لمعرفة «أي بائع في المكان كذا» استخدم rank لا sort — لأن rank توصل الجواب لكل صف."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ns = pd.Series([100, 120, 90])\nprint(s.pct_change().round(3).tolist())\nprint(s.rank(ascending=False).tolist())",
+    "out": "[nan, 0.2, -0.25]\n[2.0, 1.0, 3.0]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای قیمت‌های [50, 55, 52] رتبهٔ نزولی هر قیمت را چاپ کن و بیشینهٔ پنجرهٔ ۲تایی را هم؛ بعد درصد تغییر هر گام را با round(3) بده.",
+    "en": "For prices [50, 55, 52] print each price's descending rank plus the 2-window max; then the percent change of each step rounded to 3 decimals.",
+    "ar": "للأسعار [50, 55, 52] اطبع رتبة كل سعر تنازلياً وأقصى النافذة الثنائية؛ ثم نسبة التغير لكل خطوة مقربة لثلاث منازل."
+   },
+   "starter": "import pandas as pd\ns = pd.Series([50, 55, 52])\n# 1) descending rank\n# 2) rolling(2).max()\n# 3) pct_change rounded\n",
+   "hint": {
+    "fa": "سه print با rank(ascending=False)، rolling(2).max() و pct_change().round(3).tolist().",
+    "en": "Three prints with rank(ascending=False), rolling(2).max() and pct_change().round(3).tolist().",
+    "ar": "ثلاثة مطبعات مع rank(ascending=False) و rolling(2).max() و pct_change().round(3).tolist()."
+   },
+   "solution": "import pandas as pd\ns = pd.Series([50, 55, 52])\nprint(s.rank(ascending=False).tolist())\nprint(s.rolling(2).max().tolist())\nprint(s.pct_change().round(3).tolist())",
+   "expected": "[3.0, 1.0, 2.0]\n[nan, 55.0, 55.0]\n[nan, 0.1, -0.055]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "ascending=False در rank چه می‌کند؟",
+     "en": "What does ascending=False do in rank?",
+     "ar": "ماذا تفعل ascending=False في rank؟"
+    },
+    "options": [
+     {
+      "fa": "بزرگ‌ترین می‌شود رتبهٔ ۱",
+      "en": "the biggest becomes rank 1",
+      "ar": "الأكبر يصبح رتبة 1"
+     },
+     {
+      "fa": "ترتیب را معکوس چاپ می‌کند",
+      "en": "prints the order reversed",
+      "ar": "تطبع الترتيب معكوساً"
+     },
+     {
+      "fa": "جدول را مرتب می‌کند",
+      "en": "sorts the table",
+      "ar": "ترتب الجدول"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "pct_change چه چیزی حساب می‌کند؟",
+     "en": "What does pct_change compute?",
+     "ar": "ماذا تحسب pct_change؟"
+    },
+    "options": [
+     {
+      "fa": "درصد تغییر نسبت به عضو قبلی",
+      "en": "percent change vs the previous member",
+      "ar": "نسبة التغير مقارنة بالعضو السابق"
+     },
+     {
+      "fa": "میانگین کل",
+      "en": "the overall mean",
+      "ar": "المتوسط الكلي"
+     },
+     {
+      "fa": "رتبه",
+      "en": "the rank",
+      "ar": "الرتبة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "rolling(2).max() چه می‌دهد؟",
+     "en": "What does rolling(2).max() give?",
+     "ar": "ماذا تعطي rolling(2).max()؟"
+    },
+    "options": [
+     {
+      "fa": "بیشینهٔ دو عضو آخر در هر گام",
+      "en": "the max of the last two members at each step",
+      "ar": "أقصى آخر عضوين في كل خطوة"
+     },
+     {
+      "fa": "بیشینهٔ کل",
+      "en": "the overall max",
+      "ar": "الأقصى الكلي"
+     },
+     {
+      "fa": "میانگین کل",
+      "en": "the overall mean",
+      "ar": "المتوسط الكلي"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "s.rank() == 1 برای پیدا کردن اول",
+    "why": {
+     "fa": "rank یک سری می‌دهد؛ مقایسهٔ سری با عدد درست است ولی برای گرفتن «اندیس اول» بهتر است idxmax بزنی.",
+     "en": "rank returns a Series; comparing it to 1 works but to get 'the first member's index' prefer idxmax.",
+     "ar": "تعيد rank سلسلة؛ مقارنتها بـ 1 تعمل لكن لإيجاد «فهرس الأول» يفضل idxmax."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-28-pandas-plot",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 28,
+  "minutes": 12,
+  "tags": [
+   "plot",
+   "visualization"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/visualization.html",
+  "title": {
+   "fa": "نمودار یک‌خطی با pandas",
+   "en": "One-Line Charts with pandas",
+   "ar": "رسوم بسطر واحد مع pandas"
+  },
+  "goal": {
+   "fa": "در پایان این درس با df.plot در یک خط نمودار می‌سازی، kindهای پرکاربرد را می‌شناسی و می‌فهمی پشت صحنه چه اتفاقی می‌افتد.",
+   "en": "By the end of this lesson you build charts in one line with df.plot, know the popular kinds and understand what happens behind the scenes.",
+   "ar": "بنهاية هذا الدرس تبني رسوم بسطر واحد بـ df.plot، وتعرف الأنواع الشائعة، وتفهم ما يحدث خلف الكواليس."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "df.plot() یک میان‌بُر فوق‌العاده است: خودش matplotlib را صدا می‌زند، ستون‌ها را می‌خواند و نمودار می‌سازد. kind وسیلهٔ انتخاب نوع است: 'line' خط، 'bar' ستونی، 'barh' ستونی افقی، 'hist' هیستوگرام، 'pie' دایره‌ای و 'scatter' پراکندگی.",
+     "en": "df.plot() is a superb shortcut: it calls matplotlib itself, reads the columns and draws. The kind option picks the type: 'line', 'bar', 'barh' (horizontal bars), 'hist', 'pie' and 'scatter'.",
+     "ar": "df.plot() اختصار رائع: تستدعي matplotlib بنفسها، تقرأ الأعمدة وترسم. وخيار kind يختار النوع: 'line' و 'bar' و 'barh' الأفقي و 'hist' و 'pie' و 'scatter'."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "خروجی df.plot یک Axes از matplotlib است؛ پس هر چیز درس‌های matplotlib این‌جا هم کار می‌کند: ax.set_title، ax.set_xlabel و … در Pyodide هم نمودار زیر کد نمایش داده می‌شود — بدون ذخیرهٔ فایل.",
+     "en": "df.plot returns a matplotlib Axes; so everything from the matplotlib lessons works here too: ax.set_title, ax.set_xlabel and more. In Pyodide the chart renders right under the code — no file saving needed.",
+     "ar": "تعيد df.plot محور Axes من matplotlib؛ فكل ما في دروس matplotlib يعمل هنا أيضاً: ax.set_title و ax.set_xlabel وغيرها. وفي Pyodide يظهر الرسم تحت الكود مباشرة — دون حفظ ملف."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'y': [1, 4, 9]})\nax = df.plot(kind='line')\nprint(type(ax).__name__)\nprint(len(ax.lines))",
+    "out": "Axes\n1"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای چند ستون، plot همه را روی یک Axes می‌گذارد و جدول (legend) خودکار می‌سازد؛ برای جدا کردن، هر ستون را جدا plot کن یا subplots=True بده.",
+     "en": "Tip: for several columns plot puts them all on one Axes and builds the legend automatically; to separate them, plot each column alone or pass subplots=True.",
+     "ar": "نصيحة: لعدة أعمدة تضعها plot كلها على محور واحد وتبني مفتاح الرسم تلقائياً؛ لفصلها ارسم كل عمود وحده أو مرر subplots=True."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'a': [1, 2], 'b': [3, 1]})\nax = df.plot(kind='bar')\nprint(len(ax.patches))\nax.set_title('sales')\nprint(ax.get_title())",
+    "out": "4\nsales"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای سری فروش [5, 10, 7] نمودار میله‌ای بساز، تعداد میله‌ها را چاپ کن و عنوان 'week' بگذار و چاپ کن.",
+    "en": "For the sales series [5, 10, 7] build a bar chart, print the bar count, set the title 'week' and print it.",
+    "ar": "لسلسلة مبيعات [5, 10, 7] ابني رسماً عمودياً، اطبع عدد الأعمدة، وضع العنوان 'week' واطبعه."
+   },
+   "starter": "import pandas as pd\ns = pd.Series([5, 10, 7])\n# bar plot, print len(ax.patches), set title and print it\n",
+   "hint": {
+    "fa": "ax = s.plot(kind='bar') بعد print(len(ax.patches)) و ax.set_title('week') و print(ax.get_title()).",
+    "en": "ax = s.plot(kind='bar') then print(len(ax.patches)) and ax.set_title('week') and print(ax.get_title()).",
+    "ar": "ax = s.plot(kind='bar') ثم print(len(ax.patches)) و ax.set_title('week') و print(ax.get_title())."
+   },
+   "solution": "import pandas as pd\ns = pd.Series([5, 10, 7])\nax = s.plot(kind='bar')\nprint(len(ax.patches))\nax.set_title('week')\nprint(ax.get_title())",
+   "expected": "3\nweek"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "df.plot در پس‌زمینه از چه استفاده می‌کند؟",
+     "en": "What does df.plot use under the hood?",
+     "ar": "ماذا تستخدم df.plot خلف الكواليس؟"
+    },
+    "options": [
+     {
+      "fa": "matplotlib",
+      "en": "matplotlib",
+      "ar": "matplotlib"
+     },
+     {
+      "fa": "NumPy",
+      "en": "NumPy",
+      "ar": "NumPy"
+     },
+     {
+      "fa": "sqlite",
+      "en": "sqlite",
+      "ar": "sqlite"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "kind='barh' چه نموداری است؟",
+     "en": "What kind is kind='barh'?",
+     "ar": "أي نوع هو kind='barh'؟"
+    },
+    "options": [
+     {
+      "fa": "میله‌ای افقی",
+      "en": "horizontal bars",
+      "ar": "أعمدة أفقية"
+     },
+     {
+      "fa": "خطی",
+      "en": "a line",
+      "ar": "خط"
+     },
+     {
+      "fa": "دایره‌ای",
+      "en": "a pie",
+      "ar": "دائري"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "خروجی df.plot چه نوعی است؟",
+     "en": "What type does df.plot return?",
+     "ar": "أي نوع تعيده df.plot؟"
+    },
+    "options": [
+     {
+      "fa": "Axes",
+      "en": "Axes",
+      "ar": "Axes"
+     },
+     {
+      "fa": "DataFrame",
+      "en": "DataFrame",
+      "ar": "DataFrame"
+     },
+     {
+      "fa": "None",
+      "en": "None",
+      "ar": "None"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df.plot() با ستون متنی روی محور y",
+    "why": {
+     "fa": "محور عمودی باید عدد باشد؛ ValueError می‌گیری. متن را برای برچسب (label) نگه دار، نه دادهٔ رسم.",
+     "en": "The vertical axis must be numeric; you get ValueError. Keep text for labels, not plotted data.",
+     "ar": "المحور العمودي يجب أن يكون رقماً؛ تحصل على ValueError. اجعل النص للملصقات لا للرسم."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-29-options",
+  "library": "pandas",
+  "level": "beginner",
+  "order": 29,
+  "minutes": 10,
+  "tags": [
+   "options",
+   "display"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/options.html",
+  "title": {
+   "fa": "تنظیمات نمایش pandas",
+   "en": "pandas Display Options",
+   "ar": "خيارات العرض في pandas"
+  },
+  "goal": {
+   "fa": "در پایان این درس چند تنظیم نمایش را عوض می‌کنی: تعداد سطرها/ستون‌های نمایشی، ارقام اعشار و عرض جدول — و می‌دانی این تنظیم‌ها فقط ظاهری‌اند.",
+   "en": "By the end of this lesson you tweak a few display settings: visible rows/columns, decimal places and table width — and know they are cosmetic only.",
+   "ar": "بنهاية هذا الدرس تعدل بعض خيارات العرض: عدد الصفوف/الأعمدة الظاهرة، المنازل العشرية وعرض الجدول — وتعرف أنها تجميلية فقط."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "وقتی جدول بزرگ می‌شود pandas وسطش «...» می‌گذارد. این حذف، ذهنیت توست نه داده: pd.set_option('display.max_rows', 10) نمایش را محدود می‌کند اما len(df) همه را می‌شمارد. با pd.get_option می‌توانی مقدار فعلی را بخوانی.",
+     "en": "When a table grows pandas puts '...' in the middle. That hiding is a display choice, not data: pd.set_option('display.max_rows', 10) limits the VIEW while len(df) still counts everything. Read the current value with pd.get_option.",
+     "ar": "عندما يكبر الجدول تضع pandas «...» في وسطه. هذا الإخفاء خيار عرض وليس بيانات: تقيّد pd.set_option('display.max_rows', 10) الرؤية بينما تعد len(df) كل شيء. واقرأ القيمة الحالية بـ pd.get_option."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "دو تنظیم پرکاربرد دیگر: display.float_format برای تعداد ارقام اعشار (مثل '{:.2f}'.format) و display.width برای جدول‌های پهن. یادت باشد این‌ها فقط نمایش‌اند؛ اگر می‌خواهی واقعاً گرد شود از .round() استفاده کن.",
+     "en": "Two more handy settings: display.float_format for decimal places (like '{:.2f}'.format) and display.width for wide tables. Remember they are display-only; for a true rounded value use .round().",
+     "ar": "خياران مفيدان آخر: display.float_format لعدد المنازل العشرية (مثل '{:.2f}'.format) و display.width للجداول العريضة. تذكر أنها للعرض فقط؛ للاقتراب الحقيقي استخدم .round()."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nprint(pd.get_option('display.max_columns'))\npd.set_option('display.max_rows', 4)\nprint(pd.get_option('display.max_rows'))\npd.reset_option('display.max_rows')\nprint(pd.get_option('display.max_rows'))",
+    "out": "0\n4\n60"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: reset_option مقدار پیش‌فرض را برمی‌گرداند؛ چون پیش‌فرض‌ها بین نسخه‌ها ممکن است فرق کنند، در کد آموزشی بهتر است مستقیم set کنی.",
+     "en": "Tip: reset_option restores the default; defaults can change between versions, so in teaching code prefer setting values explicitly.",
+     "ar": "نصيحة: تعيد reset_option الافتراض؛ وقد تختلف الافتراضات بين الإصدارات، فعيّن القيم صراحةً في الكود التعليمي."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'x': [1.23456]})\npd.set_option('display.float_format', '{:.2f}'.format)\nprint(df['x'].iloc[0].round(2))\nprint(str(df.iloc[0, 0]))",
+    "out": "1.23\n1.23456"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "display.max_rows را روی ۲ بگذار، مقدارش را چاپ کن و بعد با reset_option به حالت اول برگردان و دوباره چاپ کن.",
+    "en": "Set display.max_rows to 2, print it, then reset_option and print again.",
+    "ar": "اضبط display.max_rows على 2، اطبعها، ثم reset_option واطبعها مجدداً."
+   },
+   "starter": "import pandas as pd\n# set max_rows to 2, print, reset, print again\n",
+   "hint": {
+    "fa": "pd.set_option('display.max_rows', 2) بعد print(pd.get_option('display.max_rows')) و pd.reset_option('display.max_rows') و دوباره print.",
+    "en": "pd.set_option('display.max_rows', 2) then print(pd.get_option('display.max_rows')) and pd.reset_option('display.max_rows') and print again.",
+    "ar": "pd.set_option('display.max_rows', 2) ثم print(pd.get_option('display.max_rows')) و pd.reset_option('display.max_rows') ثم print مجدداً."
+   },
+   "solution": "import pandas as pd\npd.set_option('display.max_rows', 2)\nprint(pd.get_option('display.max_rows'))\npd.reset_option('display.max_rows')\nprint(pd.get_option('display.max_rows'))",
+   "expected": "2\n60"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "تنظیم‌های display روی داده اثر واقعی دارند؟",
+     "en": "Do display options really change data?",
+     "ar": "هل تغير خيارات العرض البيانات فعلاً؟"
+    },
+    "options": [
+     {
+      "fa": "نه؛ فقط نحوهٔ نمایش است",
+      "en": "no; they only change the view",
+      "ar": "لا؛ تغير العرض فقط"
+     },
+     {
+      "fa": "بله، مقادیر را گرد می‌کنند",
+      "en": "yes, they round values",
+      "ar": "نعم، تقرب القيم"
+     },
+     {
+      "fa": "فقط برای CSV",
+      "en": "only for CSV",
+      "ar": "لـ CSV فقط"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "کدام مقدار فعلی را می‌خواند؟",
+     "en": "Which one reads the current value?",
+     "ar": "أي واحدة تقرأ القيمة الحالية؟"
+    },
+    "options": [
+     {
+      "fa": "pd.get_option",
+      "en": "pd.get_option",
+      "ar": "pd.get_option"
+     },
+     {
+      "fa": "pd.set_option",
+      "en": "pd.set_option",
+      "ar": "pd.set_option"
+     },
+     {
+      "fa": "pd.reset_option",
+      "en": "pd.reset_option",
+      "ar": "pd.reset_option"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "برای گرد کردن واقعی از چه استفاده می‌کنیم؟",
+     "en": "What do we use for true rounding?",
+     "ar": "ماذا نستخدم للتقريب الحقيقي؟"
+    },
+    "options": [
+     {
+      "fa": ".round()",
+      "en": ".round()",
+      "ar": ".round()"
+     },
+     {
+      "fa": "set_option",
+      "en": "set_option",
+      "ar": "set_option"
+     },
+     {
+      "fa": "reset_option",
+      "en": "reset_option",
+      "ar": "reset_option"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "pd.set_option('display.max_rows', 'many')",
+    "why": {
+     "fa": "مقدار باید عدد صحیح یا None باشد؛ رشته ValueError می‌دهد.",
+     "en": "The value must be an integer or None; a string raises ValueError.",
+     "ar": "يجب أن تكون القيمة عدداً صحيحاً أو None؛ السلسلة ترفع ValueError."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-30-multiindex",
+  "library": "pandas",
+  "level": "advanced",
+  "order": 4,
+  "minutes": 15,
+  "tags": [
+   "multiindex",
+   "xs",
+   "advanced"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/advanced.html",
+  "title": {
+   "fa": "MultiIndex: اندیس چندلایه",
+   "en": "MultiIndex: Multi-Level Indexing",
+   "ar": "MultiIndex: الفهرسة متعددة الطبقات"
+  },
+  "goal": {
+   "fa": "در پایان این درس یک اندیس دولایه می‌سازی، با loc به لایهٔ اول و با xs به لایهٔ دوم می‌رسی و خروجی هر سطح را پیش‌بینی می‌کنی.",
+   "en": "By the end of this lesson you build a two-level index, reach level one with loc and level two with xs, and predict each level's output.",
+   "ar": "بنهاية هذا الدرس تبني فهرساً من مستويين، وتصل للمستوى الأول بـ loc وللمستوى الثاني بـ xs، وتتوقع ناتج كل مستوى."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "وقتی یک کلید کافی نیست — مثلاً «شهر + ماه» — MultiIndex دو لایهٔ اندیس می‌سازد. df.loc['tehran'] همهٔ ردیف‌های تهران را می‌دهد و df.xs(1, level=1) از لایهٔ دوم (مثلاً ماه ۱) در همهٔ شهرها می‌گیرد. نتیجهٔ groupby چند ستونی خودش MultiIndex می‌شود.",
+     "en": "When one key is not enough — say 'city + month' — MultiIndex builds two index levels. df.loc['tehran'] gives all tehran rows and df.xs(1, level=1) takes level two (month 1) across all cities. The result of a multi-column groupby becomes a MultiIndex by itself.",
+     "ar": "عندما لا يكفي مفتاح واحد — مثل «مدينة + شهر» — يبني MultiIndex طبقتين. تعطي df.loc['tehran'] كل صفو تهران، وتأخذ df.xs(1, level=1) الطبقة الثانية (الشهر 1) في كل المدن. وناتج groupby بعدة أعمدة يصبح MultiIndex تلقائياً."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "قانون مختصات: هر اندیس در loc لایه‌ای جلوتر می‌رود. برای گرفتن یک خانه: df.loc[('tehran', 1)] یا df.loc[('tehran', 1), 'pop']. اگر گیج شدی، reset_index() همه‌چیز را به جدول عادی برمی‌گرداند — راه فرار امن همیشه باز است.",
+     "en": "The coordinate rule: each index in loc advances one level. For one cell: df.loc[('tehran', 1)] or df.loc[('tehran', 1), 'pop']. If confused, reset_index() returns everything to a plain table — the escape hatch is always open.",
+     "ar": "قاعدة الإحداثيات: كل فهرس في loc يتقدم طبقة. لخلية واحدة: df.loc[('tehran', 1)] أو df.loc[('tehran', 1), 'pop']. وإذا ارتبكت فـ reset_index() تعيد كل شيء إلى جدول عادي — باب الهروب مفتوح دائماً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nidx = pd.MultiIndex.from_tuples([('a', 1), ('a', 2), ('b', 1)])\ndf = pd.DataFrame({'v': [10, 20, 30]}, index=idx)\nprint(df.loc['a']['v'].tolist())\nprint(df.xs(1, level=1)['v'].tolist())",
+    "out": "[10, 20]\n[10, 30]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای مرتب‌سازی درست، MultiIndex را sort_index کن؛ جست‌وجوی روی اندیس مرتب‌شده هم سریع‌تر است هم بی‌هشدار.",
+     "en": "Tip: sort_index your MultiIndex; lookups on a sorted index are faster and warning-free.",
+     "ar": "نصيحة: رتب MultiIndex بـ sort_index؛ البحث على فهرس مرتب أسرع وبلا تحذيرات."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nidx = pd.MultiIndex.from_tuples([('a', 1), ('a', 2), ('b', 1)])\ndf = pd.DataFrame({'v': [10, 20, 30]}, index=idx)\nprint(df.loc[('a', 2), 'v'])\nprint(df.xs('b', level=0)['v'].tolist())",
+    "out": "20\n[30]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با MultiIndex از ('sara', 'math') نمره ۱۸ را در یک DataFrame دو لایه‌ای بخوان و مجموع نمره‌های sara را با loc بگیر و چاپ کن.",
+    "en": "With a two-level MultiIndex read the score 18 at ('sara', 'math') and sum all of sara's scores with loc; print both.",
+    "ar": "بفهرس من مستويين اقرأ الدرجة 18 عند ('sara', 'math')، واجمع درجات sara كلها بـ loc؛ واطبع كليهما."
+   },
+   "starter": "import pandas as pd\nidx = pd.MultiIndex.from_tuples([('sara', 'math'), ('sara', 'art'), ('ali', 'math')])\ndf = pd.DataFrame({'score': [18, 15, 12]}, index=idx)\n# 1) print df.loc[('sara', 'math'), 'score']\n# 2) print sum of sara's scores\n",
+   "hint": {
+    "fa": "print(df.loc[('sara', 'math'), 'score']) و بعد print(df.loc['sara', 'score'].sum()).",
+    "en": "print(df.loc[('sara', 'math'), 'score']) then print(df.loc['sara', 'score'].sum()).",
+    "ar": "print(df.loc[('sara', 'math'), 'score']) ثم print(df.loc['sara', 'score'].sum())."
+   },
+   "solution": "import pandas as pd\nidx = pd.MultiIndex.from_tuples([('sara', 'math'), ('sara', 'art'), ('ali', 'math')])\ndf = pd.DataFrame({'score': [18, 15, 12]}, index=idx)\nprint(df.loc[('sara', 'math'), 'score'])\nprint(df.loc['sara', 'score'].sum())",
+   "expected": "18\n33"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "xs به کدام لایه می‌رسی؟",
+     "en": "What does xs reach?",
+     "ar": "إلى أي طبقة تصل xs؟"
+    },
+    "options": [
+     {
+      "fa": "هر لایه با level",
+      "en": "any level via the level parameter",
+      "ar": "أي طبقة عبر level"
+     },
+     {
+      "fa": "فقط لایهٔ اول",
+      "en": "only level one",
+      "ar": "المستوى الأول فقط"
+     },
+     {
+      "fa": "ستون‌ها",
+      "en": "columns",
+      "ar": "الأعمدة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "groupby دو ستونی چه اندیسی می‌سازد؟",
+     "en": "What index does a two-column groupby build?",
+     "ar": "أي فهرس يبنيه groupby بعمودين؟"
+    },
+    "options": [
+     {
+      "fa": "MultiIndex",
+      "en": "a MultiIndex",
+      "ar": "MultiIndex"
+     },
+     {
+      "fa": "اندیس عددی ساده",
+      "en": "a plain numeric index",
+      "ar": "فهرس رقمي بسيط"
+     },
+     {
+      "fa": "بدون اندیس",
+      "en": "no index",
+      "ar": "بلا فهرس"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "راه امن برای بیرون آمدن از MultiIndex چیست؟",
+     "en": "What is the safe way out of a MultiIndex?",
+     "ar": "ما الطريقة الآمنة للخروج من MultiIndex؟"
+    },
+    "options": [
+     {
+      "fa": "reset_index()",
+      "en": "reset_index()",
+      "ar": "reset_index()"
+     },
+     {
+      "fa": "dropna()",
+      "en": "dropna()",
+      "ar": "dropna()"
+     },
+     {
+      "fa": "astype(str)",
+      "en": "astype(str)",
+      "ar": "astype(str)"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df.loc['a', 1] روی MultiIndex",
+    "why": {
+     "fa": "برای کلید چندلایه باید تاپل بدهی: df.loc[('a', 1)]؛ فرم با کاما گاهی معنای (سطر، ستون) می‌دهد و گیج‌کننده است.",
+     "en": "For a multi-level key pass a tuple: df.loc[('a', 1)]; the comma form can mean (row, column) and gets confusing.",
+     "ar": "للمفتاح متعدد الطبقات مرر صفّاً: df.loc[('a', 1)]؛ والصيغة بالفاصلة قد تعني (صف، عمود) فتربك."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-31-chaining-pipe",
+  "library": "pandas",
+  "level": "advanced",
+  "order": 5,
+  "minutes": 15,
+  "tags": [
+   "chain",
+   "pipe",
+   "query",
+   "advanced"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pipe.html",
+  "title": {
+   "fa": "زنجیره‌سازی و pipe",
+   "en": "Chaining and pipe",
+   "ar": "التسلسل و pipe"
+  },
+  "goal": {
+   "fa": "در پایان این درس یک خطِ خوانا از assign/query/sort_values می‌سازی، با pipe تابع سفارشی را وسط زنجیره می‌گنجانی و می‌فهمی چرا این سبک خطاها را کم می‌کند.",
+   "en": "By the end of this lesson you build a readable one-liner from assign/query/sort_values, insert a custom function mid-chain with pipe and understand why this style reduces bugs.",
+   "ar": "بنهاية هذا الدرس تبني سطراً مقروءاً من assign/query/sort_values، وتدخل دالة مخصصة وسط السلسلة بـ pipe، وتفهم لماذا يقلل هذا الأسلوب الأخطاء."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "سبک زنجیره یعنی هر قدم روی خروجی قدم قبلی: (df.assign(ratio=df['x']/df['y']).query('ratio > 1').sort_values('ratio')). پرانتز بیرونی اجازهٔ چندخطی بودن می‌دهد و ترتیب از بالا به پایین می‌شود — مثل دستور آشپزی، خوانا و قابل‌ردیابی.",
+     "en": "Chaining means each step operates on the previous step's output: (df.assign(ratio=df['x']/df['y']).query('ratio > 1').sort_values('ratio')). The outer parentheses allow multi-line writing and the order reads top to bottom — like a recipe, readable and traceable.",
+     "ar": "التسلسل يعني أن كل خطوة تعمل على ناتج السابقة: (df.assign(ratio=df['x']/df['y']).query('ratio > 1').sort_values('ratio')). الأقواس الخارجية تسمح بالكتابة متعددة الأسطر والترتيب يُقرأ من الأعلى للأسفل — كوصفة طبخ، مقروءة وقابلة للتتبع."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "pipe تابع دلخواه تو را وسط زنجیره صدا می‌زند: df.pipe(add_one) یعنی add_one(df) اما داخل جریان. قانون: تابع فقط DataFrame بگیرد و DataFrame برگرداند؛ این‌طور هر تکه مثل لگو به زنجیره می‌چسبد و تست‌کردنش ساده است.",
+     "en": "pipe calls your custom function in mid-chain: df.pipe(add_one) means add_one(df) but inside the flow. The rule: a function that only takes a DataFrame and returns a DataFrame; then every piece snaps into the chain like Lego and stays easy to test.",
+     "ar": "تستدعي pipe دالتك المخصصة وسط السلسلة: df.pipe(add_one) تعني add_one(df) لكن داخل التدفق. القاعدة: دالة تأخذ DataFrame وتعيد DataFrame فقط؛ عندئذ تنطبق كل قطعة كالليغو ويبقى اختبارها سهلاً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3], 'y': [4, 0, 6]})\nres = (df.assign(ratio=df['x'] / df['y'].replace(0, 1))\n         .query('ratio > 0.3')\n         .sort_values('ratio'))\nprint(res['x'].tolist())\ndef add_one(d):\n    d['z'] = d['x'] + 1\n    return d\nprint(add_one(df)['z'].tolist())",
+    "out": "[3, 2]\n[2, 3, 4]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: داخل زنجیره هرگز روی جدول اصلی بنویس (mutate نکن)؛ زنجیره روی نسخه‌ها کار می‌کند و این یعنی دادهٔ اصلی همیشه سالم می‌ماند.",
+     "en": "Tip: never mutate the original table inside a chain; chains work on copies, which means your source data always stays safe.",
+     "ar": "نصيحة: لا تغير الجدول الأصلي داخل سلسلة أبداً؛ السلاسل تعمل على النسخ، فتبقى بياناتك المصدرية سليمة دائماً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\ndf = pd.DataFrame({'v': [5, 15, 25]})\ndef cap(d, limit):\n    return d.assign(v=d['v'].clip(upper=limit))\nres = df.pipe(cap, limit=20)\nprint(res['v'].tolist())\nprint(df['v'].tolist())",
+    "out": "[5, 15, 20]\n[5, 15, 25]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "زنجیره‌ای بساز: ستون dbl = x*2 با assign اضافه کن، با query فقط ردیف‌های dbl >= 4 را بگیر و مقدارهای x را چاپ کن.",
+    "en": "Build a chain: add dbl = x*2 with assign, keep dbl >= 4 rows with query and print the x values.",
+    "ar": "ابنِ سلسلة: أضف dbl = x*2 بـ assign، واحفظ صفوف dbl >= 4 بـ query واطبع قيم x."
+   },
+   "starter": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3]})\n# chain: assign dbl, query dbl >= 4, print x list\n",
+   "hint": {
+    "fa": "(df.assign(dbl=df['x'] * 2).query('dbl >= 4'))['x'].tolist() چاپ کن.",
+    "en": "Print (df.assign(dbl=df['x'] * 2).query('dbl >= 4'))['x'].tolist().",
+    "ar": "اطبع (df.assign(dbl=df['x'] * 2).query('dbl >= 4'))['x'].tolist()."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3]})\nres = df.assign(dbl=df['x'] * 2).query('dbl >= 4')\nprint(res['x'].tolist())",
+   "expected": "[2, 3]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "pipe چه کاری می‌کند؟",
+     "en": "What does pipe do?",
+     "ar": "ماذا تفعل pipe؟"
+    },
+    "options": [
+     {
+      "fa": "تابع سفارشی را وسط زنجیره صدا می‌زند",
+      "en": "calls your custom function mid-chain",
+      "ar": "تستدعي دالتك المخصصة وسط السلسلة"
+     },
+     {
+      "fa": "جدول را مرتب می‌کند",
+      "en": "sorts the table",
+      "ar": "ترتب الجدول"
+     },
+     {
+      "fa": "ستون حذف می‌کند",
+      "en": "drops a column",
+      "ar": "تحذف عموداً"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "چرا زنجیره خطا کمتر می‌کند؟",
+     "en": "Why does chaining reduce bugs?",
+     "ar": "لماذا يقلل التسلسل الأخطاء؟"
+    },
+    "options": [
+     {
+      "fa": "هر قدم خروجی مشخص دارد و ترتیب خوانا است",
+      "en": "each step has a clear output and the order reads clearly",
+      "ar": "لكل خطوة ناتج واضح والترتيب مقروء"
+     },
+     {
+      "fa": "چون سریع‌تر است",
+      "en": "because it is faster",
+      "ar": "لأنها أسرع"
+     },
+     {
+      "fa": "چون حافظه می‌گیرد",
+      "en": "because it saves memory",
+      "ar": "لأنها توفر الذاكرة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "قرارداد تابع pipe چیست؟",
+     "en": "What is the pipe function contract?",
+     "ar": "ما عقد دالة pipe؟"
+    },
+    "options": [
+     {
+      "fa": "DataFrame می‌گیرد، DataFrame برمی‌گرداند",
+      "en": "takes a DataFrame, returns a DataFrame",
+      "ar": "تأخذ DataFrame وتعيد DataFrame"
+     },
+     {
+      "fa": "لیست می‌گیرد",
+      "en": "takes a list",
+      "ar": "تأخذ قائمة"
+     },
+     {
+      "fa": "هیچ ورودی ندارد",
+      "en": "takes no input",
+      "ar": "بلا مدخلات"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "df.query('ratio > 0.3') وقتی ستون ratio هنوز ساخته نشده",
+    "why": {
+     "fa": "query فقط ستون‌های موجود را می‌بیند؛ اول assign کن بعد query — ترتیب قدم‌ها در زنجیره مهم است.",
+     "en": "query only sees existing columns; assign first, then query — step order in a chain matters.",
+     "ar": "لا ترى query إلا الأعمدة الموجودة؛ استخدم assign أولاً ثم query — ترتيب الخطوات مهم."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-32-performance",
+  "library": "pandas",
+  "level": "advanced",
+  "order": 6,
+  "minutes": 15,
+  "tags": [
+   "performance",
+   "vectorization",
+   "advanced"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/enhancingperf.html",
+  "title": {
+   "fa": "کارایی: برداری‌سازی به‌جای حلقه",
+   "en": "Performance: Vectorize, Don't Loop",
+   "ar": "الأداء: التعميم الشعاعي بدلاً من الحلقة"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌دانی چرا حلقهٔ for روی DataFrame کند است، کجا از .values یا .to_numpy استفاده کنی و سه قانون سرعت pandas را بلدی.",
+   "en": "By the end of this lesson you know why a for loop over a DataFrame is slow, when to reach for .values/.to_numpy and three pandas speed rules.",
+   "ar": "بنهاية هذا الدرس تعرف لماذا تكون حلقة for على DataFrame بطيئة، ومتى تلجأ لـ .values/.to_numpy، وثلاث قواعد سرعة في pandas."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "حلقه روی ردیف‌ها مثل این است که برای جمع ۱۰۰ عدد، صد بار دفتر را باز و ببندی؛ عملیات برداری یک بار دفتر را باز می‌کند و همه را با یک دستور جمع می‌زند. تفاوت سرعت روی ۱۰۰٬۰۰۰ ردیف به صد برابر می‌رسد.",
+     "en": "Looping over rows is like opening and closing the notebook 100 times to add 100 numbers; a vectorized operation opens it once and adds everything with one command. On 100,000 rows the speed gap reaches 100x.",
+     "ar": "الدوران على الصفوف كفتح وإغلاق الدفتر مئة مرة لجمع 100 رقم؛ العملية الشعاعية تفتحه مرة وتجمع الكل بأمر واحد. على 100,000 صف يصل الفارق إلى مئة ضعف."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "سه قانون سرعت: ۱) اول عملیات برداری، ۲) بعد .values/.to_numpy برای رفتن به سطح NumPy، ۳) آخر راه apply/iterrows. برای ساختن ستون، assign یا مستقیم df['new'] = ... برداری. برای سنجش، %%time یا timeit بزن تا حدس نزنی، اندازه بگیری!",
+     "en": "Three speed rules: 1) vectorized ops first, 2) .values/.to_numpy to drop to NumPy level, 3) apply/iterrows only as the last resort. To build a column use assign or a direct vectorized df['new'] = .... To measure, use timeit — never guess, measure!",
+     "ar": "ثلاث قواعد سرعة: 1) العمليات الشعاعية أولاً، 2) .values/.to_numpy للنزول إلى مستوى NumPy، 3) apply/iterrows كملاذ أخير. لبناء عمود استخدم assign أو الإسناد الشعاعي المباشر. وللقياس استخدم timeit — لا تخمّن بل قِس!"
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({'x': np.arange(100000)})\nprint((df['x'].sum() == df['x'].values.sum()))\nprint(type(df['x'].values).__name__)",
+    "out": "True\nndarray"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: iterrows هر ردیف را به Series تبدیل می‌کند — این تبدیل خودش گران است. اگر مجبور شدی، itertuples سرعت بیشتری دارد چون تاپل سبک است.",
+     "en": "Tip: iterrows converts every row into a Series — that conversion itself is expensive. If you must, itertuples is faster because tuples are light.",
+     "ar": "نصيحة: تحول iterrows كل صف إلى Series — وهذا التحويل مكلف بذاته. إذا اضطررت فـ itertuples أسرع لأن الصفوف الثابتة خفيفة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({'x': np.arange(10)})\ndf['vec'] = df['x'] * 2\nprint(df['vec'].tolist())\nprint((df['vec'].values == np.arange(10) * 2).all())",
+    "out": "[0, 2, 4, 6, 8, 10, 12, 14, 16, 18]\nTrue"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "جمع ستون x را با سه راه حساب کن: df['x'].sum()، df['x'].values.sum() و sum(df['x'].tolist()) — هر سه را چاپ کن تا برابری‌شان را ببینی.",
+    "en": "Compute the sum of column x three ways: df['x'].sum(), df['x'].values.sum() and sum(df['x'].tolist()) — print all three to see they agree.",
+    "ar": "احسب مجموع العمود x بثلاث طرق: df['x'].sum() و df['x'].values.sum() و sum(df['x'].tolist()) — واطبع الثلاثة لتتأكد من تساويها."
+   },
+   "starter": "import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({'x': [1, 2, 3, 4]})\n# print the three sums\n",
+   "hint": {
+    "fa": "سه خط print: df['x'].sum()، df['x'].values.sum() و sum(df['x'].tolist()).",
+    "en": "Three prints: df['x'].sum(), df['x'].values.sum() and sum(df['x'].tolist()).",
+    "ar": "ثلاثة مطبعات: df['x'].sum() و df['x'].values.sum() و sum(df['x'].tolist())."
+   },
+   "solution": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3, 4]})\nprint(df['x'].sum())\nprint(df['x'].values.sum())\nprint(sum(df['x'].tolist()))",
+   "expected": "10\n10\n10"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "سریع‌ترین راه جمع ستون چیست؟",
+     "en": "What is the fastest way to sum a column?",
+     "ar": "أي طريقة أسرع لجمع عمود؟"
+    },
+    "options": [
+     {
+      "fa": "df['x'].sum()",
+      "en": "df['x'].sum()",
+      "ar": "df['x'].sum()"
+     },
+     {
+      "fa": "حلقهٔ for روی ردیف‌ها",
+      "en": "a for loop over rows",
+      "ar": "حلقة for على الصفوف"
+     },
+     {
+      "fa": "apply با lambda",
+      "en": "apply with a lambda",
+      "ar": "apply مع lambda"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "df['x'].values چه می‌دهد؟",
+     "en": "What does df['x'].values give?",
+     "ar": "ماذا تعيد df['x'].values؟"
+    },
+    "options": [
+     {
+      "fa": "آرایهٔ NumPy زیرین",
+      "en": "the underlying NumPy array",
+      "ar": "المصفوفة الأساسية في NumPy"
+     },
+     {
+      "fa": "لیست پایتونی",
+      "en": "a Python list",
+      "ar": "قائمة بايثون"
+     },
+     {
+      "fa": "دیتابیس",
+      "en": "a database",
+      "ar": "قاعدة بيانات"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "ترتیب انتخاب ابزار سرعت چیست؟",
+     "en": "What is the tool order for speed?",
+     "ar": "ما ترتيب الأدوات للسرعة؟"
+    },
+    "options": [
+     {
+      "fa": "برداری → NumPy → apply/loop",
+      "en": "vectorized -> NumPy -> apply/loop",
+      "ar": "شعاعية -> NumPy -> apply/loop"
+     },
+     {
+      "fa": "حلقه → apply → برداری",
+      "en": "loop -> apply -> vectorized",
+      "ar": "حلقة -> apply -> شعاعية"
+     },
+     {
+      "fa": "فرقی ندارد",
+      "en": "it does not matter",
+      "ar": "لا يهم"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "for i, row in df.iterrows():\n    df.loc[i, 'new'] = row['x'] * 2",
+    "why": {
+     "fa": "درست کار می‌کند اما برای ۱۰۰ هزار ردیف دقیقه‌ها طول می‌کشد؛ df['new'] = df['x'] * 2 همان جواب را در میلی‌ثانیه می‌دهد.",
+     "en": "It works but takes minutes for 100k rows; df['new'] = df['x'] * 2 gives the same answer in milliseconds.",
+     "ar": "تعمل لكن تستغرق دقائق لـ100 ألف صف؛ df['new'] = df['x'] * 2 تعطي نفس الجواب في أجزاء من الثانية."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-33-project-cleaning",
+  "library": "pandas",
+  "level": "advanced",
+  "order": 7,
+  "minutes": 20,
+  "tags": [
+   "project",
+   "cleaning",
+   "capstone"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+  "title": {
+   "fa": "پروژه: پاک‌سازی دادهٔ خام",
+   "en": "Project: Cleaning Raw Data",
+   "ar": "مشروع: تنظيف البيانات الخام"
+  },
+  "goal": {
+   "fa": "در پایان این پروژه خط لولهٔ پاک‌سازی کامل می‌سازی: حذف ردیف‌های خالی، حذف تکراری‌ها، تبدیل نوع و بازنشانی اندیس — و در هر قدم تعداد ردیف‌ها را می‌سنجی.",
+   "en": "By the end of this project you build a full cleaning pipeline: drop empty rows, drop duplicates, convert types and reset the index — measuring row counts at every step.",
+   "ar": "بنهاية هذا المشروع تبني خط تنظيف كاملاً: إسقاط الصفوف الفارغة، إسقاط المكررات، تحويل الأنواع وإعادة ضبط الفهرس — مع عد الصفوف في كل خطوة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "دادهٔ واقعی کثیف می‌آید: ردیف ناقص، تکرار، عددِ متنی. ترتیب پاک‌سازی مهم است: اول dropna (ردیف بی‌نام مفید نیست)، بعد drop_duplicates (تکرار آمار را خراب می‌کند)، بعد astype (محاسبه روی متن خطا می‌دهد) و در آخر reset_index(drop=True).",
+     "en": "Real data arrives dirty: incomplete rows, duplicates, numbers-as-text. The cleaning order matters: dropna first (an unnamed row is useless), then drop_duplicates (duplicates corrupt statistics), then astype (math on text fails), finally reset_index(drop=True).",
+     "ar": "تصل البيانات الحقيقية وسخة: صفوف ناقصة، مكررات، أرقام كنص. ترتيب التنظيف مهم: dropna أولاً (الصف الأعمى بلا فائدة)، ثم drop_duplicates (المكرر يفسد الإحصاء)، ثم astype (الحساب على النص يفشل)، أخيراً reset_index(drop=True)."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "قانون حرفه‌ای: هر قدم را بسنج! len(df) قبل و بعد از هر پاک‌سازی چاپ کن تا دقیقاً بدانی چند ردیف از هر دلیل رفت. گزارش پاک‌سازی به همین‌قدر برای ناظر داده مهم است که خود داده؛ حذف بی‌حساب = بوی گندمک.",
+     "en": "Pro rule: measure every step! Print len(df) before and after each cleaning action so you know exactly how many rows left and why. A cleaning report matters as much as the data itself to any data auditor; blind deletion smells like fraud.",
+     "ar": "قاعدة المحترفين: قِس كل خطوة! اطبع len(df) قبل وبعد كل عملية تنظيف لتعرف بالضبط كم صفاً خرج ولماذا. تقرير التنظيف لا يقل أهمية عن البيانات نفسها لأي مدقق؛ الحذف بلا حساب رائحة تلاعب."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nraw = pd.DataFrame({'name': ['ali', 'sara', 'ali', None], 'age': [30, 25, 30, 40]})\nprint(len(raw))\nclean = raw.dropna().drop_duplicates().reset_index(drop=True)\nprint(clean['name'].tolist())\nprint(clean['age'].mean())",
+    "out": "4\n['ali', 'sara']\n27.5"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: dropna با subset=['name'] فقط ردیف‌هایی را می‌اندازد که name خالی دارند — حذف کمتر و دقیق‌تر. پیش‌فرض همهٔ ستون‌ها را نگاه می‌کند.",
+     "en": "Tip: dropna with subset=['name'] drops only rows whose name is empty — less, more precise deletion. The default looks at all columns.",
+     "ar": "نصيحة: dropna مع subset=['name'] تُسقط الصفوف التي فرغ فيها الاسم فقط — حذف أقل وأدق. والافتراض يفحص كل الأعمدة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nraw = pd.DataFrame({'price': ['100', '250', None, '100']})\ns1 = raw.dropna()\ns2 = s1.drop_duplicates().reset_index(drop=True)\ns3 = s2.assign(price=s2['price'].astype(int))\nprint(len(raw), len(s3))\nprint(s3['price'].sum())",
+    "out": "4 2\n350"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "خط پاک‌سازی بساز: dropna، بعد drop_duplicates، بعد تبدیل price به int، در آخر reset_index(drop=True)؛ تعداد ردیف اول و آخر را چاپ کن.",
+    "en": "Build the pipeline: dropna, then drop_duplicates, then price to int, finally reset_index(drop=True); print the row count before and after.",
+    "ar": "ابنِ خط الأنابيب: dropna، ثم drop_duplicates، ثم تحويل price إلى int، وأخيراً reset_index(drop=True)؛ واطبع عدد الصفوف قبل وبعد."
+   },
+   "starter": "import pandas as pd\nraw = pd.DataFrame({'name': ['ali', 'sara', 'sara', None], 'price': ['10', '20', '20', '30']})\n# pipeline + print len before and after\n",
+   "hint": {
+    "fa": "print(len(raw)) اول؛ بعد clean = raw.dropna().drop_duplicates().reset_index(drop=True) و print(len(clean)).",
+    "en": "print(len(raw)) first; then clean = raw.dropna().drop_duplicates().reset_index(drop=True) and print(len(clean)).",
+    "ar": "اطبع print(len(raw)) أولاً؛ ثم clean = raw.dropna().drop_duplicates().reset_index(drop=True) و print(len(clean))."
+   },
+   "solution": "import pandas as pd\nraw = pd.DataFrame({'name': ['ali', 'sara', 'sara', None], 'price': ['10', '20', '20', '30']})\nprint(len(raw))\nclean = raw.dropna().drop_duplicates().reset_index(drop=True)\nprint(len(clean))",
+   "expected": "4\n2"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "ترتیب درست پاک‌سازی چیست؟",
+     "en": "What is the right cleaning order?",
+     "ar": "ما الترتيب الصحيح للتنظيف؟"
+    },
+    "options": [
+     {
+      "fa": "dropna → drop_duplicates → astype → reset_index",
+      "en": "dropna -> drop_duplicates -> astype -> reset_index",
+      "ar": "dropna -> drop_duplicates -> astype -> reset_index"
+     },
+     {
+      "fa": "astype → dropna → reset",
+      "en": "astype -> dropna -> reset",
+      "ar": "astype -> dropna -> reset"
+     },
+     {
+      "fa": "ترتیب مهم نیست",
+      "en": "order does not matter",
+      "ar": "الترتيب لا يهم"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "چرا هر قدم را می‌سنجیم؟",
+     "en": "Why measure each step?",
+     "ar": "لماذا نقيس كل خطوة؟"
+    },
+    "options": [
+     {
+      "fa": "تا بدانیم چند ردیف حذف شد و گزارش شفاف باشد",
+      "en": "to know how many rows dropped and keep the report transparent",
+      "ar": "لنعرف كم صفاً حُذف ولنظل التقرير شفافاً"
+     },
+     {
+      "fa": "تا کد سریع‌تر شود",
+      "en": "to make the code faster",
+      "ar": "لجعل الكود أسرع"
+     },
+     {
+      "fa": "لا ضرورتی ندارد",
+      "en": "no reason, skip it",
+      "ar": "لا داعي لها"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "dropna با subset چه تفاوتی دارد؟",
+     "en": "How does dropna with subset differ?",
+     "ar": "بماذا يختلف dropna مع subset؟"
+    },
+    "options": [
+     {
+      "fa": "فقط ستون‌های مشخص را ملاک می‌گیرد",
+      "en": "only looks at the given columns",
+      "ar": "تفحص الأعمدة المحددة فقط"
+     },
+     {
+      "fa": "همهٔ ستون‌ها را فیلتر می‌کند",
+      "en": "filters all columns",
+      "ar": "تصفي كل الأعمدة"
+     },
+     {
+      "fa": "ستون خالی می‌سازد",
+      "en": "creates empty columns",
+      "ar": "تبني أعمدة فارغة"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "astype(int) قبل از dropna",
+    "why": {
+     "fa": "NaN به عدد صحیح تبدیل نمی‌شود و خطا می‌گیری؛ اول خالی‌ها را کنار بگذار بعد نوع را عوض کن.",
+     "en": "NaN cannot convert to int and errors; drop empties first, then change the type.",
+     "ar": "لا تتحول NaN إلى int وترفع خطأ؛ أزل الفارغ أولاً ثم غيّر النوع."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pandas-34-project-weather",
+  "library": "pandas",
+  "level": "advanced",
+  "order": 8,
+  "minutes": 20,
+  "tags": [
+   "project",
+   "weather",
+   "capstone"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://pandas.pydata.org/docs/user_guide/timeseries.html",
+  "title": {
+   "fa": "پروژه: گزارش هوا",
+   "en": "Project: Weather Report",
+   "ar": "مشروع: تقرير الطقس"
+  },
+  "goal": {
+   "fa": "در پایان این پروژه یک گزارش هواشناسی هفتگی کامل می‌سازی: اندیس تاریخی، میانگین دما، بیشینهٔ میانگین متحرک، روزهای گرم و بالاترین روز با argsort — همهٔ آموخته‌های pandas یک‌جا.",
+   "en": "By the end of this project you build a complete weekly weather report: a date index, mean temperature, the max of the moving average, hot days and the hottest day via argsort — every pandas skill together.",
+   "ar": "بنهاية هذا المشروع تبني تقرير طقس أسبوعياً كاملاً: فهرس تاريخي، متوسط الحرارة، أقصى المتوسط المتحرك، الأيام الحارة وأحر يوم عبر argsort — كل مهارات pandas معاً."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "این پروژه همهٔ تکه‌های دوره را به هم می‌دوزد: اندیس تاریخی (درس ۲۵)، resample/rolling (درس ۲۶)، mask (درس ۷)، rank و argsort (درس‌های ۸ و numpy). گزارش هواشناسی یکی از پرتکرارترین قالب‌های داده در دنیای واقعی است.",
+     "en": "This project stitches the whole course together: date index (lesson 25), resample/rolling (26), masks (7), rank and argsort (8 and the NumPy track). A weather report is one of the most repeated data formats in the real world.",
+     "ar": "هذا المشروع يخيط كل قطع الدورة معاً: الفهرس التاريخي (الدرس 25)، resample/rolling (26)، الأقنعة (7)، الترتيب و argsort (8 ومسار NumPy). تقرير الطقس أحد أكثر قوالب البيانات تكراراً في العالم الحقيقي."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "حرفه‌ای‌ها برای «روز گرم‌تر» همیشه از مقایسهٔ mean متحرک استفاده می‌کنند، نه عدد خام — چون عدد خام ممکن است روز یک‌بارگی باشد. میانگین سه‌روزه روند را نشان می‌دهد. این تفاوت «تحلیل» و «چک‌کردن اعداد» است.",
+     "en": "Professionals always compare the moving average, not the raw number, to find 'the hotter day' — a raw value may be a one-off. The three-day average shows the trend. That is the difference between 'analysis' and 'number checking'.",
+     "ar": "يحترف الدائمون مقارنة المتوسط المتحرك لا الرقم الخام لإيجاد «اليوم الأحر» — فقد يكون الرقم الخام حالة عابرة. المتوسط ثلاثي الأيام يُظهر الاتجاه. هذا هو الفرق بين «التحليل» و«فحص الأرقام»."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nw = pd.DataFrame({'temp': [12, 15, 11, 18, 22, 20, 17]}, index=pd.date_range('2024-06-03', periods=7, freq='D'))\nprint(w['temp'].mean().round(1))\nprint(w['temp'].rolling(3).mean().max().round(2))\nprint((w['temp'] > 18).sum())",
+    "out": "16.4\n20.0\n2"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای نام روز گرم‌ترین، w['temp'].idxmax() مستقیم تاریخ را می‌دهد؛ و strftime('%A') آن را به اسم روز هفته تبدیل می‌کند.",
+     "en": "Tip: w['temp'].idxmax() gives the hottest date directly; strftime('%A') turns it into the weekday name.",
+     "ar": "نصيحة: تعطي w['temp'].idxmax() تاريخ اليوم الأحر مباشرة؛ و strftime('%A') تحوله إلى اسم يوم الأسبوع."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import pandas as pd\nw = pd.DataFrame({'temp': [12, 15, 11, 18, 22, 20, 17]}, index=pd.date_range('2024-06-03', periods=7, freq='D'))\nprint(w['temp'].idxmax().strftime('%A'))\nprint(w['temp'].resample('3D').max().tolist())",
+    "out": "Friday\n[15, 22, 17]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای هفتهٔ [14, 16, 13, 19, 21, 18, 15] با اندیس تاریخی چاپ کن: میانگین هفته (round 1)، تعداد روزهای با دمای >= ۱۸ و تاریخ گرم‌ترین روز.",
+    "en": "For the week [14, 16, 13, 19, 21, 18, 15] with a date index print: the week's mean (round 1), the count of days >= 18 and the hottest day's date.",
+    "ar": "لأسبوع [14, 16, 13, 19, 21, 18, 15] بفهرس تاريخي اطبع: متوسط الأسبوع (تقريب 1)، وعدد الأيام >= 18، وتاريخ اليوم الأحر."
+   },
+   "starter": "import pandas as pd\nw = pd.Series([14, 16, 13, 19, 21, 18, 15], index=pd.date_range('2024-07-01', periods=7, freq='D'))\n# 1) mean rounded to 1\n# 2) count of temps >= 18\n# 3) idxmax date as string\n",
+   "hint": {
+    "fa": "سه print: w.mean().round(1)، (w >= 18).sum() و str(w.idxmax().date()).",
+    "en": "Three prints: w.mean().round(1), (w >= 18).sum() and str(w.idxmax().date()).",
+    "ar": "ثلاثة مطبعات: w.mean().round(1) و (w >= 18).sum() و str(w.idxmax().date())."
+   },
+   "solution": "import pandas as pd\nw = pd.Series([14, 16, 13, 19, 21, 18, 15], index=pd.date_range('2024-07-01', periods=7, freq='D'))\nprint(w.mean().round(1))\nprint((w >= 18).sum())\nprint(str(w.idxmax().date()))",
+   "expected": "16.6\n3\n2024-07-05"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "برای یافتن روند از چه استفاده می‌کنیم؟",
+     "en": "What do we use to find the trend?",
+     "ar": "ماذا نستخدم لإيجاد الاتجاه؟"
+    },
+    "options": [
+     {
+      "fa": "میانگین متحرک rolling",
+      "en": "the rolling moving average",
+      "ar": "المتوسط المتحرك rolling"
+     },
+     {
+      "fa": "عدد خام هر روز",
+      "en": "each day's raw number",
+      "ar": "الرقم الخام لكل يوم"
+     },
+     {
+      "fa": "تعداد ردیف‌ها",
+      "en": "the row count",
+      "ar": "عدد الصفوف"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "idxmax چه می‌دهد؟",
+     "en": "What does idxmax give?",
+     "ar": "ماذا تعطي idxmax؟"
+    },
+    "options": [
+     {
+      "fa": "اندیس (اینجا: تاریخ) بزرگ‌ترین عضو",
+      "en": "the index (here: date) of the biggest member",
+      "ar": "فهرس (التاريخ هنا) لأكبر عضو"
+     },
+     {
+      "fa": "مقدار بزرگ‌ترین",
+      "en": "the biggest value",
+      "ar": "قيمة الأكبر"
+     },
+     {
+      "fa": "میانگین",
+      "en": "the mean",
+      "ar": "المتوسط"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "resample('3D') در پروژه چه کرد؟",
+     "en": "What did resample('3D') do in the project?",
+     "ar": "ماذا فعلت resample('3D') في المشروع؟"
+    },
+    "options": [
+     {
+      "fa": "بیشینهٔ هر سه روز را داد",
+      "en": "gave each 3-day bucket's max",
+      "ar": "تعطي أقصى كل ثلاثة أيام"
+     },
+     {
+      "fa": "همه را جمع کرد",
+      "en": "summed everything",
+      "ar": "جمعت كل شيء"
+     },
+     {
+      "fa": "اندیس را حذف کرد",
+      "en": "dropped the index",
+      "ar": "حذفت الفهرس"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "w.mean() روی DataFrame چندستونه بدون انتخاب ستون",
+    "why": {
+     "fa": "میانگین هر ستون جدا حساب می‌شود؛ اگر یک عدد می‌خواهی ستون را انتخاب کن: w['temp'].mean().",
+     "en": "The mean computes per column; for a single number select the column first: w['temp'].mean().",
+     "ar": "يحسب المتوسط لكل عمود على حدة؛ ولرقم واحد اختر العمود أولاً: w['temp'].mean()."
+    }
+   }
+  ]
  }
 ]
