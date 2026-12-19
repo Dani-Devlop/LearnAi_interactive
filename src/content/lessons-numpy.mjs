@@ -2555,5 +2555,2333 @@ export const LESSONS = [
     }
    }
   ]
+ },
+ {
+  "id": "numpy-16-dtype",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 12.5,
+  "minutes": 12,
+  "tags": [
+   "dtype",
+   "memory"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/user/basics.types.html",
+  "title": {
+   "fa": "dtype: نوع داده و حافظه",
+   "en": "dtype: Data Types and Memory",
+   "ar": "dtype: أنواع البيانات والذاكرة"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌فهمی هر آرایه یک dtype یکسان دارد، چطور نوع را موقع ساخت تعیین کنی و چگونه با astype تغییرش دهی؛ و حساب می‌کنی هر آرایه چند بایت حافظه می‌خورد.",
+   "en": "By the end of this lesson you understand that every array has one uniform dtype, how to pick it at creation and change it with astype, and you can compute how many bytes an array eats.",
+   "ar": "بنهاية هذا الدرس ستفهم أن كل مصفوفة لها dtype موحد، وكيف تحدد النوع عند الإنشاء وتغيره بـ astype، وتحسب كم بايت تستهلك المصفوفة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "در لیست پایتون هر خانه می‌تواند نوع خودش را داشته باشد؛ اما در NumPy همهٔ خانه‌های یک آرایه از یک جنس هستند و این جنس را dtype می‌نامند. این یکنواختی همان راز سرعت است: کامپیوتر می‌داند هر خانه دقیقاً چند بایت است و می‌تواند همه را یک‌جا سریع جمع بزند.",
+     "en": "In a Python list every slot can have its own type; in NumPy all slots of one array share one type called the dtype. This uniformity is the speed secret: the computer knows exactly how many bytes each slot takes and can sum everything fast in one go.",
+     "ar": "في قائمة بايثون لكل خانة نوعها الخاص؛ لكن في NumPy كل خانات المصفوفة من نوع واحد يسمى dtype. هذا التوحيد هو سر السرعة: الحاسوب يعرف بالضبط كم بايت لكل خانة ويستطيع جمعها بسرعة دفعة واحدة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "نوع‌های پرکاربرد: int64 عدد کامل بزرگ، float64 اعشاری دقیق، bool درست/غلط. اگر آرایه‌ات فقط عدد ۰ تا ۱۰۰ دارد، int16 کافی است و یک‌چهارم حافظه می‌خورد؛ عدد بایت‌ها با nbytes حساب می‌شود. برای تغییر نوع، astype را صدا بزن — خروجی یک آرایهٔ جدید است، آرایهٔ اصلی دست‌نخورده می‌ماند.",
+     "en": "Common types: int64 big whole numbers, float64 precise decimals, bool True/False. If your array only holds 0-100, int16 is enough and eats a quarter of the memory; count bytes with nbytes. To change a type call astype — the output is a NEW array, the original stays untouched.",
+     "ar": "الأنواع الشائعة: int64 للأعداد الصحيحة الكبيرة، float64 للعشرية الدقيقة، bool للصحيح/الخطأ. إذا كانت مصفوفتك تحفظ 0-100 فقط فـ int16 كافية وتستهلك ربع الذاكرة؛ عد البايتات بـ nbytes. ولتغيير النوع نادِ astype — الناتج مصفوفة جديدة والأصل يبقى كما هو."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([1, 2, 3, 4])\nprint(a.dtype)\nb = np.array([1.5, 2.5])\nprint(b.dtype)\nc = np.array([1, 2, 3], dtype=np.float64)\nprint(c.dtype, c)",
+    "out": "int64\nfloat64\nfloat64 [1. 2. 3.]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: int16 فقط تا ۳۲۷۶۷ جا دارد؛ اگر عددی بزرگ‌تر بگذاری overflow می‌شود و عدد عجیب می‌بینی. برای شمارش‌های معمولی int64 امن‌ترین انتخاب است.",
+     "en": "Tip: int16 only holds up to 32767; a bigger number overflows and you see a weird value. For everyday counting int64 is the safe choice.",
+     "ar": "نصيحة: int16 يتسع حتى 32767 فقط؛ الرقم الأكبر يفيض وترى قيمة غريبة. للعد اليومي int64 هي الخيار الآمن."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nsmall = np.array([10, 200, 3000], dtype=np.int16)\nprint(small.dtype, small.nbytes)\nbig = small.astype(np.int64)\nprint(big.dtype, big.nbytes)",
+    "out": "int16 6\nint64 24"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "آرایهٔ [5, 10, 15] را با dtype=float64 بساز و dtype و مجموعش را چاپ کن؛ سپس همین آرایه را با astype به int64 ببر و دوباره چاپ کن.",
+    "en": "Build the array [5, 10, 15] with dtype=float64, print its dtype and sum; then convert it to int64 with astype and print it again.",
+    "ar": "ابنِ المصفوفة [5, 10, 15] بالـ dtype=float64 واطبع نوعها ومجموعها؛ ثم حوّلها إلى int64 بـ astype واطبعها مجددًا."
+   },
+   "starter": "import numpy as np\na = np.array([5, 10, 15], dtype=np.float64)\n# print dtype, sum\n# convert to int64 and print\n",
+   "hint": {
+    "fa": "سه خط print: اول a.dtype، بعد a.sum() و در آخر a.astype(np.int64).",
+    "en": "Three prints: a.dtype first, then a.sum(), finally a.astype(np.int64).",
+    "ar": "ثلاثة مطبعات: a.dtype ثم a.sum() وأخيرًا a.astype(np.int64)."
+   },
+   "solution": "import numpy as np\na = np.array([5, 10, 15], dtype=np.float64)\nprint(a.dtype)\nprint(a.sum())\nprint(a.astype(np.int64))",
+   "expected": "float64\n30.0\n[ 5 10 15]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "چرا یکنواختی dtype سرعت می‌آورد؟",
+     "en": "Why does a uniform dtype make things fast?",
+     "ar": "لماذا توحيد dtype يجعل الأمور سريعة؟"
+    },
+    "options": [
+     {
+      "fa": "کامپیوتر اندازهٔ هر خانه را از قبل می‌داند",
+      "en": "the computer knows each slot's size in advance",
+      "ar": "الحاسوب يعرف حجم كل خانة مسبقًا"
+     },
+     {
+      "fa": "چون آرایه زیباتر چاپ می‌شود",
+      "en": "because arrays print prettier",
+      "ar": "لأن المصفوفات تطبع بشكل أجمل"
+     },
+     {
+      "fa": "چون حافظه را بزرگ‌تر می‌کند",
+      "en": "because it enlarges memory",
+      "ar": "لأنه يكبّر الذاكرة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "astype چه چیزی برمی‌گرداند؟",
+     "en": "What does astype return?",
+     "ar": "ماذا تعيد astype؟"
+    },
+    "options": [
+     {
+      "fa": "آرایهٔ جدید با نوع تازه",
+      "en": "a new array with the new type",
+      "ar": "مصفوفة جديدة بالنوع الجديد"
+     },
+     {
+      "fa": "همان آرایه را درجا تغییر می‌دهد",
+      "en": "it modifies the same array in place",
+      "ar": "تعدل نفس المصفوفة في مكانها"
+     },
+     {
+      "fa": "یک لیست پایتونی",
+      "en": "a Python list",
+      "ar": "قائمة بايثون"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "سه عضو int64 چند بایت می‌شود؟",
+     "en": "How many bytes do three int64 members take?",
+     "ar": "كم بايت تشغل ثلاثة أعضاء int64؟"
+    },
+    "options": [
+     {
+      "fa": "3",
+      "en": "3",
+      "ar": "3"
+     },
+     {
+      "fa": "24",
+      "en": "24",
+      "ar": "24"
+     },
+     {
+      "fa": "64",
+      "en": "64",
+      "ar": "64"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "np.array([10, 30000], dtype=np.int16)",
+    "why": {
+     "fa": "۳۰۰۰۰ از ظرفیت int16 بزرگ‌تر است؛ نتیجه عدد عجیب و غلط می‌شود (overflow). برای این عددها int32 یا int64 بگیر.",
+     "en": "30000 exceeds the int16 capacity; the result wraps into a strange wrong value (overflow). Use int32 or int64 for such numbers.",
+     "ar": "30000 يتجاوز سعة int16؛ تظهر قيمة غريبة خاطئة (فيض). استخدم int32 أو int64 لهذه الأرقام."
+    }
+   },
+   {
+    "bad": "np.array([1, 'two', 3.5])",
+    "why": {
+     "fa": "NumPy همه را به یک dtype می‌کشاند و به رشتهٔ '<U3' تبدیل می‌کند؛ محاسبهٔ ریاضی بعداً خطا می‌دهد. دادهٔ عددی را با دادهٔ متنی مخلوط نکن.",
+     "en": "NumPy drags everything to one dtype, here the string '<U3'; later math fails. Do not mix numeric data with text.",
+     "ar": "يسحب NumPy كل شيء إلى dtype واحد، هنا '<U3'؛ ويفشل الحساب لاحقًا. لا تخلط البيانات الرقمية بالنصية."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-17-where",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 12.6,
+  "minutes": 12,
+  "tags": [
+   "where",
+   "mask",
+   "conditional"
+  ],
+  "points": 10,
+  "animation": "where-mask",
+  "docs": "https://numpy.org/doc/stable/reference/generated/numpy.where.html",
+  "title": {
+   "fa": "np.where: انتخاب شرطی",
+   "en": "np.where: Conditional Picking",
+   "ar": "np.where: الاختيار الشرطي"
+  },
+  "goal": {
+   "fa": "در پایان این درس با هر سه چهرهٔ np.where کار می‌کنی: ساختن آرایهٔ جدید از دو شاخه، پیدا کردن اندیس‌های درست، و پیدا کردن مکان بزرگ‌ترین عضو.",
+   "en": "By the end of this lesson you work with all three faces of np.where: building a new array from two branches, finding the indexes where a condition holds, and locating the biggest member.",
+   "ar": "بنهاية هذا الدرس ستتعامل مع الوجوه الثلاثة لـ np.where: بناء مصفوفة جديدة من فرعين، إيجاد الفهارس حيث يتحقق الشرط، وتحديد موقع العضو الأكبر."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "np.where سه پارامتر دارد: شرط، مقدار برای جاهای درست، مقدار برای جاهای غلط. مثل if/else که روی همهٔ خانه‌ها هم‌زمان اجرا می‌شود — بدون حلقهٔ دستی. اگر پارامترهای دوم و سوم را ندهی، فقط اندیس‌های جاهای درست را برمی‌گرداند.",
+     "en": "np.where takes three arguments: a condition, a value for True spots and a value for False spots. It is an if/else that runs on all slots at once — no hand-written loop. If you skip the second and third arguments, it returns only the indexes where the condition holds.",
+     "ar": "تأخذ np.where ثلاثة وسيطات: الشرط، وقيمة للمواضع الصحيحة، وقيمة للمواضع الخاطئة. إنها if/else تعمل على كل الخانات دفعة واحدة — بلا حلقة يدوية. وإذا حذفت الوسيطتين الثانية والثالثة تعيد فقط الفهارس حيث يتحقق الشرط."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "دو خواهر مفید دیگر: np.argmax بزرگ‌ترین عضو را پیدا می‌کند و اندیسش را می‌دهد؛ np.maximum دو آرایه را خانه‌به‌خانه مقایسه می‌کند و بزرگ‌ترها را می‌چیند. این سه ابزار ترکیب می‌شوند تا بدون یک حلقه، منطق‌های پیچیده بسازی.",
+     "en": "Two useful siblings: np.argmax finds the biggest member and gives its index; np.maximum compares two arrays slot by slot and stacks the winners. These tools combine so you can build complex logic without a single loop.",
+     "ar": "أختان مفيدتان: np.argmax تجد العضو الأكبر وتعطي فهرسه؛ np.maximum تقارن مصفوفتين خانة بخانة وتصف المنتصرين. تتكامل هذه الأدوات لتبني منطقًا معقدًا دون أي حلقة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nvals = np.array([3, 12, 7, 20])\nprint(np.where(vals > 8, vals, -1))\nprint(np.where(vals > 8))\nprint(np.argmax(vals))",
+    "out": "[-1 12 -1 20]\n(array([1, 3]),)\n3"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: خروجی np.where(فقط شرط) یک تاپل است چون برای آرایه‌های چندبعدی چند آرایهٔ اندیس برمی‌گرداند؛ برای آرایهٔ یک‌بعدی اندیس‌ها در عضو اول تاپل هستند.",
+     "en": "Tip: np.where(condition-only) returns a tuple because for multi-dimensional arrays it returns several index arrays; for 1-D the indexes are in the first tuple member.",
+     "ar": "نصيحة: تعيد np.where(الشرط فقط) مجموعة ثابتة لأنها تعيد عدة مصفوفات فهارس للفن متعدد الأبعاد؛ وفي البعد الواحد الفهارس في العضو الأول."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ngrid = np.array([[1, 8], [9, 2]])\nprint(np.where(grid % 2 == 0, 'even', 'odd'))",
+    "out": "[['odd' 'even']\n ['odd' 'even']]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای آرایهٔ d = np.array([5, -3, 12, -8, 0]) با np.where یک آرایهٔ بساز که عددهای منفی را 0 کند و بقیه را نگه دارد؛ بعد اندیس بزرگ‌ترین عضو را با argmax چاپ کن.",
+    "en": "For d = np.array([5, -3, 12, -8, 0]) build an array with np.where that zeroes negatives and keeps the rest; then print the index of the biggest member with argmax.",
+    "ar": "لـ d = np.array([5, -3, 12, -8, 0]) ابنِ مصفوفة بـ np.where تجعل السالبة صفرًا وتبقي الباقي؛ ثم اطبع فهرس العضو الأكبر بـ argmax."
+   },
+   "starter": "import numpy as np\nd = np.array([5, -3, 12, -8, 0])\n# 1) np.where: negatives -> 0, else keep\n# 2) print np.argmax(d)\n",
+   "hint": {
+    "fa": "شرط d < 0 است؛ جواب درست 0 و جواب غلط خود d باشد. argmax روی آرایهٔ اصلی کار می‌کند.",
+    "en": "The condition is d < 0; True branch 0 and False branch d itself. argmax works on the original array.",
+    "ar": "الشرط هو d < 0؛ الفرع الصحيح 0 والفرع الخاطئ d نفسها. argmax تعمل على المصفوفة الأصلية."
+   },
+   "solution": "import numpy as np\nd = np.array([5, -3, 12, -8, 0])\nprint(np.where(d < 0, 0, d))\nprint(np.argmax(d))",
+   "expected": "[ 5  0 12  0  0]\n2"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "np.where(c, a, b) در خانه‌ای که شرط غلط است چه می‌گذارد؟",
+     "en": "In a slot where the condition is False, what does np.where(c, a, b) place?",
+     "ar": "في خانة الشرط الخاطئ، ماذا تضع np.where(c, a, b)؟"
+    },
+    "options": [
+     {
+      "fa": "a",
+      "en": "a",
+      "ar": "a"
+     },
+     {
+      "fa": "b",
+      "en": "b",
+      "ar": "b"
+     },
+     {
+      "fa": "هیچی؛ خانه خالی می‌ماند",
+      "en": "nothing; the slot stays empty",
+      "ar": "لا شيء؛ تبقى الخانة فارغة"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "np.argmax([3, 12, 7]) چه می‌دهد؟",
+     "en": "What does np.argmax([3, 12, 7]) return?",
+     "ar": "ماذا تعيد np.argmax([3, 12, 7])؟"
+    },
+    "options": [
+     {
+      "fa": "12",
+      "en": "12",
+      "ar": "12"
+     },
+     {
+      "fa": "1",
+      "en": "1",
+      "ar": "1"
+     },
+     {
+      "fa": "7",
+      "en": "7",
+      "ar": "7"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "np.where یک if/else برای ...",
+     "en": "np.where is an if/else for...",
+     "ar": "np.where هي if/else لـ..."
+    },
+    "options": [
+     {
+      "fa": "یک خانه",
+      "en": "one slot",
+      "ar": "خانة واحدة"
+     },
+     {
+      "fa": "همهٔ خانه‌ها هم‌زمان",
+      "en": "all slots at once",
+      "ar": "كل الخانات دفعة واحدة"
+     },
+     {
+      "fa": "فقط رشته‌ها",
+      "en": "strings only",
+      "ar": "النصوص فقط"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "np.where(vals > 8, vals, -1, extra=1)",
+    "why": {
+     "fa": "np.where فقط سه پارامتر می‌پذیرد؛ پارامتر چهارم TypeError می‌دهد.",
+     "en": "np.where accepts exactly three arguments; a fourth raises TypeError.",
+     "ar": "تقبل np.where ثلاثة وسيطات فقط؛ الوسيط الرابع يرفع TypeError."
+    }
+   },
+   {
+    "bad": "np.where(vals > 8)[0][10]",
+    "why": {
+     "fa": "اندیس ۱۰ در نتیجهٔ شرط وجود ندارد (فقط اندیس‌های ۱ و ۳ درست‌اند)؛ IndexError می‌گیری. اول طول آرایهٔ اندیس‌ها را چک کن.",
+     "en": "Index 10 does not exist in the result (only indexes 1 and 3 are True); you get IndexError. Check the length of the index array first.",
+     "ar": "الفهرس 10 غير موجود في النتيجة (فقط 1 و3 صحيحان)؛ تحصل على IndexError. تحقق من طول مصفوفة الفهارس أولًا."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-18-fancy-indexing",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 12.7,
+  "minutes": 12,
+  "tags": [
+   "fancy",
+   "indexing"
+  ],
+  "points": 10,
+  "animation": "indexing",
+  "docs": "https://numpy.org/doc/stable/user/basics.indexing.html",
+  "title": {
+   "fa": "اندیس‌گذاری فانتزی",
+   "en": "Fancy Indexing",
+   "ar": "الفهرسة الذكية"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی با یک لیست اندیس چند عضو دلخواه را یک‌جا برداری، ترتیب را عوض کنی و در آرایه‌های دوبعدی هم‌زمان سطر و ستون را هدف بزنی.",
+   "en": "By the end of this lesson you can grab several chosen members at once with a list of indexes, reorder them, and target rows and columns simultaneously in 2-D arrays.",
+   "ar": "بنهاية هذا الدرس ستستطيع أخذ عدة أعضاء مختارة دفعة واحدة بقائمة فهارس، وإعادة ترتيبها، واستهداف الصفوف والأعمدة معًا في المصفوفات ثنائية الأبعاد."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "به گذاشتن یک لیست اندیس داخل کروشه می‌گویند اندیس‌گذاری فانتزی: a[[1, 3, 1]] عضوهای ۱ و ۳ و دوباره ۱ را به همان ترتیب می‌دهد. تکرار اندیس مجاز است و برای «این ترتیب را نگه دار» عالی است — مثل برداشتن کارت‌ها با هر ترتیبی که می‌خواهی.",
+     "en": "Putting a list of indexes inside brackets is called fancy indexing: a[[1, 3, 1]] returns members 1, 3 and 1 again, in that order. Repeating an index is allowed and great for 'keep this exact order' — like picking cards in any order you want.",
+     "ar": "وضع قائمة فهارس داخل الأقواس يسمى الفهرسة الذكية: a[[1, 3, 1]] تعيد الأعضاء 1 و3 و1 مرة أخرى بهذا الترتيب. تكرار الفهرس مسموح وممتاز للحفاظ على ترتيب محدد — مثل انتقاء البطاقات بأي ترتيب تشاء."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "در آرایهٔ دوبعدی جادوی واقعی است: grid[rows, cols] برای هر جفت (سطر، ستون) یک خانه برمی‌دارد — نه سطر کامل. اگر فقط grid[rows] بنویسی سطرها را کامل می‌گیری؛ پس کاما یعنی «جفت جفت برو».",
+     "en": "In 2-D arrays the real magic happens: grid[rows, cols] picks one cell per (row, column) pair — not whole rows. Writing grid[rows] gives complete rows; so the comma means 'go pair by pair'.",
+     "ar": "في المصفوفات ثنائية الأبعاد يحدث السحر الحقيقي: grid[rows, cols] تلتقط خلية واحدة لكل زوج (صف، عمود) — لا صفوفاً كاملة. كتابة grid[rows] تعطي صفوفاً كاملة؛ فالفاصلة تعني «اذهب زوجًا بزوج»."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([10, 20, 30, 40, 50])\npick = [1, 3, 1]\nprint(a[pick])\nidx = np.array([4, 0])\nprint(a[idx])",
+    "out": "[20 40 20]\n[50 10]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: نتیجهٔ فانتزی همیشه یک «کپی» است، نه نمای آرایه؛ پس تغییرش روی آرایهٔ اصلی اثر نمی‌گذارد. برای نوشتن به خانه‌های خاص می‌توانی از همین ترتیب در سمت چپ مساوی استفاده کنی: a[[0, 2]] = 99.",
+     "en": "Tip: fancy indexing always returns a COPY, not a view; changing it never touches the original. To write into specific slots you can use the same syntax on the left side: a[[0, 2]] = 99.",
+     "ar": "نصيحة: نتيجة الفهرسة الذكية دائماً نسخة وليست عرضاً؛ تعديلها لا يمس الأصل. وللكتابة في خانات محددة يمكنك استخدام نفس الصيغة يسار الإسناد: a[[0, 2]] = 99."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ngrid = np.array([[5, 6], [7, 8]])\nrows = np.array([0, 1])\ncols = np.array([1, 0])\nprint(grid[rows, cols])",
+    "out": "[6 7]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "از آرایهٔ week = np.array([31, 28, 33, 30, 35]) دماهای دوشنبه، پنجشنبه و یکشنبه (اندیس‌های 1 و 3 و 0) را به همین ترتیب با اندیس‌گذاری فانتزی بردار و چاپ کن.",
+    "en": "From week = np.array([31, 28, 33, 30, 35]) grab the temperatures of Monday, Thursday and Sunday (indexes 1, 3, 0) in exactly this order with fancy indexing and print them.",
+    "ar": "من المصفوفة week = np.array([31, 28, 33, 30, 35]) خذ درجات الاثنين والخميس والأحد (الفهارس 1 و3 و0) بهذا الترتيب بالفهرسة الذكية واطبعها."
+   },
+   "starter": "import numpy as np\nweek = np.array([31, 28, 33, 30, 35])\n# fancy-index with [1, 3, 0] and print\n",
+   "hint": {
+    "fa": "print(week[[1, 3, 0]]) — لیست اندیس داخل کروشه دوم.",
+    "en": "print(week[[1, 3, 0]]) — the index list goes inside the second brackets.",
+    "ar": "print(week[[1, 3, 0]]) — قائمة الفهارس داخل الأقواس الثانية."
+   },
+   "solution": "import numpy as np\nweek = np.array([31, 28, 33, 30, 35])\nprint(week[[1, 3, 0]])",
+   "expected": "[28 30 31]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "a = [10, 20, 30, 40]؛ خروجی a[[2, 0]] چیست؟",
+     "en": "With a = [10, 20, 30, 40], what is a[[2, 0]]?",
+     "ar": "مع a = [10, 20, 30, 40]، ما هي a[[2, 0]]؟"
+    },
+    "options": [
+     {
+      "fa": "[10 20]",
+      "en": "[10 20]",
+      "ar": "[10 20]"
+     },
+     {
+      "fa": "[30 10]",
+      "en": "[30 10]",
+      "ar": "[30 10]"
+     },
+     {
+      "fa": "[30 30]",
+      "en": "[30 30]",
+      "ar": "[30 30]"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "grid[rows, cols] چه فرقی با grid[rows] دارد؟",
+     "en": "How does grid[rows, cols] differ from grid[rows]?",
+     "ar": "بماذا تختلف grid[rows, cols] عن grid[rows]؟"
+    },
+    "options": [
+     {
+      "fa": "جفت (سطر، ستون) می‌گیرد نه سطر کامل",
+      "en": "it takes (row, column) pairs, not whole rows",
+      "ar": "تأخذ أزواج (صف، عمود) لا صفوفاً كاملة"
+     },
+     {
+      "fa": "فرقی ندارد",
+      "en": "no difference at all",
+      "ar": "لا فرق إطلاقًا"
+     },
+     {
+      "fa": "فقط روی آرایهٔ یک‌بعدی کار می‌کند",
+      "en": "it works only on 1-D arrays",
+      "ar": "تعمل على المصفوفات أحادية البعد فقط"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "نتیجهٔ اندیس‌گذاری فانتزی کپی است یا نما؟",
+     "en": "Is fancy indexing result a copy or a view?",
+     "ar": "هل نتيجة الفهرسة الذكية نسخة أم عرض؟"
+    },
+    "options": [
+     {
+      "fa": "کپی — مستقل از آرایهٔ اصلی",
+      "en": "a copy — independent of the original",
+      "ar": "نسخة — مستقلة عن الأصل"
+     },
+     {
+      "fa": "نما — تغییرش به اصلی هم می‌رسد",
+      "en": "a view — changes reach the original",
+      "ar": "عرض — تعديلها يصل للأصل"
+     },
+     {
+      "fa": "بستگی به dtype دارد",
+      "en": "it depends on the dtype",
+      "ar": "يتوقف على dtype"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "a[pick] = a[pick] + 1  # برای جمع تکراری",
+    "why": {
+     "fa": "با اندیس تکراری، خواندن دو بار می‌دهد اما نوشتن += فقط یک بار روی آخرین جا می‌افتد؛ برای شمارش امن از np.add.at استفاده کن.",
+     "en": "With a repeated index, reading gives it twice but += writes only once onto the last slot; for safe counting use np.add.at.",
+     "ar": "مع فهرس مكرر، القراءة تعطيه مرتين لكن += تكتب مرة واحدة فقط؛ للعد الآمن استخدم np.add.at."
+    }
+   },
+   {
+    "bad": "a[[5]]  # آرایه ۵ عضو ندارد",
+    "why": {
+     "fa": "اندیس فانتزی از مرز آرایه بیرون بزند IndexError می‌دهد — برخلاف برش که بی‌صدا کوتاه می‌شود.",
+     "en": "A fancy index outside the array bounds raises IndexError — unlike slicing which silently shortens.",
+     "ar": "الفهرس الذكي خارج حدود المصفوفة يرفع IndexError — على عكس التقطيع الذي يقصر بصمت."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-19-transpose",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 12.8,
+  "minutes": 12,
+  "tags": [
+   "transpose",
+   "shape"
+  ],
+  "points": 10,
+  "animation": "reshape",
+  "docs": "https://numpy.org/doc/stable/reference/generated/numpy.ndarray.T.html",
+  "title": {
+   "fa": "ترانهاده و ستون‌سازی",
+   "en": "Transpose and Column Making",
+   "ar": "النقل وبناء الأعمدة"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی با .T سطر و ستون را عوض کنی، شکل نتیجه را پیش‌بینی کنی و یک بردار یک‌بعدی را به ستون واقعی تبدیل کنی.",
+   "en": "By the end of this lesson you can swap rows and columns with .T, predict the result's shape and turn a 1-D vector into a true column.",
+   "ar": "بنهاية هذا الدرس ستستطيع تبديل الصفوف والأعمدة بـ .T، وتوقّع شكل النتيجة، وتحويل المتجه الأحادي إلى عمود حقيقي."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "ترانهاده یعنی چرخش جدول روی قطرش: سطر اول می‌شود ستون اول. در NumPy فقط یک نقطه و T کافی است: g.T. هیچ داده‌ای جابه‌جا نمی‌شود؛ فقط شکل و قدم‌ها عوض می‌شوند، پس هزینه‌اش تقریباً صفر است و برای جدول‌های بزرگ هم عالی کار می‌کند.",
+     "en": "Transposing means rotating the table around its diagonal: the first row becomes the first column. In NumPy it is just a dot and a T: g.T. No data actually moves; only shape and strides change, so it costs almost nothing and works great on huge tables too.",
+     "ar": "النقل يعني تدوير الجدول حول قطره: الصف الأول يصبح العمود الأول. في NumPy مجرد نقطة و T: g.T. لا تتحرك أي بيانات؛ يتغير الشكل والخطوات فقط، فتكلته شبه صفرية وتعمل ممتازاً على الجداول الضخمة أيضاً."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "یک کاربرد مهم: بردار یک‌بعدی نه سطر است نه ستون. وقتی می‌خواهی آن را به‌عنوان ستون در محاسبه بگنجانی، با reshape(-1, 1) یا v[:, np.newaxis] آن را عمودی کن؛ شکل (۳,) می‌شود (۳, ۱) و قوانین broadcast درست کار می‌کنند.",
+     "en": "One key use: a 1-D vector is neither a row nor a column. When you want it as a column inside a calculation, make it vertical with reshape(-1, 1) or v[:, np.newaxis]; shape (3,) becomes (3, 1) and broadcasting rules work correctly.",
+     "ar": "استخدام رئيسي: المتجه الأحادي ليس صفاً ولا عموداً. عندما تريده كعمود داخل حساب، اجعله عمودياً بـ reshape(-1, 1) أو v[:, np.newaxis]؛ الشكل (3,) يصبح (3, 1) وتعمل قواعد broadcast بشكل صحيح."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ng = np.array([[1, 2, 3], [4, 5, 6]])\nprint(g.shape)\nprint(g.T.shape)\nprint(g.T)",
+    "out": "(2, 3)\n(3, 2)\n[[1 4]\n [2 5]\n [3 6]]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: ترانهادهٔ ترانهاده آرایهٔ اصلی است: g.T.T یعنی خود g. برای آرایه‌های یک‌بعدی .T هیچ کاری نمی‌کند چون یک محور بیشتر ندارد.",
+     "en": "Tip: the transpose of a transpose is the original: g.T.T is g. For 1-D arrays .T does nothing since there is only one axis.",
+     "ar": "نصيحة: نقل النقل هو الأصل: g.T.T تساوي g. للمصفوفات أحادية البعد لا تفعل .T شيئاً لأن هناك محوراً واحداً فقط."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nv = np.array([1, 2, 3])\nprint(v.reshape(-1, 1))\nprint(v[:, np.newaxis].shape)",
+    "out": "[[1]\n [2]\n [3]]\n(3, 1)"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "جدولscores = np.array([[90, 80], [70, 60], [50, 40]]) را ترانهاده کن، شکل نتیجه را چاپ کن و بعد میانگین هر ردیفِ نتیجهٔ ترانهاده را با axis=1 بگیر.",
+    "en": "Transpose scores = np.array([[90, 80], [70, 60], [50, 40]]), print the result's shape, then take the mean of each row of the transposed result with axis=1.",
+    "ar": "انقل scores = np.array([[90, 80], [70, 60], [50, 40]])، اطبع شكل النتيجة، ثم خذ متوسط كل صف من النتيجة المنقولة بـ axis=1."
+   },
+   "starter": "import numpy as np\nscores = np.array([[90, 80], [70, 60], [50, 40]])\n# 1) transpose and print shape\n# 2) mean of each row with axis=1\n",
+   "hint": {
+    "fa": "اول scores.T و print(scores.T.shape)، بعد scores.T.mean(axis=1).",
+    "en": "First scores.T and print(scores.T.shape), then scores.T.mean(axis=1).",
+    "ar": "أولاً scores.T و print(scores.T.shape)، ثم scores.T.mean(axis=1)."
+   },
+   "solution": "import numpy as np\nscores = np.array([[90, 80], [70, 60], [50, 40]])\nprint(scores.T.shape)\nprint(scores.T.mean(axis=1))",
+   "expected": "(2, 3)\n[70. 60.]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "شکل آرایهٔ (۲، ۳) بعد از ترانهاده چیست؟",
+     "en": "What is the shape of a (2, 3) array after transposing?",
+     "ar": "ما هو شكل مصفوفة (2, 3) بعد النقل؟"
+    },
+    "options": [
+     {
+      "fa": "(2, 3)",
+      "en": "(2, 3)",
+      "ar": "(2, 3)"
+     },
+     {
+      "fa": "(3, 2)",
+      "en": "(3, 2)",
+      "ar": "(3, 2)"
+     },
+     {
+      "fa": "(6,)",
+      "en": "(6,)",
+      "ar": "(6,)"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "ترانهاده چقدر داده جابه‌جا می‌کند؟",
+     "en": "How much data does transposing move?",
+     "ar": "كم من البيانات ينقلها النقل؟"
+    },
+    "options": [
+     {
+      "fa": "همهٔ داده‌ها را کپی می‌کند",
+      "en": "it copies all data",
+      "ar": "ينسخ كل البيانات"
+     },
+     {
+      "fa": "هیچ‌کدام؛ فقط شکل عوض می‌شود",
+      "en": "none; only the shape changes",
+      "ar": "لا شيء؛ يتغير الشكل فقط"
+     },
+     {
+      "fa": "نیمی از داده‌ها",
+      "en": "half of the data",
+      "ar": "نصف البيانات"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "v = np.array([1, 2, 3])؛ v.reshape(-1, 1) چه شکلی می‌دهد؟",
+     "en": "With v = np.array([1, 2, 3]), what shape does v.reshape(-1, 1) give?",
+     "ar": "مع v = np.array([1, 2, 3])، ما الشكل الذي يعطيه v.reshape(-1, 1)؟"
+    },
+    "options": [
+     {
+      "fa": "(3,)",
+      "en": "(3,)",
+      "ar": "(3,)"
+     },
+     {
+      "fa": "(1, 3)",
+      "en": "(1, 3)",
+      "ar": "(1, 3)"
+     },
+     {
+      "fa": "(3, 1)",
+      "en": "(3, 1)",
+      "ar": "(3, 1)"
+     }
+    ],
+    "answer": 2
+   }
+  ],
+  "errors": [
+   {
+    "bad": "v.T.reshape(3, 1)  # روی بردار یک‌بعدی",
+    "why": {
+     "fa": "روی بردار یک‌بعدی .T بی‌اثر است؛ اشتباه رایج این است که فکر می‌کنی ستون می‌سازد. مستقیم reshape(-1, 1) بزن.",
+     "en": "On a 1-D vector .T has no effect; a common mistake is thinking it makes a column. Go straight to reshape(-1, 1).",
+     "ar": "على المتجه الأحادي لا تفعّل .T شيئاً؛ خطأ شائع أن تظنها تبني عموداً. اذهب مباشرة إلى reshape(-1, 1)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-20-concat-stack",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 12.9,
+  "minutes": 12,
+  "tags": [
+   "concatenate",
+   "stack",
+   "vstack"
+  ],
+  "points": 10,
+  "animation": "concat-stack",
+  "docs": "https://numpy.org/doc/stable/reference/generated/numpy.concatenate.html",
+  "title": {
+   "fa": "چسباندن و روی‌هم‌چیدن آرایه‌ها",
+   "en": "Concatenating and Stacking Arrays",
+   "ar": "لصق وتركيب المصفوفات"
+  },
+  "goal": {
+   "fa": "در پایان این درس آرایه‌ها را با concatenate در راستای دلخواه می‌چسبانی، فرق vstack و hstack را می‌دانی و شرط هم‌خوانی شکل‌ها را می‌شناسی.",
+   "en": "By the end of this lesson you glue arrays with concatenate along any axis, know the difference between vstack and hstack and recognize the shape compatibility rule.",
+   "ar": "بنهاية هذا الدرس تلصق المصفوفات بـ concatenate على أي محور، وتعرف الفرق بين vstack و hstack، وتتعرف على قاعدة توافق الأشكال."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "concatenate چند آرایه را در یک محور به هم می‌چسباند: axis=0 یعنی زیر هم (بلندتر می‌شود)، axis=1 یعنی کنار هم (پهن‌تر می‌شود). قانون مهم: در محور چسباندن باید اندازهٔ آرایه‌ها یکی باشد؛ دو سطرِ ۳تایی زیر هم می‌روند اما سطر ۳تایی و سطر ۴تایی نه.",
+     "en": "concatenate glues several arrays along one axis: axis=0 stacks them below (taller), axis=1 puts them side by side (wider). The key rule: sizes must match along the GLUING axis; two rows of 3 fit below each other, a row of 3 and a row of 4 do not.",
+     "ar": "تلصق concatenate عدة مصفوفات على محور واحد: axis=0 تحت بعضها (تصير أطول)، و axis=1 بجانب بعضها (تصير أعرض). القاعدة الأساسية: يجب أن تتساوى الأحجام على محور اللصق؛ صفان من 3 يلائمان، وصف من 3 وصف من 4 لا يلائمان."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "میان‌بُرهای خوانا: vstack مثل یک دفتر که برگه‌ها را روی هم می‌گذارد و hstack مثل مهره‌های مچ‌بند که کنار هم می‌روند. برای آرایهٔ یک‌بعدی، hstack و concatenate نتیجهٔ یکسان می‌دهند؛ اما vstack از دو بردار یک جدول ۲×ن می‌سازد.",
+     "en": "Readable shortcuts: vstack is like a binder stacking sheets on top of each other and hstack like bracelet beads going side by side. For 1-D arrays hstack and concatenate give the same result; but vstack turns two vectors into an n-by-2 style table.",
+     "ar": "اختصارات مقروءة: vstack مثل مجلد يرص الصفحات فوق بعضها، و hstack مثل خرز الإسورة يمضي جانباً بجانب. للمصفوفات الأحادية تعطي hstack و concatenate النتيجة نفسها؛ لكن vstack تحول متجهين إلى جدول 2×n."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([1, 2])\nb = np.array([3, 4])\nprint(np.concatenate([a, b]))\nprint(np.vstack([a, b]).shape)\nprint(np.hstack([a, b]))",
+    "out": "[1 2 3 4]\n(2, 2)\n[1 2 3 4]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: آرایه‌ها را داخل یک لیست بده: np.concatenate([a, b]) — نه با کاما. خروجی همیشه کپی تازه است، پس آرایه‌های اصلی سالم می‌مانند.",
+     "en": "Tip: pass the arrays inside one list: np.concatenate([a, b]) — not comma-separated. The output is always a fresh copy, so the originals stay safe.",
+     "ar": "نصيحة: مرّر المصفوفات داخل قائمة واحدة: np.concatenate([a, b]) — لا مفصولة بفواصل. الناتج دائماً نسخة جديدة فتبقى الأصول سليمة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6]])\nprint(np.vstack([A, B]))\nprint(np.column_stack([A.T, B.T]).shape)",
+    "out": "[[1 2]\n [3 4]\n [5 6]]\n(2, 3)"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "دو ستون نمره را با column_stack به یک جدول ۳×۲ تبدیل کن: math = [18, 15, 20] و science = [17, 19, 16]؛ شکل و جدول را چاپ کن.",
+    "en": "Turn two score columns into a 3-by-2 table with column_stack: math = [18, 15, 20] and science = [17, 19, 16]; print the shape and the table.",
+    "ar": "حوّل عمودي درجات إلى جدول 3×2 بـ column_stack: math = [18, 15, 20] و science = [17, 19, 16]؛ اطبع الشكل والجدول."
+   },
+   "starter": "import numpy as np\nmath = np.array([18, 15, 20])\nscience = np.array([17, 19, 16])\n# column_stack them, print shape and table\n",
+   "hint": {
+    "fa": "table = np.column_stack([math, science]) بعد print(table.shape) و print(table).",
+    "en": "table = np.column_stack([math, science]) then print(table.shape) and print(table).",
+    "ar": "table = np.column_stack([math, science]) ثم print(table.shape) و print(table)."
+   },
+   "solution": "import numpy as np\nmath = np.array([18, 15, 20])\nscience = np.array([17, 19, 16])\ntable = np.column_stack([math, science])\nprint(table.shape)\nprint(table)",
+   "expected": "(3, 2)\n[[18 17]\n [15 19]\n [20 16]]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "concatenate با axis=0 چه شکلی می‌سازد؟",
+     "en": "What does concatenate with axis=0 build?",
+     "ar": "ماذا يبني concatenate مع axis=0؟"
+    },
+    "options": [
+     {
+      "fa": "بلندتر (زیر هم)",
+      "en": "taller (stacked below)",
+      "ar": "أطول (تحت بعضها)"
+     },
+     {
+      "fa": "پهن‌تر (کنار هم)",
+      "en": "wider (side by side)",
+      "ar": "أعرض (جانباً بجانب)"
+     },
+     {
+      "fa": "عمق‌دار (سه‌بعدی)",
+      "en": "deeper (3-D)",
+      "ar": "أعمق (ثلاثي الأبعاد)"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "کدام جفت با vstack هم‌خوان است؟",
+     "en": "Which pair is compatible with vstack?",
+     "ar": "أي زوج متوافق مع vstack؟"
+    },
+    "options": [
+     {
+      "fa": "دو بردار ۳تایی",
+      "en": "two vectors of length 3",
+      "ar": "متجهان طول كل منهما 3"
+     },
+     {
+      "fa": "سطر ۳تایی و سطر ۵تایی",
+      "en": "a row of 3 and a row of 5",
+      "ar": "صف من 3 وصف من 5"
+     },
+     {
+      "fa": "ماتریس ۲×۲ و ماتریس ۳×۳",
+      "en": "a 2x2 matrix and a 3x3 matrix",
+      "ar": "مصفوفة 2×2 ومصفوفة 3×3"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "خروجی concatenate کپی است یا نما؟",
+     "en": "Is concatenate's output a copy or a view?",
+     "ar": "هل ناتج concatenate نسخة أم عرض؟"
+    },
+    "options": [
+     {
+      "fa": "کپی تازه",
+      "en": "a fresh copy",
+      "ar": "نسخة جديدة"
+     },
+     {
+      "fa": "نمای آرایهٔ اول",
+      "en": "a view of the first array",
+      "ar": "عرض للمصفوفة الأولى"
+     },
+     {
+      "fa": "بستگی به dtype دارد",
+      "en": "depends on the dtype",
+      "ar": "يتوقف على dtype"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "np.concatenate(a, b)",
+    "why": {
+     "fa": "پارامتر اول باید یک لیست/تاپل آرایه‌ها باشد؛ دو پارامتر جدا TypeError می‌دهد: np.concatenate([a, b]).",
+     "en": "The first parameter must be one list/tuple of arrays; two separate ones raise TypeError: np.concatenate([a, b]).",
+     "ar": "الوسيط الأول يجب أن يكون قائمة/مجموعة ثابتة من المصفوفات؛ وسيطان منفصلان يرفعان TypeError: np.concatenate([a, b])."
+    }
+   },
+   {
+    "bad": "np.concatenate([np.ones((2, 3)), np.ones((2, 4))], axis=1)",
+    "why": {
+     "fa": "در محور ۱ اندازه‌ها برابر نیستند (۳ و ۴)؛ ValueError می‌گیری. سطرها را هم‌اندازه کن یا محور را عوض کن.",
+     "en": "Sizes along axis 1 differ (3 vs 4); you get ValueError. Make the rows equal or change the axis.",
+     "ar": "الأحجام على المحور 1 مختلفة (3 و4)؛ تحصل على ValueError. اجعل الصفوف متساوية أو غيّر المحور."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-21-axis",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 13,
+  "minutes": 12,
+  "tags": [
+   "axis",
+   "reduction"
+  ],
+  "points": 10,
+  "animation": "axis",
+  "docs": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+  "title": {
+   "fa": "axis: جهت محاسبه",
+   "en": "axis: The Direction of a Calculation",
+   "ar": "axis: اتجاه الحساب"
+  },
+  "goal": {
+   "fa": "در پایان این درس معنای axis=0 و axis=1 را با یک جمله به یاد می‌آوری و می‌توانی برای هر سؤالی («هر ستون؟ هر سطر؟») جهت درست را انتخاب کنی.",
+   "en": "By the end of this lesson you can recall axis=0 vs axis=1 in one sentence and pick the right direction for any question ('per column? per row?').",
+   "ar": "بنهاية هذا الدرس ستتذكر معنى axis=0 و axis=1 بجملة واحدة، وتختار الاتجاه الصحيح لأي سؤال («لكل عمود؟ لكل صف؟»)."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "قانون یک‌جمله‌ای: axis=0 یعنی «در طول سطرها پایین برو» — برای هر ستون یک عدد؛ axis=1 یعنی «در طول ستون‌ها برو» — برای هر سطر یک عدد. محوری که می‌گویی، فرو می‌ریزد و از بین می‌رود.",
+     "en": "One-sentence rule: axis=0 means 'travel down the rows' — one number per column; axis=1 means 'travel across the columns' — one number per row. The axis you name collapses and disappears.",
+     "ar": "قاعدة بجملة واحدة: axis=0 تعني «انزل عبر الصفوف» — رقم لكل عمود؛ و axis=1 تعني «اعبر الأعمدة» — رقم لكل صف. المحور الذي تسميه ينهار ويختفي."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "اگر بخواهی شکل جدول حفظ شود ولی باز هم در جهت‌ها جمع کنی، keepdims=True بزن؛ نتیجه همان جمع است اما با محور ۱×... باقی‌مانده که بعداً در broadcast مفید می‌شود. مجموع کل هم با axis ندادن به دست می‌آید.",
+     "en": "If you want the table's shape kept while still reducing, pass keepdims=True; the result is the same sums but with a 1-by-... leftover axis that becomes handy later in broadcasting. The grand total comes from leaving out axis entirely.",
+     "ar": "إذا أردت الحفاظ على شكل الجدول مع التقليص، مرر keepdims=True؛ النتيجة نفس المجاميع لكن مع محور متبقٍ 1×... يفيد لاحقاً في broadcast. والمجموع الكلي يأتي بترك axis فارغاً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ng = np.array([[1, 2, 3], [4, 5, 6]])\nprint(np.sum(g, axis=0))\nprint(np.sum(g, axis=1))\nprint(np.mean(g, axis=1))",
+    "out": "[5 7 9]\n[ 6 15]\n[2. 5.]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: همین axis برای sum، mean، max، min، std و argmax کار می‌کند؛ یک بار یاد بگیری، همه‌جا استفاده می‌شود. برای آرایهٔ سه‌بعدی axis=2 یعنی سومین جهت.",
+     "en": "Tip: the same axis works for sum, mean, max, min, std and argmax; learn it once, use it everywhere. In 3-D arrays axis=2 is the third direction.",
+     "ar": "نصيحة: نفس axis تعمل مع sum و mean و max و min و std و argmax؛ تعلمها مرة واستخدمها في كل مكان. في المصفوفات ثلاثية الأبعاد axis=2 هي الاتجاه الثالث."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\ng = np.array([[1, 2, 3], [4, 5, 6]])\nprint(g.sum(keepdims=True))\nprint(np.max(g, axis=0))",
+    "out": "[[21]]\n[4 5 6]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای جدول temps (سه روز، دو شهر) میانگین هر شهر (هر ستون) و دمای بیشینهٔ هر روز (هر سطر) را چاپ کن.",
+    "en": "For the temps table (three days, two cities) print each city's mean (per column) and each day's max (per row).",
+    "ar": "لجدول temps (ثلاثة أيام، مدينتان) اطبع متوسط كل مدينة (لكل عمود) وأقصى درجة لكل يوم (لكل صف)."
+   },
+   "starter": "import numpy as np\ntemps = np.array([[30, 22], [32, 25], [28, 21]])\n# 1) mean per city (columns) -> axis=0\n# 2) max per day (rows) -> axis=1\n",
+   "hint": {
+    "fa": "ستون‌ها با axis=0 فرو می‌ریزند و سطرها با axis=1؛ دو خط print بنویس.",
+    "en": "Columns collapse with axis=0 and rows with axis=1; write two prints.",
+    "ar": "الأعمدة تنهار بـ axis=0 والصفوف بـ axis=1؛ اكتب مطبعتين."
+   },
+   "solution": "import numpy as np\ntemps = np.array([[30, 22], [32, 25], [28, 21]])\nprint(temps.mean(axis=0))\nprint(temps.max(axis=1))",
+   "expected": "[30. 22.66666667]\n[30 32 28]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "میانگین هر ستون کدام axis است؟",
+     "en": "Which axis gives per-column means?",
+     "ar": "أي محور يعطي متوسط لكل عمود؟"
+    },
+    "options": [
+     {
+      "fa": "axis=0",
+      "en": "axis=0",
+      "ar": "axis=0"
+     },
+     {
+      "fa": "axis=1",
+      "en": "axis=1",
+      "ar": "axis=1"
+     },
+     {
+      "fa": "axis=2",
+      "en": "axis=2",
+      "ar": "axis=2"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "np.sum(g, axis=1) برای جدول ۲×۳ چه شکلی می‌دهد؟",
+     "en": "What shape does np.sum(g, axis=1) give for a 2-by-3 table?",
+     "ar": "ما الشكل الذي يعطيه np.sum(g, axis=1) لجدول 2×3؟"
+    },
+    "options": [
+     {
+      "fa": "(2,)",
+      "en": "(2,)",
+      "ar": "(2,)"
+     },
+     {
+      "fa": "(3,)",
+      "en": "(3,)",
+      "ar": "(3,)"
+     },
+     {
+      "fa": "(2, 3)",
+      "en": "(2, 3)",
+      "ar": "(2, 3)"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "keepdims=True چه می‌کند؟",
+     "en": "What does keepdims=True do?",
+     "ar": "ماذا يفعل keepdims=True؟"
+    },
+    "options": [
+     {
+      "fa": "محور فروریخته را با اندازهٔ ۱ نگه می‌دارد",
+      "en": "keeps the collapsed axis with size 1",
+      "ar": "يبقي المحور المنهار بحجم 1"
+     },
+     {
+      "fa": "نتیجه را گرد می‌کند",
+      "en": "rounds the result",
+      "ar": "يقرب النتيجة"
+     },
+     {
+      "fa": "محاسبه را سریع‌تر می‌کند",
+      "en": "makes the calculation faster",
+      "ar": "يجعل الحساب أسرع"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "g.sum(axis=2)  # برای آرایهٔ دوبعدی",
+    "why": {
+     "fa": "آرایهٔ دوبعدی فقط محورهای ۰ و ۱ دارد؛ axis=2 IndexError می‌دهد. اول ndim را چک کن.",
+     "en": "A 2-D array only has axes 0 and 1; axis=2 raises IndexError. Check ndim first.",
+     "ar": "المصفوفة ثنائية الأبعاد لها المحوران 0 و1 فقط؛ axis=2 يرفع IndexError. تحقق من ndim أولاً."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-22-compare-logic",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 13.1,
+  "minutes": 12,
+  "tags": [
+   "compare",
+   "logic",
+   "bool"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/routines.logic.html",
+  "title": {
+   "fa": "مقایسه و منطق برداری",
+   "en": "Vectorized Comparison and Logic",
+   "ar": "المقارنة والمنطق الشعاعي"
+  },
+  "goal": {
+   "fa": "در پایان این درس مقایسه‌های خانه‌به‌خانه را به آرایهٔ bool تبدیل می‌کنی، با all/any خلاصه می‌گیری و شرط‌های ترکیبی را با & و | می‌سازی.",
+   "en": "By the end of this lesson you turn slot-wise comparisons into bool arrays, summarize with all/any and build combined conditions with & and |.",
+   "ar": "بنهاية هذا الدرس تحول المقارنات خانة بخانة إلى مصفوفات منطقية، تلخص بـ all/any، وتبني شروطاً مركبة بـ & و |."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "وقتی یک آرایه را با عدد مقایسه می‌کنی، جواب یک آرایهٔ bool است: برای هر خانه True یا False. از این نقاب‌ها در درس mask استفاده کردی؛ این‌جا ابزارهای خلاصه‌ساز را یاد می‌گیری: .all() یعنی «همه درست‌اند؟» و .any() یعنی «حتی یکی درست است؟».",
+     "en": "Comparing an array with a number yields a bool array: True or False per slot. You used such masks in the mask lesson; here you learn the summarizers: .all() means 'are ALL true?' and .any() means 'is even ONE true?'.",
+     "ar": "مقارنة مصفوفة برقم تعطي مصفوفة منطقية: صحيح أو خطأ لكل خانة. استخدمت هذه الأقنعة في درس الأقنعة؛ هنا تتعلم الملخصات: .all() تعني «هل كلها صحيحة؟» و .any() تعني «هل واحدة على الأقل صحيحة؟»."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "برای ترکیب شرط‌ها در NumPy از and/or پایتون استفاده نکن — خطا می‌دهد! باید & (و)، | (یا) و ~ (نقیض) برداری به کار ببری و هر شرط را داخل پرانتز بگذاری. np.logical_and همین کار را با خوانایی بیشتر انجام می‌دهد.",
+     "en": "Do NOT combine NumPy conditions with Python's and/or — it errors! Use the vectorized & (and), | (or) and ~ (not), wrapping each condition in parentheses. np.logical_and does the same with extra readability.",
+     "ar": "لا تدمج شروط NumPy مع and/or في بايثون — ستفشل! استخدم & (و) و | (أو) و ~ (نفي) الشعاعية، وضَع كل شرط بين قوسين. np.logical_and تفعل نفس الشيء بوضوح أكبر."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([2, 9, 4])\nprint(a > 3)\nprint((a > 3).all(), (a > 3).any())\nprint(np.logical_and(a > 1, a < 8))",
+    "out": "[False  True  True]\nFalse True\n[ True False  True]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: پرانتز فراموش نشود! a > 3 & a < 8 اول 3 & a را حساب می‌کند و گیج می‌شود؛ (a > 3) & (a < 8) درست است.",
+     "en": "Tip: never forget parentheses! a > 3 & a < 8 computes 3 & a first and gets confused; (a > 3) & (a < 8) is right.",
+     "ar": "نصيحة: لا تنسَ الأقواس! a > 3 & a < 8 تحسب 3 & a أولاً وتتشوش؛ (a > 3) & (a < 8) هي الصحيحة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nages = np.array([12, 25, 17, 40])\nteen = (ages >= 13) & (ages <= 19)\nprint(teen)\nprint(ages[teen])\nprint((ages >= 18).sum())",
+    "out": "[False False  True False]\n[17]\n2"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای نمره‌های s = np.array([20, 9, 14, 7, 18]) چاپ کن: چند نفر مردودند (زیر ۱۰)، آیا همه قبول‌اند (>=10) و نمره‌های بین ۱۵ تا ۲۰.",
+    "en": "For the scores s = np.array([20, 9, 14, 7, 18]) print: how many failed (below 10), whether ALL passed (>=10), and the scores between 15 and 20.",
+    "ar": "للدرجات s = np.array([20, 9, 14, 7, 18]) اطبع: كم واحد رسب (أقل من 10)، هل نجح الكل (>=10)، والدرجات بين 15 و20."
+   },
+   "starter": "import numpy as np\ns = np.array([20, 9, 14, 7, 18])\n# 1) count of s < 10\n# 2) (s >= 10).all()\n# 3) scores in [15, 20] via mask\n",
+   "hint": {
+    "fa": "سه print: (s < 10).sum()، سپس (s >= 10).all() و آخرش s[(s >= 15) & (s <= 20)].",
+    "en": "Three prints: (s < 10).sum(), then (s >= 10).all() and finally s[(s >= 15) & (s <= 20)].",
+    "ar": "ثلاثة مطبعات: (s < 10).sum()، ثم (s >= 10).all() وأخيراً s[(s >= 15) & (s <= 20)]."
+   },
+   "solution": "import numpy as np\ns = np.array([20, 9, 14, 7, 18])\nprint((s < 10).sum())\nprint((s >= 10).all())\nprint(s[(s >= 15) & (s <= 20)])",
+   "expected": "2\nFalse\n[20 18]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "جواب a > 3 برای آرایه چه نوعی است؟",
+     "en": "What type does a > 3 return for an array?",
+     "ar": "ماذا تعيد a > 3 للمصفوفة؟"
+    },
+    "options": [
+     {
+      "fa": "یک bool",
+      "en": "a single bool",
+      "ar": "قيمة منطقية واحدة"
+     },
+     {
+      "fa": "آرایهٔ bool هم‌شکل آرایه",
+      "en": "a bool array shaped like the array",
+      "ar": "مصفوفة منطقية بنفس الشكل"
+     },
+     {
+      "fa": "اندیس‌ها",
+      "en": "the indexes",
+      "ar": "الفهارس"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "برای «یا» برداری از کدام استفاده می‌کنیم؟",
+     "en": "Which operator is the vectorized OR?",
+     "ar": "أي عامل يمثل أو الشعاعية؟"
+    },
+    "options": [
+     {
+      "fa": "|",
+      "en": "|",
+      "ar": "|"
+     },
+     {
+      "fa": "or",
+      "en": "or",
+      "ar": "or"
+     },
+     {
+      "fa": "||",
+      "en": "||",
+      "ar": "||"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "(a > 3).all() چه زمانی True می‌دهد؟",
+     "en": "When does (a > 3).all() give True?",
+     "ar": "متى تعطي (a > 3).all() صحيحاً؟"
+    },
+    "options": [
+     {
+      "fa": "وقتی همهٔ عضوها بزرگ‌تر از ۳ باشند",
+      "en": "when every member is greater than 3",
+      "ar": "عندما يكون كل عضو أكبر من 3"
+     },
+     {
+      "fa": "وقتی حداقل یکی بزرگ‌تر باشد",
+      "en": "when at least one is greater",
+      "ar": "عندما يكون واحد على الأقل أكبر"
+     },
+     {
+      "fa": "هرگز",
+      "en": "never",
+      "ar": "أبداً"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "(a > 3) and (a < 8)",
+    "why": {
+     "fa": "and پایتونی نمی‌داند چطور دو آرایهٔ bool را با هم بسنجد و ValueError می‌دهد؛ از & یا np.logical_and استفاده کن.",
+     "en": "Python's and does not know how to evaluate two bool arrays together and raises ValueError; use & or np.logical_and.",
+     "ar": "and في بايثون لا تعرف كيف تقيّم مصفوفتين منطقيتين معاً وترفع ValueError؛ استخدم & أو np.logical_and."
+    }
+   },
+   {
+    "bad": "a > 3 & a < 8",
+    "why": {
+     "fa": "اولویت عملگرها: & قبل > اجرا می‌شود و پیام «The truth value of an array is ambiguous» می‌بینی؛ هر شرط را پرانتز کن.",
+     "en": "Operator precedence: & runs before > and you see 'The truth value of an array is ambiguous'; wrap each condition in parentheses.",
+     "ar": "أولوية العوامل: تسبق & علامة > فترى رسالة «قيمة الحقيقة للمصفوفة غامضة»؛ ضع كل شرط بين قوسين."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-23-sort-search",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 13.2,
+  "minutes": 12,
+  "tags": [
+   "sort",
+   "argsort",
+   "searchsorted"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/routines.sort.html",
+  "title": {
+   "fa": "مرتب‌سازی و جست‌وجو",
+   "en": "Sorting and Searching",
+   "ar": "الترتيب والبحث"
+  },
+  "goal": {
+   "fa": "در پایان این درس با np.sort و np.argsort آرایه را مرتب می‌کنی و ترتیب اندیس‌ها را می‌گیری، و با np.searchsorted جای درج یک عدد در آرایهٔ مرتب را پیدا می‌کنی.",
+   "en": "By the end of this lesson you sort arrays with np.sort and np.argsort (getting the index order) and find where a number would insert in a sorted array with np.searchsorted.",
+   "ar": "بنهاية هذا الدرس ترتب المصفوفات بـ np.sort و np.argsort (الحصول على ترتيب الفهارس)، وتجد موضع إدخال رقم في مصفوفة مرتبة بـ np.searchsorted."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "np.sort نسخهٔ مرتب‌شده برمی‌گرداند و اگر بنویسی a.sort() خود آرایه درجا مرتب می‌شود. حالت جالب‌تر argsort است: به‌جای خود عددها، ترتیب اندیس‌ها را می‌دهد؛ با آن می‌فهمی اگر مرتب می‌شد، هر عضو کجا می‌رفت — پایهٔ رتبه‌بندی جدول‌ها.",
+     "en": "np.sort returns a sorted copy, and a.sort() sorts the array in place. The more interesting one is argsort: instead of the values it gives the index order; with it you learn where each member WOULD go if sorted — the backbone of ranking tables.",
+     "ar": "تعيد np.sort نسخة مرتبة، و a.sort() ترتب المصفوفة في مكانها. الأكثر إثارة هو argsort: بدلاً من القيم تعطي ترتيب الفهارس؛ بها تعرف أين سيذهب كل عضو لو رُتبت — أساس ترتيب الجداول."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "np.searchsorted سؤال جالب می‌پرسد: «اگر ۲۵ را در آرایهٔ مرتب [۱۰، ۲۰، ۳۰] بگذارم کجا می‌رود؟» جواب: اندیس ۲. این جست‌وجو دوبخشی (binary search) است و روی میلیون‌ها عضو هم آنی جواب می‌دهد، به شرطی که آرایه از قبل مرتب باشد.",
+     "en": "np.searchsorted asks a clever question: 'if I put 25 into the sorted [10, 20, 30], where does it land?' Answer: index 2. This is a binary search and answers instantly even on millions of members — provided the array is already sorted.",
+     "ar": "تطرح np.searchsorted سؤالاً ذكياً: «إذا وضعت 25 في [10, 20, 30] المرتبة أين تذهب؟» الجواب: الفهرس 2. هذا بحث ثنائي يجيب فوراً حتى على ملايين الأعضاء — بشرط أن تكون المصفوفة مرتبة مسبقاً."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([30, 10, 20])\nprint(np.sort(a))\nprint(np.argsort(a))\na.sort()\nprint(a)\nprint(np.searchsorted(np.array([10, 20, 30]), 25))",
+    "out": "[10 20 30]\n[1 2 0]\n[10 20 30]\n2"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برای مرتب‌سازی نزولی از np.sort(a)[::-1] یا در نسخه‌های جدید پارامتر ... استفاده کن؛ در argsort هم می‌توانی ترتیب معکوس بگیری.",
+     "en": "Tip: for descending order use np.sort(a)[::-1]; in argsort you can get the reversed order the same way.",
+     "ar": "نصيحة: للترتيب التنازلي استخدم np.sort(a)[::-1]؛ وفي argsORIZ يمكنك الحصول على الترتيب المعكوس بنفس الطريقة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nscores = np.array([85, 92, 78])\norder = np.argsort(scores)\nprint(order)\nprint(scores[order])\nnames = np.array(['ali', 'sara', 'omid'])\nprint(names[order])",
+    "out": "[2 0 1]\n[78 85 92]\n['omid' 'ali' 'sara']"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با argsort اسم‌های ['sara', 'ali', 'omid'] را بر اساس نمره‌های [15, 20, 17] از بهترین به کمترین مرتب کن و اسم‌های مرتب‌شده را چاپ کن.",
+    "en": "Order the names ['sara', 'ali', 'omid'] by scores [15, 20, 17] from best to lowest using argsort and print the ordered names.",
+    "ar": "رتّب الأسماء ['sara', 'ali', 'omid'] حسب الدرجات [15, 20, 17] من الأفضل إلى الأقل باستخدام argsort واطبع الأسماء المرتبة."
+   },
+   "starter": "import numpy as np\nnames = np.array(['sara', 'ali', 'omid'])\nscores = np.array([15, 20, 17])\n# descending order by score, print ordered names\n",
+   "hint": {
+    "fa": "order = np.argsort(scores)[::-1] بعد print(names[order]).",
+    "en": "order = np.argsort(scores)[::-1] then print(names[order]).",
+    "ar": "order = np.argsort(scores)[::-1] ثم print(names[order])."
+   },
+   "solution": "import numpy as np\nnames = np.array(['sara', 'ali', 'omid'])\nscores = np.array([15, 20, 17])\norder = np.argsort(scores)[::-1]\nprint(names[order])",
+   "expected": "['ali' 'omid' 'sara']"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "argsort چه چیزی برمی‌گرداند؟",
+     "en": "What does argsort return?",
+     "ar": "ماذا تعيد argsort؟"
+    },
+    "options": [
+     {
+      "fa": "مقدارهای مرتب‌شده",
+      "en": "the sorted values",
+      "ar": "القيم المرتبة"
+     },
+     {
+      "fa": "اندیس‌هایی که ترتیب مرتب را نشان می‌دهند",
+      "en": "the indexes that encode the sorted order",
+      "ar": "الفهارس التي تشفر الترتيب"
+     },
+     {
+      "fa": "بزرگ‌ترین عضو",
+      "en": "the biggest member",
+      "ar": "أكبر عضو"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "np.searchsorted([10, 20, 30], 25) چند می‌دهد؟",
+     "en": "What does np.searchsorted([10, 20, 30], 25) give?",
+     "ar": "ماذا تعطي np.searchsorted([10, 20, 30], 25)؟"
+    },
+    "options": [
+     {
+      "fa": "1",
+      "en": "1",
+      "ar": "1"
+     },
+     {
+      "fa": "2",
+      "en": "2",
+      "ar": "2"
+     },
+     {
+      "fa": "25",
+      "en": "25",
+      "ar": "25"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "پیش‌نیاز searchsorted چیست؟",
+     "en": "What is the prerequisite for searchsorted?",
+     "ar": "ما هو شرط استخدام searchsorted؟"
+    },
+    "options": [
+     {
+      "fa": "آرایهٔ مرتب",
+      "en": "a sorted array",
+      "ar": "مصفوفة مرتبة"
+     },
+     {
+      "fa": "آرایهٔ bool",
+      "en": "a bool array",
+      "ar": "مصفوفة منطقية"
+     },
+     {
+      "fa": "dtype یکسان",
+      "en": "matching dtypes",
+      "ar": "نوع موحد"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "np.searchsorted([30, 10, 20], 25)",
+    "why": {
+     "fa": "آرایه مرتب نیست؛ جواب بی‌معنا می‌شود. اول sort کن بعد search بزن.",
+     "en": "The array is not sorted; the answer becomes meaningless. Sort first, then search.",
+     "ar": "المصفوفة غير مرتبة؛ يصبح الجواب بلا معنى. رتب أولاً ثم ابحث."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-24-unique-sets",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 13.3,
+  "minutes": 12,
+  "tags": [
+   "unique",
+   "sets",
+   "intersection"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/generated/numpy.unique.html",
+  "title": {
+   "fa": "unique و عملیات مجموعه‌ای",
+   "en": "unique and Set Operations",
+   "ar": "unique وعمليات المجموعات"
+  },
+  "goal": {
+   "fa": "در پایان این درس عضوهای یکتا را با شمارششان می‌گیری و اجتماع/اشتراک/تفاضل دو مجموعه از اعداد را با توابع ۱d می‌سازی.",
+   "en": "By the end of this lesson you extract unique members WITH their counts and build union/intersection/difference of two number sets with the 1d functions.",
+   "ar": "بنهاية هذا الدرس تستخرج الأعضاء الفريدة مع عدّها، وتبني الاتحاد والتقاطع والفرق بين مجموعتين بالدوال الأحادية."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "np.unique کار یک set پایتونی را می‌کند اما با دویست‌برابر قدرت: memberهای یکتا را مرتب برمی‌گرداند و اگر return_counts=True بدهی، تعداد تکرار هرکدام را هم می‌دهد — همان چیزی که برای «رأی‌گیری» یا «پرفروش‌ترین محصول» لازم داری.",
+     "en": "np.unique does what a Python set does but with two hundred times the power: it returns sorted unique members and with return_counts=True also how often each one appears — exactly what you need for 'elections' or 'best-selling product'.",
+     "ar": "تقوم np.unique بما تفعله set في بايثون لكن بقوة مضاعفة: تعيد الأعضاء الفريدة مرتبة، ومع return_counts=True تعيد أيضاً عدد تكرار كل واحد — بالضبط ما تحتاجه للتصويت أو للمنتج الأكثر مبيعاً."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "خانوادهٔ مجموعه‌ای: intersect1d اشتراک (چیز مشترک)، union1d اجتماع (همه، یکتا)، setdiff1d تفاضل (در اولی هست، در دومی نه). خروجی همه مرتب است؛ برای دادهٔ پولی یا زمانی مرتب بودن هدیه است، نه مشکل!",
+     "en": "The set family: intersect1d intersection (what is common), union1d union (everything, unique), setdiff1d difference (in the first, not the second). All outputs are sorted; for money or time data being sorted is a gift, not a problem!",
+     "ar": "عائلة المجموعات: intersect1d تقاطع (المشترك)، union1d اتحاد (الكل، فريد)، setdiff1d فرق (في الأولى وليست في الثانية). كل المخرجات مرتبة؛ للبيانات المالية أو الزمنية فالترتيب هدية وليس مشكلة!"
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nvotes = np.array([1, 3, 2, 3, 1, 3])\nuniq, counts = np.unique(votes, return_counts=True)\nprint(uniq, counts)\nprint(np.intersect1d([1, 2, 3], [2, 3, 4]))\nprint(np.union1d([1, 2], [2, 3]))",
+    "out": "[1 2 3] [2 1 3]\n[2 3]\n[1 2 3]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: برندهٔ رأی‌گیری را این‌طوری پیدا کن: uniq[np.argmax(counts)] — اندیس بزرگ‌ترین شمارش را می‌گیرد و نام گزینه را می‌دهد.",
+     "en": "Tip: find the election winner like this: uniq[np.argmax(counts)] — it takes the index of the biggest count and returns the option name.",
+     "ar": "نصيحة: ابحث عن فائز التصويت هكذا: uniq[np.argmax(counts)] — تأخذ فهرس أكبر عدّ وتعيد اسم الخيار."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nuniq, counts = np.unique(np.array([1, 3, 2, 3, 1, 3]), return_counts=True)\nwinner = uniq[np.argmax(counts)]\nprint(winner)\nprint(np.setdiff1d([1, 2, 3, 4], [2, 4]))",
+    "out": "3\n[1 3]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای sales = np.array(['a', 'b', 'a', 'c', 'b', 'a']) عضوهای یکتا و شمارششان را چاپ کن و پرتکرارترین را بنویس.",
+    "en": "For sales = np.array(['a', 'b', 'a', 'c', 'b', 'a']) print the unique members with their counts and name the most frequent one.",
+    "ar": "لـ sales = np.array(['a', 'b', 'a', 'c', 'b', 'a']) اطبع الأعضاء الفريعة وعدّها، وسمِّ الأكثر تكراراً."
+   },
+   "starter": "import numpy as np\nsales = np.array(['a', 'b', 'a', 'c', 'b', 'a'])\n# 1) unique + counts\n# 2) most frequent item\n",
+   "hint": {
+    "fa": "uniq, counts = np.unique(sales, return_counts=True) بعد print(uniq, counts) و print(uniq[np.argmax(counts)]).",
+    "en": "uniq, counts = np.unique(sales, return_counts=True) then print(uniq, counts) and print(uniq[np.argmax(counts)]).",
+    "ar": "uniq, counts = np.unique(sales, return_counts=True) ثم print(uniq, counts) و print(uniq[np.argmax(counts)])."
+   },
+   "solution": "import numpy as np\nsales = np.array(['a', 'b', 'a', 'c', 'b', 'a'])\nuniq, counts = np.unique(sales, return_counts=True)\nprint(uniq, counts)\nprint(uniq[np.argmax(counts)])",
+   "expected": "['a' 'b' 'c'] [3 2 1]\na"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "np.unique([2, 2, 1, 3]) چه می‌دهد؟",
+     "en": "What does np.unique([2, 2, 1, 3]) return?",
+     "ar": "ماذا تعيد np.unique([2, 2, 1, 3])؟"
+    },
+    "options": [
+     {
+      "fa": "[1 2 3]",
+      "en": "[1 2 3]",
+      "ar": "[1 2 3]"
+     },
+     {
+      "fa": "[2 2 1 3]",
+      "en": "[2 2 1 3]",
+      "ar": "[2 2 1 3]"
+     },
+     {
+      "fa": "[2 3]",
+      "en": "[2 3]",
+      "ar": "[2 3]"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "intersect1d چه چیزی را برمی‌گرداند؟",
+     "en": "What does intersect1d return?",
+     "ar": "ماذا تعيد intersect1d؟"
+    },
+    "options": [
+     {
+      "fa": "عضوهای مشترک دو آرایه",
+      "en": "members common to both arrays",
+      "ar": "الأعضاء المشتركة بين المصفوفتين"
+     },
+     {
+      "fa": "همهٔ عضوها بدون تکرار",
+      "en": "all members without duplicates",
+      "ar": "كل الأعضاء بدون تكرار"
+     },
+     {
+      "fa": "فقط در اولی هستند",
+      "en": "members only in the first",
+      "ar": "الأعضاء في الأولى فقط"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "چطور برندهٔ رأی‌گیری را پیدا کنیم؟",
+     "en": "How do we find the election winner?",
+     "ar": "كيف نجد فائز التصويت؟"
+    },
+    "options": [
+     {
+      "fa": "uniq[np.argmax(counts)]",
+      "en": "uniq[np.argmax(counts)]",
+      "ar": "uniq[np.argmax(counts)]"
+     },
+     {
+      "fa": "counts.max()",
+      "en": "counts.max()",
+      "ar": "counts.max()"
+     },
+     {
+      "fa": "np.union1d(uniq, counts)",
+      "en": "np.union1d(uniq, counts)",
+      "ar": "np.union1d(uniq, counts)"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "uniq, counts = np.unique(votes)",
+    "why": {
+     "fa": "بدون return_counts=True فقط یک آرایه برمی‌گردد و unpack کردن ValueError می‌دهد؛ پارامتر را فراموش نکن.",
+     "en": "Without return_counts=True only one array returns and unpacking raises ValueError; do not forget the parameter.",
+     "ar": "بدون return_counts=True تعيد مصفوفة واحدة فقط ويفشل الفك برفع ValueError؛ لا تنسَ المعامل."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-25-random",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 13.4,
+  "minutes": 12,
+  "tags": [
+   "random",
+   "rng",
+   "seed"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/random/generator.html",
+  "title": {
+   "fa": "اعداد تصادفی با seed",
+   "en": "Random Numbers with a Seed",
+   "ar": "الأرقام العشوائية مع البذرة"
+  },
+  "goal": {
+   "fa": "در پایان این درس با default_rng تاس می‌ریزی، عدد اعشاری می‌گیری و متوجه می‌شوی چرا seed نتایج را تکرارپذیر می‌کند — کلید آزمایش علمی و شبیه‌سازی.",
+   "en": "By the end of this lesson you roll dice with default_rng, draw decimals and understand why a seed makes results reproducible — the key to scientific testing and simulation.",
+   "ar": "بنهاية هذا الدرس ترمي النرد بـ default_rng، وتسحب أعداداً عشرية، وتفهم لماذا تجعل البذرة النتائج قابلة للتكرار — مفتاح التجربة العلمية والمحاكاة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "استایل قدیمی np.random.randint هنوز کار می‌کند، اما روش مدرن یک شیء Generator می‌سازد: rng = np.random.default_rng(). حالا از این rng به‌عنوان منبع تصادف استفاده می‌کنی: rng.integers، rng.random، rng.choice — همه با نام‌های واضح و سرعت بهتر.",
+     "en": "The old style np.random.randint still works, but the modern way builds a Generator object: rng = np.random.default_rng(). Then rng is your randomness source: rng.integers, rng.random, rng.choice — all with clear names and better speed.",
+     "ar": "الطريقة القديمة np.random.randint لا تزال تعمل، لكن الأسلوب الحديث يبني كائن Generator: rng = np.random.default_rng(). ثم يكون rng مصدر العشوائية: rng.integers و rng.random و rng.choice — بأسماء واضحة وسرعة أفضل."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "راز تکرارپذیری: seed. default_rng(42) یعنی «همیشه از همین جا شروع کن»؛ هر کس در هر کامپیوتری همان دنبالهٔ اعداد را می‌گیرد. برای آموزش، اشتراک‌گذاری کد و دیباگ طلاست. بدون seed هر بار اجرا جواب تازه می‌دهد و هیچ‌کس نمی‌تواند خطای تو را بازتولید کند!",
+     "en": "The reproducibility secret: the seed. default_rng(42) means 'always start from here'; everyone on any computer gets the same number sequence. It is gold for teaching, code sharing and debugging. Without a seed every run gives fresh numbers and nobody can reproduce your bug!",
+     "ar": "سر القابلية للتكرار: البذرة. default_rng(42) تعني «ابدأ دائماً من هنا»؛ كل شخص على أي حاسوب يحصل على نفس السلسلة. ذهب للتعليم ومشاركة الكود وتصحيح الأخطاء. بدون بذرة كل تشغيل يعطي أرقاماً جديدة ولا يستطيع أحد إعادة إنتاج خطئك!"
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nrng = np.random.default_rng(42)\nprint(rng.integers(1, 7, size=5))\nprint(rng.random(2).round(2))\ndice = rng.integers(1, 7, size=10000)\nprint((dice == 6).mean().round(3))",
+    "out": "[1 5 4 3 3]\n[0.7  0.09]\n0.163"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: rng.integers(1, 7) مثل تاس است: از ۱ تا ۶؛ عدد بالایی شامل نمی‌شود (قانون range در پایتون). برای انتخاب تصادفی از یک لیست هم rng.choice(['a', 'b']) داری.",
+     "en": "Tip: rng.integers(1, 7) is like a die: 1 to 6; the upper bound is excluded (Python's range rule). For picking randomly from a list you also have rng.choice(['a', 'b']).",
+     "ar": "نصيحة: rng.integers(1, 7) مثل النرد: من 1 إلى 6؛ الحد الأعلى غير مشمول (قاعدة range في بايثون). وللاختيار العشوائي من قائمة لديك أيضاً rng.choice(['a', 'b'])."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nrng = np.random.default_rng(0)\nplayers = np.array(['ali', 'sara', 'omid'])\nprint(rng.choice(players, size=2, replace=False))\nprint(rng.choice([True, False]))",
+    "out": "['sara' 'omid']\nTrue"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با seed = 1 دو بار پشت‌سرهم ۵ تاس بریز (rng.integers(1, 7, size=5)) و هر دو نتیجه را چاپ کن؛ خروجی دو بار باید یکسان باشد!",
+    "en": "With seed = 1 roll 5 dice twice in a row (rng.integers(1, 7, size=5)) and print both results; the output must be identical both times!",
+    "ar": "بالبذرة 1 ارمِ 5 حجارات نرد مرتين متتاليتين (rng.integers(1, 7, size=5)) واطبع النتيجتين؛ يجب أن تكونان متطابقتين!"
+   },
+   "starter": "import numpy as np\n# create rng with seed 1, roll 5 dice, print, roll again, print\n",
+   "hint": {
+    "fa": "rng = np.random.default_rng(1) یک بار بساز؛ دو بار print(rng.integers(1, 7, size=5)) صدا بزن — ولی هر بار عدد جدید می‌دهد! برای یکسان بودن، rng را قبل از هر پرتاب دوباره بساز.",
+    "en": "Build rng = np.random.default_rng(1) once; call print(rng.integers(1, 7, size=5)) twice — each call gives NEW numbers! For identical output, rebuild rng before each roll.",
+    "ar": "ابنِ rng = np.random.default_rng(1) مرة واحدة؛ نادِ print(rng.integers(1, 7, size=5)) مرتين — كل نداء يعطي أرقاماً جديدة! ليتساوى الناتجان أعد بناء rng قبل كل رمية."
+   },
+   "solution": "import numpy as np\nprint(np.random.default_rng(1).integers(1, 7, size=5))\nprint(np.random.default_rng(1).integers(1, 7, size=5))",
+   "expected": "[3 4 5 6 1]\n[3 4 5 6 1]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "seed چه فایده‌ای دارد؟",
+     "en": "What is the seed good for?",
+     "ar": "ما فائدة البذرة؟"
+    },
+    "options": [
+     {
+      "fa": "نتایج تصادفی تکرارپذیر می‌شوند",
+      "en": "random results become reproducible",
+      "ar": "تصبح النتائج العشوائية قابلة للتكرار"
+     },
+     {
+      "fa": "اعداد را سریع‌تر می‌سازد",
+      "en": "it generates numbers faster",
+      "ar": "تولّد الأرقام أسرع"
+     },
+     {
+      "fa": "اعداد را بزرگ‌تر می‌کند",
+      "en": "it makes numbers bigger",
+      "ar": "تجعل الأرقام أكبر"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "rng.integers(1, 7) چه بازه‌ای می‌دهد؟",
+     "en": "What range does rng.integers(1, 7) give?",
+     "ar": "أي مدى تعطي rng.integers(1, 7)؟"
+    },
+    "options": [
+     {
+      "fa": "۱ تا ۷ شامل ۷",
+      "en": "1 to 7 including 7",
+      "ar": "من 1 إلى 7 شاملة 7"
+     },
+     {
+      "fa": "۱ تا ۶ (۷ شامل نیست)",
+      "en": "1 to 6 (7 excluded)",
+      "ar": "من 1 إلى 6 (7 غير مشمولة)"
+     },
+     {
+      "fa": "۰ تا ۷",
+      "en": "0 to 7",
+      "ar": "من 0 إلى 7"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "روش مدرن تصادف در NumPy چیست؟",
+     "en": "What is the modern randomness API in NumPy?",
+     "ar": "ما هي الواجهة الحديثة للعشوائية في NumPy؟"
+    },
+    "options": [
+     {
+      "fa": "default_rng و شیء Generator",
+      "en": "default_rng and a Generator object",
+      "ar": "default_rng وكائن Generator"
+     },
+     {
+      "fa": "import random پایتون",
+      "en": "Python's import random",
+      "ar": "import random في بايثون"
+     },
+     {
+      "fa": "np.math.random",
+      "en": "np.math.random",
+      "ar": "np.math.random"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "rng.integers(1, 6, size=3)  # برای تاس",
+    "why": {
+     "fa": "عدد بالا شامل نمی‌شود، پس ۶ هرگز نمی‌آید؛ برای تاس بنویس rng.integers(1, 7).",
+     "en": "The upper bound is excluded so 6 never appears; for a die write rng.integers(1, 7).",
+     "ar": "الحد الأعلى غير مشمول فلن يظهر 6 أبداً؛ للنرد اكتب rng.integers(1, 7)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-26-save-load",
+  "library": "numpy",
+  "level": "beginner",
+  "order": 13.5,
+  "minutes": 12,
+  "tags": [
+   "save",
+   "load",
+   "npy",
+   "txt"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/routines.io.html",
+  "title": {
+   "fa": "ذخیره و بارگذاری آرایه‌ها",
+   "en": "Saving and Loading Arrays",
+   "ar": "حفظ وتحميل المصفوفات"
+  },
+  "goal": {
+   "fa": "در پایان این درس آرایه را با np.save در فایل دودویی npy نگه می‌داری، با np.load پس می‌گیری و برای هم‌رسانی با دنیای بیرون از np.savetxt/np.loadtxt استفاده می‌کنی.",
+   "en": "By the end of this lesson you keep an array in the binary npy file with np.save, take it back with np.load and use np.savetxt/np.loadtxt to share with the outside world.",
+   "ar": "بنهاية هذا الدرس تحفظ المصفوفة في ملف npy الثنائي بـ np.save، وتستعيدها بـ np.load، وتستخدم np.savetxt/np.loadtxt للمشاركة مع العالم الخارجي."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "فرمت اختصاصی NumPy یعنی .npy: علاوه بر عددها، dtype و shape را هم داخل فایل ذخیره می‌کند؛ پس بارگذاری سریع و بدون سؤال است. فقط برای خود NumPy است؛ اگر دوستت با Excel یا هر زبان دیگر بخواند، از متن استفاده کن.",
+     "en": "NumPy's own format is .npy: besides the numbers it stores dtype and shape inside the file; loading is fast and question-free. It is only for NumPy; if a friend wants to read it in Excel or any other language, use text instead.",
+     "ar": "صيغة NumPy الخاصة هي .npy: إلى جانب الأرقام تحفظ dtype والشكل داخل الملف؛ فالتحميل سريع وبلا أسئلة. هي لـ NumPy فقط؛ إذا أراد صديقك قراءتها في Excel أو أي لغة أخرى استخدم النص."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "np.savetxt آرایه را در فایل متنی می‌نویسد و fmt نوع نوشتن را تعیین می‌کند (fmt='%d' یعنی عدد کامل). خواندن با np.loadtxt به float برمی‌گردد؛ اگر لازم شد دوباره به int تبدیل کن. قاعدهٔ کلی: npy برای ادامهٔ کار خودت، txt برای هم‌رسانی.",
+     "en": "np.savetxt writes the array into a text file and fmt decides the writing style (fmt='%d' means whole numbers). Reading with np.loadtxt gives floats; convert back to int if needed. General rule: npy for continuing your own work, txt for sharing.",
+     "ar": "تكتب np.savetxt المصفوفة في ملف نصي و fmt يحدد أسلوب الكتابة (fmt='%d' تعني أعداداً صحيحة). والقراءة بـ np.loadtxt تعيد أعداداً عشرية؛ حوّل إلى int إذا لزم. القاعدة العامة: npy لمواصلة عملك، txt للمشاركة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\nnp.save('/tmp/nums.npy', a)\nb = np.load('/tmp/nums.npy')\nprint(b)\nnp.savetxt('/tmp/nums.txt', a, fmt='%d')\nprint(np.loadtxt('/tmp/nums.txt'))",
+    "out": "[1 2 3]\n[1. 2. 3.]"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: در playground این سایت فایل‌ها در حافظهٔ مرورگر می‌روند و بین اجراها پاک می‌شوند؛ روی کامپیوتر خودت می‌مانند. برای چند آرایه در یک فایل، np.savez با اسم برای هرکدام.",
+     "en": "Tip: in this site's playground files live in the browser's memory and vanish between runs; on your own computer they stay. For several arrays in one file, np.savez with a name for each.",
+     "ar": "نصيحة: في ملعب هذا الموقع تعيش الملفات في ذاكرة المتصفح وتختفي بين التشغيلات؛ وعلى حاسوبك تبقى. لعدة مصفوفات في ملف واحد استخدم np.savez مع اسم لكل واحدة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\nnp.save('/tmp/nums.npy', a)\nb = np.load('/tmp/nums.npy')\nprint(b.dtype, b.dtype == a.dtype)\nprint(np.loadtxt('/tmp/nums.txt', dtype=int))",
+    "out": "int64 True\n[1 2 3]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "آرایهٔ [4, 8, 15] را در /tmp/ex.npy ذخیره کن، با np.load بخوان و ضرب همهٔ عضوها را چاپ کن.",
+    "en": "Save the array [4, 8, 15] into /tmp/ex.npy, read it back with np.load and print the product of all members.",
+    "ar": "احفظ المصفوفة [4, 8, 15] في /tmp/ex.npy، ثم اقرأها بـ np.load واطبع جداء أعضائها."
+   },
+   "starter": "import numpy as np\na = np.array([4, 8, 15])\n# save, load, print product of loaded array\n",
+   "hint": {
+    "fa": "بعد از load بگو loaded.prod() — حاصل‌ضرب عضوها.",
+    "en": "After loading call loaded.prod() — the product of members.",
+    "ar": "بعد التحميل نادِ loaded.prod() — جداء الأعضاء."
+   },
+   "solution": "import numpy as np\na = np.array([4, 8, 15])\nnp.save('/tmp/ex.npy', a)\nloaded = np.load('/tmp/ex.npy')\nprint(loaded.prod())",
+   "expected": "480"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "فایل .npy چه چیزهایی را ذخیره می‌کند؟",
+     "en": "What does the .npy file store?",
+     "ar": "ماذا يحفظ ملف .npy؟"
+    },
+    "options": [
+     {
+      "fa": "فقط عددها",
+      "en": "only the numbers",
+      "ar": "الأرقام فقط"
+     },
+     {
+      "fa": "عددها + dtype + shape",
+      "en": "numbers + dtype + shape",
+      "ar": "الأرقام + dtype + الشكل"
+     },
+     {
+      "fa": "کد پایتون",
+      "en": "Python code",
+      "ar": "كود بايثون"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "np.loadtxt چه نوعی می‌دهد؟",
+     "en": "What type does np.loadtxt give?",
+     "ar": "أي نوع يعطيه np.loadtxt؟"
+    },
+    "options": [
+     {
+      "fa": "int همیشه",
+      "en": "always int",
+      "ar": "int دائماً"
+     },
+     {
+      "fa": "float به‌طور پیش‌فرض",
+      "en": "float by default",
+      "ar": "float افتراضياً"
+     },
+     {
+      "fa": "رشته",
+      "en": "string",
+      "ar": "سلسلة"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "برای هم‌رسانی با Excel کدام بهتر است؟",
+     "en": "Which is better for sharing with Excel?",
+     "ar": "أيهما أفضل للمشاركة مع Excel؟"
+    },
+    "options": [
+     {
+      "fa": "npy دودویی",
+      "en": "binary npy",
+      "ar": "npy الثنائية"
+     },
+     {
+      "fa": "savetxt متنی",
+      "en": "text via savetxt",
+      "ar": "نص عبر savetxt"
+     },
+     {
+      "fa": "print در کنسول",
+      "en": "print to console",
+      "ar": "الطباعة في المِفصلة"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "np.load('/tmp/nums.npy')[0] = 9  # بعد از .npy مرتب",
+    "why": {
+     "fa": "این خطا از فایل نیست؛ اگر فایل وجود ندارد FileNotFoundError می‌بینی — همیشه اول save کن بعد load.",
+     "en": "That error is not from the file; if the file does not exist you see FileNotFoundError — always save first, then load.",
+     "ar": "هذا الخطأ ليس من الملف؛ إذا لم يوجد الملف ترى FileNotFoundError — احفظ أولاً ثم اقرأ."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-27-linalg",
+  "library": "numpy",
+  "level": "advanced",
+  "order": 5,
+  "minutes": 15,
+  "tags": [
+   "linalg",
+   "solve",
+   "norm",
+   "advanced"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/routines.linalg.html",
+  "title": {
+   "fa": "جبر خطی: حل دستگاه معادلات",
+   "en": "Linear Algebra: Solving Equation Systems",
+   "ar": "الجبر الخطي: حل أنظمة المعادلات"
+  },
+  "goal": {
+   "fa": "در پایان این درس دستگاه دو معادلهٔ دو مجهولی را با np.linalg.solve حل می‌کنی، طول بردار را با norm می‌گیری و معنی بردار مجهول در معادلهٔ ماتریسی Ax=b را می‌فهمی.",
+   "en": "By the end of this lesson you solve a 2x2 equation system with np.linalg.solve, get a vector's length with norm and understand the unknown vector in the matrix equation Ax=b.",
+   "ar": "بنهاية هذا الدرس تحل نظام معادلتين بمجهولين بـ np.linalg.solve، وتحصل على طول المتجه بـ norm، وتفهم المتجه المجهول في معادلة المصفوفة Ax=b."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "دستگاه «2x + y = 3 و x + 3y = 5» را می‌توان به شکل ماتریسی نوشت: A·x = b. به‌جای حل دستی با حذف، np.linalg.solve(A, b) در یک خط جواب می‌دهد. این تابع از تجزیهٔ LU استفاده می‌کند و برای دستگاه‌های هزار مجهولی هم آنی جواب می‌دهد.",
+     "en": "The system '2x + y = 3 and x + 3y = 5' can be written in matrix form: A·x = b. Instead of solving by hand with elimination, np.linalg.solve(A, b) answers in one line. It uses LU decomposition and answers instantly even for systems with thousands of unknowns.",
+     "ar": "يمكن كتابة النظام «2x + y = 3 و x + 3y = 5» بصورة مصفوفية: A·x = b. وبدلاً من الحل اليدوي بالحذف، تعطي np.linalg.solve(A, b) الجواب في سطر واحد. تستخدم تجزئة LU وتجيب فوراً حتى للأنظمة بآلاف المجهولات."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "طول (نُرم) بردار [3, 4] با قضیهٔ فیثاغورس ۵ است؛ در NumPy: np.linalg.norm(v). برای «فاصلهٔ دو نقطه»، «اندازهٔ خطا» و «تطبیع مدل» هر روز استفاده می‌شود. det هم مقیاس تغییر حجم ماتریس است؛ det صفر یعنی دستگاه جواب یکتا ندارد.",
+     "en": "The length (norm) of [3, 4] is 5 by Pythagoras; in NumPy: np.linalg.norm(v). It is used daily for 'distance between two points', 'error size' and 'model fitting'. det measures a matrix's scaling; det = 0 means the system has no unique solution.",
+     "ar": "طول (النُرم) المتجه [3, 4] هو 5 بقسم فيثاغورس؛ في NumPy: np.linalg.norm(v). تُستخدم يومياً لـ«المسافة بين نقطتين» و«حجم الخطأ» و«ملاءمة النموذج». و det يقيس تحجيم المصفوفة؛ det = 0 يعني أن النظام لا حل وحيد له."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nfrom numpy.linalg import solve, norm\nA = np.array([[2., 1.], [1., 3.]])\nb = np.array([3., 5.])\nprint(np.round(solve(A, b), 2))\nv = np.array([3., 4.])\nprint(norm(v))\nprint(np.round(np.linalg.det(A), 2))",
+    "out": "[0.8 1.4]\n5.0\n5.0"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: m @ v ضرب ماتریس در بردار است — از عملگر @ استفاده کن نه *. علامت ستاره در NumPy ضرب خانه‌به‌خانه است و در جبر خطی جواب متفاوت می‌دهد.",
+     "en": "Tip: m @ v is matrix-times-vector — use the @ operator, not *. The star in NumPy is slot-wise multiplication and gives a different answer in linear algebra.",
+     "ar": "نصيحة: m @ v هي ضرب مصفوفة في متجه — استخدم العامل @ لا *. النجمة في NumPy هي الضرب خانة بخانة وتعطي نتيجة مختلفة في الجبر الخطي."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nA = np.array([[2., 1.], [1., 3.]])\nx = np.array([0.8, 1.4])\nprint(np.round(A @ x, 2))\nprint(np.round(A * x, 2))",
+    "out": "[3. 5.]\n[[1.6 1.4]\n [0.8 4.2]]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "دستگاه «x + y = 10 و 2x - y = 2» را با np.linalg.solve حل کن و نتیجه را با round(2) چاپ کن.",
+    "en": "Solve the system 'x + y = 10 and 2x - y = 2' with np.linalg.solve and print the result rounded to 2 decimals.",
+    "ar": "حل النظام «x + y = 10 و 2x - y = 2» بـ np.linalg.solve واطبع النتيجة مقربة إلى منزلتين."
+   },
+   "starter": "import numpy as np\nfrom numpy.linalg import solve\nA = np.array([[1., 1.], [2., -1.]])\nb = np.array([10., 2.])\n# solve and print rounded\n",
+   "hint": {
+    "fa": "print(np.round(solve(A, b), 2)) — جواب باید [4, 6] باشد.",
+    "en": "print(np.round(solve(A, b), 2)) — the answer should be [4, 6].",
+    "ar": "print(np.round(solve(A, b), 2)) — الجواب [4, 6]."
+   },
+   "solution": "import numpy as np\nfrom numpy.linalg import solve\nA = np.array([[1., 1.], [2., -1.]])\nb = np.array([10., 2.])\nprint(np.round(solve(A, b), 2))",
+   "expected": "[4. 6.]"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "کدام عملگر ضرب ماتریسی است؟",
+     "en": "Which operator is matrix multiplication?",
+     "ar": "أي عامل يمثل الضرب المصفوفي؟"
+    },
+    "options": [
+     {
+      "fa": "*",
+      "en": "*",
+      "ar": "*"
+     },
+     {
+      "fa": "@",
+      "en": "@",
+      "ar": "@"
+     },
+     {
+      "fa": "&",
+      "en": "&",
+      "ar": "&"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "norm([3, 4]) چند است؟",
+     "en": "What is norm([3, 4])?",
+     "ar": "كم تساوي norm([3, 4])؟"
+    },
+    "options": [
+     {
+      "fa": "5",
+      "en": "5",
+      "ar": "5"
+     },
+     {
+      "fa": "7",
+      "en": "7",
+      "ar": "7"
+     },
+     {
+      "fa": "12",
+      "en": "12",
+      "ar": "12"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "det صفر یعنی چه؟",
+     "en": "What does det = 0 mean?",
+     "ar": "ماذا يعني det = 0؟"
+    },
+    "options": [
+     {
+      "fa": "ماتریس بزرگ است",
+      "en": "the matrix is big",
+      "ar": "المصفوفة كبيرة"
+     },
+     {
+      "fa": "جواب یکتا وجود ندارد",
+      "en": "no unique solution exists",
+      "ar": "لا يوجد حل وحيد"
+     },
+     {
+      "fa": "ماتریس متقارن است",
+      "en": "the matrix is symmetric",
+      "ar": "المصفوفة متناظرة"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "A * b  # برای Ax=b",
+    "why": {
+     "fa": "ستاره خانه‌به‌خانه ضرب می‌کند و معنی ماتریسی ندارد؛ برای Ax=b باید A @ x را حساب کنی.",
+     "en": "The star multiplies slot-wise and has no matrix meaning; for Ax=b you must compute A @ x.",
+     "ar": "النجمة تضرب خانة بخانة وليس لها معنى مصفوفي؛ لحساب Ax=b استخدم A @ x."
+    }
+   },
+   {
+    "bad": "solve(A, b) با A عدد صحیح int",
+    "why": {
+     "fa": "بعض توابع linalg با dtype صحیح سر و صدای نوع می‌دهند؛ ماتریس را با اعشار بساز: np.array([[2., 1.], ...]).",
+     "en": "Some linalg functions complain about integer dtypes; build the matrix with floats: np.array([[2., 1.], ...]).",
+     "ar": "بعض دوال linalg تشكو أنواع الأعداد الصحيحة؛ ابنِ المصفوفة بعشريات: np.array([[2., 1.], ...])."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-28-einsum",
+  "library": "numpy",
+  "level": "advanced",
+  "order": 6,
+  "minutes": 15,
+  "tags": [
+   "einsum",
+   "trace",
+   "advanced"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/reference/generated/numpy.einsum.html",
+  "title": {
+   "fa": "einsum: زبان کوتاه محاسبات",
+   "en": "einsum: A Compact Language for Computation",
+   "ar": "einsum: لغة موجزة للحساب"
+  },
+  "goal": {
+   "fa": "در پایان این درس سه الگوی پرکاربرد einsum را می‌شناسی: ضرب ماتریسی، ضرب ماتریس در بردار و trace؛ و منطق «اندیس‌های تکراری یعنی جمع» را می‌فهمی.",
+   "en": "By the end of this lesson you know three heavily used einsum patterns: matrix multiplication, matrix-times-vector and trace; and understand the 'repeated index means sum' logic.",
+   "ar": "بنهاية هذا الدرس تعرف ثلاثة أنماط شائعة لـ einsum: الضرب المصفوفي، ضرب المصفوفة في متجه، والأثر trace؛ وتفهم منطق «الفهرس المتكرر يعني الجمع»."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "einsum یک زبان کوچک برای نوشتن محاسبات چندخطی در یک رشته است: 'ik,kj->ij' یعنی «ماتریس A با اندیس ik، ماتریس B با kj، نتیجه ij». اندیس k که دو بار آمده و در خروجی نیست، رویش جمع می‌خورد. همین یک قاعده، ده‌ها تابع را پوشش می‌دهد.",
+     "en": "einsum is a small language for writing multi-line computations in one string: 'ik,kj->ij' means 'matrix A with index ik, matrix B with kj, result ij'. The index k that appears twice and is absent from the output gets summed over. This one rule covers dozens of functions.",
+     "ar": "einsum لغة صغيرة لكتابة حسابات متعددة الأسطر في سلسلة واحدة: 'ik,kj->ij' تعني «المصفوفة A بفهرس ik، والمصفوفة B بفهرس kj، والنتيجة ij». الفهرس k الذي يظهر مرتين ويغيب عن الناتج يجري عليه الجمع. هذه القاعدة الواحدة تغطي عشرات الدوال."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "سه مثال طلایی: A @ B با 'ik,kj->ij'، ضرب هر سطر A در بردار j با 'ij,j->i' (همان هر سطر ضرب در بردار) و trace با 'ii->' (اندیس i دو بار روی قطر، خروجی یک عدد). برای زنجیرهٔ محاسبات پیچیده، einsum خواناترین و سریع‌ترین انتخاب است.",
+     "en": "Three golden examples: A @ B as 'ik,kj->ij', each row of A times vector j as 'ij,j->i' (row-times-vector), and trace as 'ii->' (index i twice on the diagonal, output one number). For chains of complex computation einsum is the most readable and fastest choice.",
+     "ar": "ثلاثة أمثلة ذهبية: A @ B بصيغة 'ik,kj->ij'، وضرب كل صف من A في متجه j بصيغة 'ij,j->i'، والأثر بصيغة 'ii->' (الفهرس i مرتين على القطر، والناتج رقم واحد). لسلاسل الحساب المعقدة فإن einsum هي الخيار الأكثر وضوحاً وسرعة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nA = np.array([[1., 2.], [3., 4.]])\nB = np.array([[5., 6.], [7., 8.]])\nprint(np.round(A @ B, 1))\nprint(np.round(np.einsum('ij,j->i', A, np.array([1., 1.])), 1))\nprint(np.round(np.trace(A), 1))",
+    "out": "[[19. 22.]\n [43. 50.]]\n[3. 7.]\n5.0"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: نسخهٔ بهینه با optimize=True برای زنجیره‌های طولانی خودش بهترین ترتیب ضرب را پیدا می‌کند؛ برای دو ماتریس تفاوتی حس نمی‌کنی ولی در شبکه‌های عصبی فرق زمین تا آسمان است.",
+     "en": "Tip: the optimized version with optimize=True finds the best multiplication order for long chains by itself; for two matrices you feel no difference but in neural networks it is night and day.",
+     "ar": "نصيحة: النسخة المحسّنة بـ optimize=True تجد أفضل ترتيب ضرب للسلاسل الطويلة بنفسها؛ لمصفوفتين لن تشعر بالفرق لكن في الشبكات العصبية الفرق هائل."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nA = np.array([[1., 2., 3.], [4., 5., 6.]])\nprint(np.round(np.einsum('ij->i', A), 1))\nprint(np.round(np.einsum('ij->', A), 1))\nprint(np.round(np.einsum('ij->ji', A), 1))",
+    "out": "[ 6. 15.]\n21.0\n[[1. 4.]\n [2. 5.]\n [3. 6.]]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با einsum مجموع هر سطر جدول g = np.array([[1, 2], [3, 4]]) را حساب کن و بعد مجموع کل را با الگوی 'ij->' بگیر؛ هر دو را چاپ کن.",
+    "en": "With einsum compute each row's sum of g = np.array([[1, 2], [3, 4]]) and then the grand total with pattern 'ij->'; print both.",
+    "ar": "بـ einsum احسب مجموع كل صف من g = np.array([[1, 2], [3, 4]]) ثم المجموع الكلي بالنمط 'ij->'؛ اطبع كليهما."
+   },
+   "starter": "import numpy as np\ng = np.array([[1, 2], [3, 4]])\n# 1) row sums with einsum\n# 2) grand total with 'ij->'\n",
+   "hint": {
+    "fa": "الگوهای 'ij->i' برای هر سطر و 'ij->' برای کل؛ هر دو را print کن.",
+    "en": "Patterns 'ij->i' for per-row and 'ij->' for the total; print both.",
+    "ar": "النمطان 'ij->i' لكل صف و 'ij->' للمجموع؛ اطبع كليهما."
+   },
+   "solution": "import numpy as np\ng = np.array([[1, 2], [3, 4]])\nprint(np.einsum('ij->i', g))\nprint(np.einsum('ij->', g))",
+   "expected": "[3 7]\n10"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "در einsum، اندیس تکراری که در خروجی نیست چه می‌شود؟",
+     "en": "In einsum, what happens to a repeated index missing from the output?",
+     "ar": "في einsum، ماذا يحدث للفهرس المتكرر الغائب عن الناتج؟"
+    },
+    "options": [
+     {
+      "fa": "رویش جمع می‌خورد",
+      "en": "it is summed over",
+      "ar": "يجري عليه الجمع"
+     },
+     {
+      "fa": "خطا می‌دهد",
+      "en": "it raises an error",
+      "ar": "ترفع خطأ"
+     },
+     {
+      "fa": "خودکار حذف می‌شود",
+      "en": "it is auto-deleted",
+      "ar": "يُحذف تلقائياً"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "الگوی trace کدام است؟",
+     "en": "Which pattern is the trace?",
+     "ar": "أي نمط يمثل الأثر؟"
+    },
+    "options": [
+     {
+      "fa": "'ii->'",
+      "en": "'ii->'",
+      "ar": "'ii->'"
+     },
+     {
+      "fa": "'ij->i'",
+      "en": "'ij->i'",
+      "ar": "'ij->i'"
+     },
+     {
+      "fa": "'ij,jk->ik'",
+      "en": "'ij,jk->ik'",
+      "ar": "'ij,jk->ik'"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "'ij->ji' چه می‌سازد؟",
+     "en": "What does 'ij->ji' build?",
+     "ar": "ماذا يبني 'ij->ji'؟"
+    },
+    "options": [
+     {
+      "fa": "ترانهاده",
+      "en": "the transpose",
+      "ar": "المُنقَلة"
+     },
+     {
+      "fa": "مجموع کل",
+      "en": "the grand total",
+      "ar": "المجموع الكلي"
+     },
+     {
+      "fa": "قرینهٔ ماتریس",
+      "en": "the matrix inverse",
+      "ar": "معكوس المصفوفة"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "np.einsum('ij->i', A) با A سه‌بعدی",
+    "why": {
+     "fa": "تعداد اندیس الگو باید با تعداد محورهای آرایه برابر باشد؛ برای سه‌بعدی باید سه اندیس بنویسی وگرنه ValueError می‌گیری.",
+     "en": "The pattern's index count must match the array's axes; for 3-D you must write three indexes or you get ValueError.",
+     "ar": "عدد فهارس النمط يجب أن يطابق عدد محاور المصفوفة؛ للأبعاد الثلاثة اكتب ثلاثة فهارس وإلا حصلت على ValueError."
+    }
+   }
+  ]
+ },
+ {
+  "id": "numpy-29-project-grades",
+  "library": "numpy",
+  "level": "advanced",
+  "order": 7,
+  "minutes": 20,
+  "tags": [
+   "project",
+   "grades",
+   "capstone"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://numpy.org/doc/stable/user/quickstart.html",
+  "title": {
+   "fa": "پروژه: کارنامه با NumPy",
+   "en": "Project: Report Cards with NumPy",
+   "ar": "مشروع: كشوف الدرجات بـ NumPy"
+  },
+  "goal": {
+   "fa": "در پایان این پروژه کارنامهٔ دو دانش‌آموز را کامل پردازش می‌کنی: میانگین هر نفر، بیشینهٔ هر درس، معدل کل و یک نمره‌دهی منصفانه با axis و keepdims — همه در چند خط بدون حلقه.",
+   "en": "By the end of this project you fully process a two-student report card: each person's mean, each subject's max, the grand average and a fair curving with axis and keepdims — all in a few lines without any loop.",
+   "ar": "بنهاية هذا المشروع تعالج كشف درجات طالبين بالكامل: متوسط كل شخص، أقصى كل مادة، المعدل العام ومنحنى عادل بـ axis و keepdims — في أسطر قليلة دون أي حلقة."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "کارنامه یک جدول است: سطرها دانش‌آموزها و ستون‌ها درس‌ها. حالا همهٔ سؤال‌های محیط کار را بپرس: میانگین هر کس؟ (axis=1)، سخت‌ترین درس کدام است؟ (میانگین هر ستون، axis=0)، معدل کل؟ (بدون axis). می‌بینی که یک درس axis، کل گزارش را می‌سازد.",
+     "en": "A report card is a table: rows are students and columns are subjects. Now ask all the work questions: each person's mean? (axis=1), which subject is hardest? (per-column mean, axis=0), the grand average? (no axis). You see that one lesson about axis builds the whole report.",
+     "ar": "كشف الدرجات جدول: الصفوف طلاب والأعمدة مواد. اسأل الآن كل أسئلة العمل: متوسط كل شخص؟ (axis=1)، أي مادة أصعب؟ (متوسط كل عمود، axis=0)، المعدل العام؟ (بدون axis). ترى أن درساً واحداً عن axis يبني التقرير كاملاً."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "چالش آخر: هر دانش‌آموز را به میانگین کلاسی ۱۶ رساندن! برای هر نفر «فاصله تا ۱۶» را حساب کن و از همهٔ نمره‌های همان سطر کم کن — اینجا keepdims=True لازم است تا شکل ستونی حفظ شود و broadcast درست کار کند. این الگوی «نرمال‌سازی» پایهٔ یادگیری ماشین است.",
+     "en": "Final challenge: bring every student to a class average of 16! For each person compute the 'distance to 16' and subtract it from all scores of that row — here keepdims=True is required so the column shape survives and broadcasting works right. This 'normalization' pattern is the backbone of machine learning.",
+     "ar": "التحدي الأخير: أوصل كل طالب إلى متوسط 16! احسب لكل شخص «المسافة إلى 16» واطرحها من كل درجات صفه — هنا تلزم keepdims=True ليبقى شكل العمود ويعمل broadcast بشكل صحيح. هذا نمط «التطبيع» وهو أساس تعلم الآلة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nscores = np.array([[18, 15, 20], [12, 16, 14]])\nprint(scores.mean(axis=1).round(2))\nprint(scores.max(axis=0))\ntotal = scores.sum()\nprint(total, total / scores.size)",
+    "out": "[17.67 14.  ]\n[18 16 20]\n95 15.833333333333334"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: هر ستون یک درس است؛ در گزارش واقعی اسم درس‌ها را در یک لیست جدا نگه می‌دار و بعد از مرتب‌سازی با argsort، اسم‌ها را هم با همان ترتیب می‌خوانی.",
+     "en": "Tip: each column is one subject; in a real report keep subject names in a separate list and after sorting with argsort read the names in the same order.",
+     "ar": "نصيحة: كل عمود مادة؛ في تقرير حقيقي احفظ أسماء المواد في قائمة منفصلة وبعد الترتيب بـ argsort اقرأ الأسماء بنفس الترتيب."
+    }
+   },
+   {
+    "t": "code",
+    "code": "import numpy as np\nscores = np.array([[18, 15, 20], [12, 16, 14]])\navg = scores.mean(axis=1, keepdims=True)\ncurved = scores - (avg - 16)\nprint(np.round(curved, 1))",
+    "out": "[[16.3 13.3 18.3]\n [14.  18.  16. ]]"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای کارنامهٔ [[17, 13], [19, 15], [10, 20]] (سه نفر، دو درس) چاپ کن: میانگین هر نفر، میانگین هر درس و نفر اول با argsort.",
+    "en": "For the card [[17, 13], [19, 15], [10, 20]] (three students, two subjects) print: each person's mean, each subject's mean and the top student via argsort.",
+    "ar": "لكشف [[17, 13], [19, 15], [10, 20]] (ثلاثة طلاب، مادتان) اطبع: متوسط كل شخص، متوسط كل مادة، والأفضل بـ argsort."
+   },
+   "starter": "import numpy as np\nscores = np.array([[17, 13], [19, 15], [10, 20]])\n# 1) mean per student (axis=1)\n# 2) mean per subject (axis=0)\n# 3) index of top student with argsort (descending)\n",
+   "hint": {
+    "fa": "print(scores.mean(axis=1).round(2))، بعد axis=0، آخرش np.argsort(scores.mean(axis=1))[::-1] و اولین عضو.",
+    "en": "print(scores.mean(axis=1).round(2)), then axis=0, finally np.argsort(scores.mean(axis=1))[::-1] and its first member.",
+    "ar": "print(scores.mean(axis=1).round(2))، ثم axis=0، أخيراً np.argsort(scores.mean(axis=1))[::-1] وأول عنصر."
+   },
+   "solution": "import numpy as np\nscores = np.array([[17, 13], [19, 15], [10, 20]])\nprint(scores.mean(axis=1).round(2))\nprint(scores.mean(axis=0).round(2))\norder = np.argsort(scores.mean(axis=1))[::-1]\nprint(order[0])",
+   "expected": "[15. 17. 15.]\n[15.33 16.  ]\n1"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "میانگین هر دانش‌آموز کدام axis است؟",
+     "en": "Which axis gives each student's mean?",
+     "ar": "أي محور يعطي متوسط كل طالب؟"
+    },
+    "options": [
+     {
+      "fa": "axis=1 (هر سطر)",
+      "en": "axis=1 (each row)",
+      "ar": "axis=1 (كل صف)"
+     },
+     {
+      "fa": "axis=0",
+      "en": "axis=0",
+      "ar": "axis=0"
+     },
+     {
+      "fa": "بدون axis",
+      "en": "no axis",
+      "ar": "بدون محور"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "keepdims=True در پروژه برای چه بود؟",
+     "en": "Why did the project need keepdims=True?",
+     "ar": "لماذا احتاج المشروع keepdims=True؟"
+    },
+    "options": [
+     {
+      "fa": "تا شکل ستونی برای broadcast حفظ شود",
+      "en": "so the column shape survives for broadcasting",
+      "ar": "ليبقى شكل العمود ليعمل broadcast"
+     },
+     {
+      "fa": "تا سریع‌تر شود",
+      "en": "to make it faster",
+      "ar": "لجعله أسرع"
+     },
+     {
+      "fa": "تا خروجی گرد شود",
+      "en": "to round the output",
+      "ar": "لتقريب الناتج"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "نفر اول کلاس با کدام ترکیب پیدا می‌شود؟",
+     "en": "How do you find the top student?",
+     "ar": "كيف تجد الأفضل في الصف؟"
+    },
+    "options": [
+     {
+      "fa": "np.argsort(means)[::-1][0]",
+      "en": "np.argsort(means)[::-1][0]",
+      "ar": "np.argsort(means)[::-1][0]"
+     },
+     {
+      "fa": "np.max(means)",
+      "en": "np.max(means)",
+      "ar": "np.max(means)"
+     },
+     {
+      "fa": "means.sum()",
+      "en": "means.sum()",
+      "ar": "means.sum()"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "curved = scores - (avg - 16)  # بدون keepdims",
+    "why": {
+     "fa": "بدون keepdims شکل (2,) به جای (2, 1) می‌آید و broadcast سطرها را به‌هم می‌ریزد؛ پیام «operands could not be broadcast» می‌بینی.",
+     "en": "Without keepdims the shape is (2,) instead of (2, 1) and broadcasting scrambles the rows; you see 'operands could not be broadcast'.",
+     "ar": "بدون keepdims يكون الشكل (2,) بدلاً من (2, 1) فيبعثر broadcast الصفوف؛ ترى «operands could not be broadcast»."
+    }
+   }
+  ]
  }
 ]
