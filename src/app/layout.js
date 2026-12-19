@@ -22,13 +22,14 @@ export const metadata = {
       'Interactive AI & data science learning platform: Python, NumPy, Pandas, Matplotlib — 52 lessons in fa/en/ar, offline-first PWA.',
     url: 'https://dani-devlop.github.io' + bp + '/',
     siteName: 'Learn AI Interactive',
-    images: [{ url: bp + '/og-image.png', width: 1200, height: 630 }],
+    // F-12: absolute URL — resolved relative URLs were double-prefixing the basePath
+    images: [{ url: 'https://dani-devlop.github.io' + bp + '/og-image.png', width: 1200, height: 630 }],
     locale: 'fa_IR',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    images: [bp + '/og-image.png']
+    images: ['https://dani-devlop.github.io' + bp + '/og-image.png']
   }
 }
 
