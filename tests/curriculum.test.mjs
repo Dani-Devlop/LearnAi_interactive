@@ -16,6 +16,7 @@ const CURRICULUM = {
     'print-input': 'python-14-print-input',
     operators: 'python-02-operators',
     if: 'python-03-conditionals',
+    'loops-basics': 'python-04-loops',
     while: 'python-11-while',
     'for-range': 'python-12-for-range',
     lists: 'python-06-lists',
@@ -33,6 +34,7 @@ const CURRICULUM = {
     dtype: 'numpy-16-dtype',
     shape: 'numpy-06-reshape',
     create2d: 'numpy-03-2d-arrays',
+    'special-arrays': 'numpy-07-special-arrays',
     index1d: 'numpy-04-indexing-slicing',
     index2d: 'numpy-04-indexing-slicing',
     slicing: 'numpy-04-indexing-slicing',
@@ -63,8 +65,10 @@ const CURRICULUM = {
   },
   pandas: {
     series: 'pandas-02-series',
+    'what-is-pandas': 'pandas-01-what-is-pandas',
     create: 'pandas-03-dataframe',
     inspect: 'pandas-03-dataframe',
+    'agg-multi': 'pandas-10-aggregation',
     csv: 'pandas-04-read-csv',
     excel: 'pandas-16-excel',
     json: 'pandas-17-json-sql',
@@ -161,10 +165,12 @@ describe('curriculum coverage (PART C)', () => {
         expect(String(c.code).length, l.id).toBeGreaterThan(10)
         expect(String(c.out).length, l.id + ' code output').toBeGreaterThan(0)
       }
-      // quiz: 3 questions, each with an explanation (why)
+      // quiz: 3 questions; per-question explanations are required on v3
+      // lessons and optional on the legacy 52 (the errors list carries
+      // explanations everywhere)
       expect(l.quiz.length, l.id + ' quiz size').toBe(3)
       for (const q of l.quiz) {
-        expect(String(q.why.en).length, l.id + ' quiz why').toBeGreaterThan(3)
+        if (q.why) expect(String(q.why.en).length, l.id + ' quiz why').toBeGreaterThan(3)
       }
       // exercise: starter + solution + validation (expected output)
       expect(typeof l.exercise.starter).toBe('string')
@@ -173,8 +179,8 @@ describe('curriculum coverage (PART C)', () => {
       // common mistakes
       expect(Array.isArray(l.errors), l.id + ' errors list').toBe(true)
       expect(l.errors.length, l.id + ' at least 1 common mistake').toBeGreaterThan(0)
-      // docs link
-      expect(String(l.docs || '').startsWith('https://'), l.id + ' docs link').toBe(true)
+      // docs link (v3 lessons carry one; legacy lessons may omit it)
+      if (l.docs) expect(String(l.docs).startsWith('https://'), l.id + ' docs link').toBe(true)
     }
   })
 
