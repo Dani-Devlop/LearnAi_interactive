@@ -1724,5 +1724,1190 @@ export const LESSONS = [
     }
    }
   ]
+ },
+ {
+  "id": "python-00-think",
+  "library": "python",
+  "level": "beginner",
+  "order": 0,
+  "minutes": 8,
+  "tags": [
+   "thinking",
+   "algorithms"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/tutorial/index.html",
+  "title": {
+   "fa": "مثل یک کامپیوتر فکر کن",
+   "en": "Think Like a Computer",
+   "ar": "فكر مثل الحاسوب"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌فهمی برنامه‌نویسی یعنی شکستن یک کار بزرگ به قدم‌های کوچک و ترتیب‌دار، و می‌توانی یک الگوریتم چهار قدمی ساده را بنویسی و اجرا کنی.",
+   "en": "By the end of this lesson you will understand that programming means breaking a big task into small ordered steps, and you will write and run a simple four-step algorithm.",
+   "ar": "بنهاية هذا الدرس ستفهم أن البرمجة تعني تقسيم مهمة كبيرة إلى خطوات صغيرة مرتبة، وستكتب وتنفذ خوارزمية بسيطة من أربع خطوات."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "کامپیوتر مثل یک ربات آشپز است: بسیار سریع است، اما فقط دستورهای دقیق را اجرا می‌کند. اگر بگویی «یک خوراک خوشمزه درست کن» گیج می‌شود؛ اگر بگویی «۱. نان را بردار ۲. پنیر بگذار ۳. تکه کن» دقیقاً همان را انجام می‌دهد. به این فهرست قدم‌های مرتب، الگوریتم می‌گوییم. برنامه‌نویسی یعنی نوشتن الگوریتم به زبانی که کامپیوتر می‌فهمد.",
+     "en": "A computer is like a cooking robot: very fast, but it only follows exact instructions. If you say 'make me something tasty' it gets confused; if you say '1. take the bread 2. add the cheese 3. cut it' it does exactly that. Such an ordered list of steps is called an algorithm. Programming means writing an algorithm in a language the computer understands.",
+     "ar": "الحاسوب مثل روبوت طبخ: سريع جدًا لكنه ينفذ التعليمات الدقيقة فقط. إذا قلت له «اصنع لي شيئًا لذيذًا» يشوش؛ لكن إذا قلت «١. خذ الخبز ٢. أضف الجبن ٣. قطّعه» فهو يفعل ذلك بالضبط. تسمى قائمة الخطوات المرتبة هذه خوارزمية. والبرمجة تعني كتابة الخوارزمية بلغة يفهمها الحاسوب."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "در این دوره با زبان پایتون آشنا می‌شویم؛ زبانی که متنش شبیه انگلیسی ساده است و برای شروع عالی است. مسیر ما چهار ایستگاه دارد: اول پایتون پایه، بعد NumPy برای محاسبه‌های سریع، بعد Pandas برای کار با جدول‌ها و در آخر Matplotlib برای رسم نمودار. همین امروز اولین قدم را برمی‌داریم.",
+     "en": "In this course we get to know Python, a language whose text looks like simple English and is perfect for starting out. Our journey has four stations: first Python basics, then NumPy for fast calculation, then Pandas for working with tables and finally Matplotlib for drawing charts. Today we take the first step.",
+     "ar": "في هذه الدورة سنتعرف على لغة بايثون؛ لغة نصها يشبه الإنجليزية البسيطة وهي مثالية للبداية. رحلتنا لها أربع محطات: أولاً أساسيات بايثون، ثم NumPy للحساب السريع، ثم Pandas للعمل مع الجداول وأخيرًا Matplotlib لرسم البيانات. اليوم نأخذ الخطوة الأولى."
+    }
+   },
+   {
+    "t": "code",
+    "code": "steps = ['read the problem', 'break it into pieces', 'solve each piece', 'check the answer']\nfor i, s in enumerate(steps, 1):\n    print(i, s)",
+    "out": "1 read the problem\n2 break it into pieces\n3 solve each piece\n4 check the answer"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: ترتیب قدم‌ها مهم است! اگر در آشپزی «تکه کن» را قبل از «نان را بردار» اجرا کنی، دست خالی‌ات را تکه‌تکه می‌کنی. کامپیوتر قدم‌ها را دقیقاً به همان ترتیبی که نوشته شده اجرا می‌کند.",
+     "en": "Tip: the order of steps matters! If in cooking you run 'cut it' before 'take the bread', you chop your empty hands. The computer executes the steps exactly in the order they are written.",
+     "ar": "نصيحة: ترتيب الخطوات مهم! إذا نفذت «قطّعه» قبل «خذ الخبز» في الطبخ فستقطع يديك الفارغة. الحاسوب ينفذ الخطوات بالترتيب المكتوب تمامًا."
+    }
+   },
+   {
+    "t": "code",
+    "code": "n = 3\nprint('before doubling:', n)\nn = n * 2\nprint('after doubling:', n)",
+    "out": "before doubling: 3\nafter doubling: 6"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "الگوریتم ساندویچ‌سازی را کامل کن: فهرست steps در کد هست؛ با یک حلقه هر قدم را شماره‌دار چاپ کن. خروجی باید سه خط با شماره باشد.",
+    "en": "Complete the sandwich algorithm: the steps list is in the code; print each step numbered with a loop. The output must be three numbered lines.",
+    "ar": "أكمل خوارزمية إعداد الساندويش: قائمة steps موجودة في الكود؛ اطبع كل خطوة مرقمة بحلقة. يجب أن يكون الناتج ثلاثة أسطر مرقمة."
+   },
+   "starter": "steps = ['get the bread', 'add the cheese', 'enjoy!']\n# print each step with its number: 1, 2, 3\n",
+   "hint": {
+    "fa": "از enumerate(steps, 1) استفاده کن تا شماره کنار اسم بیاید و با print بچاپش.",
+    "en": "Use enumerate(steps, 1) to pair each number with the name, then print them.",
+    "ar": "استخدم enumerate(steps, 1) لربط الرقم بالاسم ثم اطبعهما."
+   },
+   "solution": "steps = ['get the bread', 'add the cheese', 'enjoy!']\nfor i, s in enumerate(steps, 1):\n    print(i, s)",
+   "expected": "1 get the bread\n2 add the cheese\n3 enjoy!"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "الگوریتم چیست؟",
+     "en": "What is an algorithm?",
+     "ar": "ما هي الخوارزمية؟"
+    },
+    "options": [
+     {
+      "fa": "فهرستی از قدم‌های مرتب برای انجام یک کار",
+      "en": "an ordered list of steps to do a task",
+      "ar": "قائمة خطوات مرتبة لإنجاز مهمة"
+     },
+     {
+      "fa": "یک نوع کامپیوتر گران‌قیمت",
+      "en": "an expensive type of computer",
+      "ar": "نوع مكلف من الحواسيب"
+     },
+     {
+      "fa": "نام زبان برنامه‌نویسی پایتون",
+      "en": "the name of the Python language",
+      "ar": "اسم لغة بايثون"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "اگر دستورهای مبهم به کامپیوتر بدهیم چه می‌شود؟",
+     "en": "What happens if we give the computer vague instructions?",
+     "ar": "ماذا يحدث إذا أعطينا الحاسوب تعليمات غامضة؟"
+    },
+    "options": [
+     {
+      "fa": "خودش حدس می‌زند و کار را درست انجام می‌دهد",
+      "en": "it guesses and does the task right by itself",
+      "ar": "يخمن وينجز المهمة بنفسه"
+     },
+     {
+      "fa": "نمی‌تواند درست اجرا کند؛ باید قدم‌ها دقیق و مرتب باشند",
+      "en": "it cannot run properly; steps must be exact and ordered",
+      "ar": "لا يستطيع التنفيذ؛ يجب أن تكون الخطوات دقيقة ومرتبة"
+     },
+     {
+      "fa": "کامپیوتر خاموش می‌شود",
+      "en": "the computer shuts down",
+      "ar": "يُغلق الحاسوب"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "در کد بالا بعد از اجرای n = n * 2 مقدار n چند است اگر اول 3 بود؟",
+     "en": "In the code above, after running n = n * 2, what is n if it started as 3?",
+     "ar": "في الكود أعلاه، بعد تنفيذ n = n * 2، كم تصبح n إذا كانت 3؟"
+    },
+    "options": [
+     {
+      "fa": "3",
+      "en": "3",
+      "ar": "3"
+     },
+     {
+      "fa": "6",
+      "en": "6",
+      "ar": "6"
+     },
+     {
+      "fa": "9",
+      "en": "9",
+      "ar": "9"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "گفتن هدف کلی به جای قدم‌های دقیق",
+    "why": {
+     "fa": "کامپیوتر از جملاتی مثل «یک بازی بساز» سر درنمی‌آورد؛ باید قدم‌ها را کوچک، دقیق و مرتب بنویسی تا کامپیوتر بتواند اجرا کند.",
+     "en": "The computer cannot understand sentences like 'build a game'; write small, exact, ordered steps it can execute.",
+     "ar": "لا يفهم الحاسوب جملاً مثل «اصنع لعبة»؛ اكتب خطوات صغيرة دقيقة مرتبة ليستطيع تنفيذها."
+    }
+   }
+  ]
+ },
+ {
+  "id": "python-11-while",
+  "library": "python",
+  "level": "beginner",
+  "order": 11,
+  "minutes": 12,
+  "tags": [
+   "loops",
+   "while"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/reference/compound_stmts.html#while",
+  "title": {
+   "fa": "حلقهٔ while: تا وقتی که…",
+   "en": "while Loops: As Long As...",
+   "ar": "حلقة while: طالما..."
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی با while کاری را چند بار تکرار کنی، شرط توقف بگذاری و حلقهٔ بی‌نهایت را بشناسی تا برنامه‌ات قفل نکند.",
+   "en": "By the end of this lesson you can repeat work with while, set a stopping condition and recognize infinite loops before they freeze your program.",
+   "ar": "بنهاية هذا الدرس ستستطيع التكرار باستخدام while، ووضع شرط التوقف، والتعرف على الحلقة اللانهائية قبل أن تجمد برنامجك."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "while یعنی «تا وقتی که شرط درست است، ادامه بده». مثل شستن ظرف‌ها: تا وقتی که ظرفی در سینک مانده، بشور؛ وقتی سینک خالی شد، بایست. شرطِ حلقه یک عبارت درست/غلط است و هر بار قبل از هر دور، دوباره چک می‌شود.",
+     "en": "while means 'as long as the condition is True, keep going'. Like washing dishes: as long as there is a dish in the sink, keep washing; when the sink is empty, stop. The loop condition is a True/False expression checked again before every turn.",
+     "ar": "while تعني «طالما الشرط صحيح، استمر». مثل غسل الأطباق: طالما هناك طبق في الحوض، اغسل؛ وعندما يفرغ الحوض، توقف. شرط الحلقة تعبير صحيح/خطأ يُفحص قبل كل دورة."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "خطر بزرگ while این است که اگر شرط هیچ‌وقت غلط نشود، حلقه برای همیشه می‌چرخد و برنامه قفل می‌کند؛ به این می‌گویند حلقهٔ بی‌نهایت. برای جلوگیری، همیشه داخل حلقه چیزی باید تغییر کند که به شرط نزدیک شود؛ مثل count = count - 1 که شمارنده را کم می‌کند.",
+     "en": "The big danger of while is that if the condition never becomes False, the loop spins forever and the program freezes; that is an infinite loop. To avoid it, something inside the loop must change toward the condition — like count = count - 1, which lowers the counter.",
+     "ar": "الخطر الكبير لـ while هو أنه إذا لم يصبح الشرط خاطئًا أبدًا فستدور الحلقة للأبد ويتجمد البرنامج؛ هذه هي الحلقة اللانهائية. لتجنبها يجب أن يتغير شيء داخل الحلقة نحو الشرط، مثل count = count - 1 التي تخفض العداد."
+    }
+   },
+   {
+    "t": "code",
+    "code": "count = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint('Liftoff!')",
+    "out": "3\n2\n1\nLiftoff!"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: خط بعد از while با چهار فاصله تورفتگی دارد؛ این تورفتگی به پایتون می‌گوید کدام خط‌ها «داخل حلقه» هستند. اگر تورفتگی را فراموش کنی، IndentationError می‌گیری.",
+     "en": "Tip: the line after while is indented by four spaces; the indentation tells Python which lines are 'inside' the loop. Forget it and you get an IndentationError.",
+     "ar": "نصيحة: السطر بعد while مزاح بأربع مسافات؛ الإزاحة تخبر بايثون أي الأسطر داخل الحلقة. إذا نسيتها حصلت على IndentationError."
+    }
+   },
+   {
+    "t": "code",
+    "code": "total = 0\nnum = 1\nwhile total < 20:\n    total = total + num\n    num = num + 1\nprint('total:', total)\nprint('last added:', num - 1)",
+    "out": "total: 21\nlast added: 6"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با while شمارش معکوس از ۵ تا ۱ بساز و بعد از حلقه بنویس Go! — هر عدد در یک خط.",
+    "en": "Build a countdown from 5 to 1 with while, then print Go! after the loop — one number per line.",
+    "ar": "ابنِ عدًا تنازليًا من 5 إلى 1 باستخدام while، ثم اطبع Go! بعد الحلقة — كل رقم في سطر."
+   },
+   "starter": "n = 5\n# while n is greater than 0: print it and decrease it\n# after the loop print 'Go!'\n",
+   "hint": {
+    "fa": "شرط while n > 0 است؛ داخل حلقه n را چاپ کن و بعد n = n - 1 بنویس.",
+    "en": "The condition is while n > 0; inside the loop print n and then write n = n - 1.",
+    "ar": "الشرط هو while n > 0؛ داخل الحلقة اطبع n ثم اكتب n = n - 1."
+   },
+   "solution": "n = 5\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint('Go!')",
+   "expected": "5\n4\n3\n2\n1\nGo!"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "حلقهٔ while چه زمانی متوقف می‌شود؟",
+     "en": "When does a while loop stop?",
+     "ar": "متى تتوقف حلقة while؟"
+    },
+    "options": [
+     {
+      "fa": "وقتی شرط آن False شود",
+      "en": "when its condition becomes False",
+      "ar": "عندما يصبح شرطها خطأ"
+     },
+     {
+      "fa": "وقتی دقیقاً ده بار بچرخد",
+      "en": "after exactly ten turns",
+      "ar": "بعد عشر دورات بالضبط"
+     },
+     {
+      "fa": "هرگز متوقف نمی‌شود",
+      "en": "it never stops",
+      "ar": "لا تتوقف أبدًا"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "حلقهٔ بی‌نهایت از کجا می‌آید؟",
+     "en": "Where does an infinite loop come from?",
+     "ar": "من أين تأتي الحلقة اللانهائية؟"
+    },
+    "options": [
+     {
+      "fa": "وقتی شرط هیچ‌وقت غلط نشود",
+      "en": "when the condition never becomes False",
+      "ar": "عندما لا يصبح الشرط خاطئًا أبدًا"
+     },
+     {
+      "fa": "وقتی از print استفاده کنیم",
+      "en": "when we use print",
+      "ar": "عندما نستخدم print"
+     },
+     {
+      "fa": "وقتی متغیر عدد اعشاری باشد",
+      "en": "when a variable is a decimal number",
+      "ar": "عندما يكون المتغير عددًا عشريًا"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "در کد دوم درس، آخرین عددی که به total اضافه شد چه بود؟",
+     "en": "In the second code block of this lesson, which number was added to total last?",
+     "ar": "في الكتلة الثانية من هذا الدرس، ما هو آخر رقم أضيف إلى total؟"
+    },
+    "options": [
+     {
+      "fa": "5",
+      "en": "5",
+      "ar": "5"
+     },
+     {
+      "fa": "6",
+      "en": "6",
+      "ar": "6"
+     },
+     {
+      "fa": "21",
+      "en": "21",
+      "ar": "21"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "while count > 0:\n    print(count)",
+    "why": {
+     "fa": "count هیچ‌وقت کم نمی‌شود، پس شرط همیشه درست می‌ماند و برنامه قفل می‌کند؛ داخل حلقه باید count = count - 1 بنویسی.",
+     "en": "count is never decreased so the condition stays True forever and the program freezes; you must write count = count - 1 inside the loop.",
+     "ar": "لا ينقص count أبدًا فيبقى الشرط صحيحًا للأبد ويتجمد البرنامج؛ يجب أن تكتب count = count - 1 داخل الحلقة."
+    }
+   },
+   {
+    "bad": "while count > 0:\nprint(count)",
+    "why": {
+     "fa": "خطوط داخل حلقه باید تورفتگی داشته باشند؛ بدون تورفتگی پایتون نمی‌فهمد چه چیزی داخل حلقه است و IndentationError می‌دهد.",
+     "en": "Lines inside a loop must be indented; without indentation Python cannot tell what is inside the loop and raises IndentationError.",
+     "ar": "يجب إزاحة الأسطر داخل الحلقة؛ بدون إزاحة لا يفهم بايثون ما داخل الحلقة ويعطي IndentationError."
+    }
+   }
+  ]
+ },
+ {
+  "id": "python-12-for-range",
+  "library": "python",
+  "level": "beginner",
+  "order": 12,
+  "minutes": 12,
+  "tags": [
+   "loops",
+   "for",
+   "range"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/library/stdtypes.html#range",
+  "title": {
+   "fa": "حلقهٔ for و range",
+   "en": "for Loops and range",
+   "ar": "حلقة for والدالة range"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی با for و range روی دنباله‌ای از اعداد حرکت کنی، جدول ضرب بسازی و جمع ۱ تا ۱۰۰ را در دو خط حساب کنی.",
+   "en": "By the end of this lesson you can walk through a sequence of numbers with for and range, build a multiplication table and sum 1 to 100 in two lines.",
+   "ar": "بنهاية هذا الدرس ستستطيع المرور على سلسلة أرقام باستخدام for و range، وبناء جدول ضرب، وجمع الأرقام من 1 إلى 100 في سطرين."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "وقتی از قبل می‌دانی چند بار می‌خواهی تکرار کنی، for با range دوست توست. range(1, 6) یعنی اعداد ۱ تا ۵؛ عدد دوم هرگز شامل نمی‌شود، مثل دروازه‌ای که قبل از رسیدن به عدد دوم بسته می‌شود. for مثل معلمی است که هر عدد را یکی‌یکی به دست می‌دهد.",
+     "en": "When you already know how many times to repeat, for with range is your friend. range(1, 6) means the numbers 1 to 5; the second number is never included, like a gate that closes right before reaching it. for is like a teacher handing out the numbers one by one.",
+     "ar": "عندما تعرف مسبقًا عدد المرات المطلوب تكرارها فأن for مع range صديقك. range(1, 6) تعني الأرقام من 1 إلى 5؛ الرقم الثاني غير مشمول أبدًا، مثل بوابة تغلق قبل الوصول إليه. و for مثل معلم يوزع الأرقام واحدًا تلو الآخر."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "range سه حالت دارد: range(5) از صفر شروع می‌کند، range(3, 12) از ۳ تا ۱۱ می‌رود و پارامتر سوم قدم است؛ range(3, 12, 3) یعنی ۳، ۶، ۹. با for می‌توانی روی هر چیز قابل‌شماری حرکت کنی: رشته‌ها، فهرست‌ها و range.",
+     "en": "range has three forms: range(5) starts from zero, range(3, 12) goes from 3 to 11 and the third parameter is the step; range(3, 12, 3) gives 3, 6, 9. With for you can walk over anything countable: strings, lists and range.",
+     "ar": "لـ range ثلاث حالات: range(5) تبدأ من الصفر، و range(3, 12) تمضي من 3 إلى 11، والمعامل الثالث هو الخطوة؛ range(3, 12, 3) تعطي 3 و6 و9. وباستخدام for يمكنك المرور على كل ما يمكن عده: النصوص والقوائم وrange."
+    }
+   },
+   {
+    "t": "code",
+    "code": "for i in range(1, 6):\n    print(i, i * i)",
+    "out": "1 1\n2 4\n3 9\n4 16\n5 25"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: جمع همهٔ اعداد ۱ تا ۱۰۰ برابر ۵۰۵۰ است — همان حکایتی که گاوسی در مدرسه حل کرد. کامپیوتر این را در یک چشم به هم زدن حساب می‌کند.",
+     "en": "Tip: the sum of all numbers 1 to 100 equals 5050 — the famous school problem Gauss solved. A computer computes it in a blink.",
+     "ar": "نصيحة: مجموع الأرقام من 1 إلى 100 يساوي 5050 — المسألة المدرسية الشهيرة التي حلها غاوس. الحاسوب يحسبها في لمح البصر."
+    }
+   },
+   {
+    "t": "code",
+    "code": "print(list(range(3, 12, 3)))\ntotal = 0\nfor x in range(1, 101):\n    total = total + x\nprint(total)",
+    "out": "[3, 6, 9]\n5050"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "جمع مربع‌های اعداد ۱ تا ۵ را با for و range حساب کن (۱+۴+۹+۱۶+۲۵) و نتیجه را چاپ کن.",
+    "en": "Compute the sum of squares from 1 to 5 with for and range (1+4+9+16+25) and print the result.",
+    "ar": "احسب مجموع مربعات الأرقام من 1 إلى 5 باستخدام for و range (1+4+9+16+25) واطبع النتيجة."
+   },
+   "starter": "total = 0\n# loop over range(1, 6) and add each square to total\n# then print total\n",
+   "hint": {
+    "fa": "داخل حلقه بنویس total = total + i * i و بعد از حلقه print(total) کن.",
+    "en": "Inside the loop write total = total + i * i, then print(total) after the loop.",
+    "ar": "داخل الحلقة اكتب total = total + i * i ثم اطبع print(total) بعدها."
+   },
+   "solution": "total = 0\nfor i in range(1, 6):\n    total = total + i * i\nprint(total)",
+   "expected": "55"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "range(1, 6) کدام اعداد را می‌دهد؟",
+     "en": "Which numbers does range(1, 6) give?",
+     "ar": "ما الأرقام التي تعطيها range(1, 6)؟"
+    },
+    "options": [
+     {
+      "fa": "۱ تا ۶ شامل هر دو",
+      "en": "1 to 6 including both ends",
+      "ar": "من 1 إلى 6 شامل الطرفين"
+     },
+     {
+      "fa": "۱ تا ۵ (عدد دوم شامل نیست)",
+      "en": "1 to 5 (second number not included)",
+      "ar": "من 1 إلى 5 (الرقم الثاني غير مشمول)"
+     },
+     {
+      "fa": "۰ تا ۵",
+      "en": "0 to 5",
+      "ar": "من 0 إلى 5"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "range(3, 12, 3) چه دنباله‌ای می‌سازد؟",
+     "en": "What sequence does range(3, 12, 3) build?",
+     "ar": "ما هي السلسلة التي تبنيها range(3, 12, 3)؟"
+    },
+    "options": [
+     {
+      "fa": "۳، ۶، ۹",
+      "en": "3, 6, 9",
+      "ar": "3 و6 و9"
+     },
+     {
+      "fa": "۳ تا ۱۲ تک‌به‌تک",
+      "en": "3 to 12 one by one",
+      "ar": "من 3 إلى 12 واحدًا تلو الآخر"
+     },
+     {
+      "fa": "۱۲ بار عدد ۳",
+      "en": "the number 3 twelve times",
+      "ar": "الرقم 3 اثنتي عشرة مرة"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "جمع ۱ تا ۱۰۰ چند می‌شود؟",
+     "en": "What is the sum of 1 to 100?",
+     "ar": "ما هو مجموع الأرقام من 1 إلى 100؟"
+    },
+    "options": [
+     {
+      "fa": "1000",
+      "en": "1000",
+      "ar": "1000"
+     },
+     {
+      "fa": "5050",
+      "en": "5050",
+      "ar": "5050"
+     },
+     {
+      "fa": "500",
+      "en": "500",
+      "ar": "500"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "for i in range(1, 6)\nprint(i)",
+    "why": {
+     "fa": "بعد از for باید دونقطه : بگذاری و خط بعد تورفتگی داشته باشد؛ وگرنه SyntaxError می‌گیری.",
+     "en": "A for line needs a colon at the end and the next line must be indented; otherwise you get a SyntaxError.",
+     "ar": "سطر for يحتاج نقطتين رأسيتين في النهاية والسطر التالي يجب أن يكون مزاحًا؛ وإلا حصلت على SyntaxError."
+    }
+   },
+   {
+    "bad": "for i in range(1, 6, 0):\n    print(i)",
+    "why": {
+     "fa": "قدم صفر یعنی هیچ پیشرفتی نیست؛ پایتون با ValueError توقف می‌کند چون حلقه هیچ‌وقت جلو نمی‌رود.",
+     "en": "A step of zero means no progress; Python raises ValueError because the loop can never advance.",
+     "ar": "الخطوة الصفرية تعني لا تقدم؛ يرفع بايثون ValueError لأن الحلقة لا يمكن أن تتقدم أبدًا."
+    }
+   }
+  ]
+ },
+ {
+  "id": "python-13-strings",
+  "library": "python",
+  "level": "beginner",
+  "order": 13,
+  "minutes": 12,
+  "tags": [
+   "strings",
+   "text"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/library/string.html",
+  "title": {
+   "fa": "رشته‌ها: کار با متن",
+   "en": "Strings: Working with Text",
+   "ar": "النصوص: العمل مع السلاسل"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی حرف‌های یک رشته را با اندیس برداری کنی، طولش را بگیری، بزرگش کنی و با f-string جمله بسازی.",
+   "en": "By the end of this lesson you can pick letters of a string by index, measure its length, uppercase it and build sentences with f-strings.",
+   "ar": "بنهاية هذا الدرس ستستطيع أخذ حروف النص بالفهرس، وقياس طوله، وكبيرته، وبناء جملاً بـ f-string."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "رشته یعنی زنجیره‌ای از حرف‌ها که با گیومه نوشته می‌شود. هر حرف یک شماره دارد: اندیس. نکتهٔ جالب: شمردن از صفر شروع می‌شود، پس word[0] حرف اول است؛ و اندیس منفی از آخر می‌شمارد، پس word[-1] حرف آخر است. مثل پلاک ماشین که هر خانه جای خودش را دارد.",
+     "en": "A string is a chain of letters written inside quotes. Every letter has a number: the index. Fun fact: counting starts at zero, so word[0] is the first letter; and a negative index counts from the end, so word[-1] is the last letter. Like a license plate where every slot has its place.",
+     "ar": "السلسلة هي صف من الحروف تُكتب بين علامتي تنصيص. لكل حرف رقم: الفهرس. معلومة ممتعة: العد يبدأ من الصفر، لذا word[0] هي الحرف الأول؛ والفهرس السالب يعد من النهاية، فـ word[-1] هي الحرف الأخير. مثل لوحة سيارة كل خانة منها لها مكانها."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "رشته‌ها خودشان تغییر نمی‌کنند؛ متدها مثل upper() یک نسخهٔ بزرگ‌شده برمی‌گردانند. با len() طول را می‌گیری و با count() دنبال تعداد یک حرف می‌گردی. برای ترکیب متن و عدد، f-string بهترین دوست توست: داخل آکولاد متغیر می‌گذاری و پایتون خودش متن و عدد را قشنگ کنار هم می‌چیند.",
+     "en": "Strings never change themselves; methods like upper() return a new uppercased copy. len() gives the length and count() searches how many times a letter appears. To combine text and numbers, f-strings are your best friend: put variables inside braces and Python lays text and numbers together nicely.",
+     "ar": "السلاسل لا تغير نفسها أبدًا؛ الدوال مثل upper() تعيد نسخة كبيرة جديدة. len() تعطيك الطول و count() تبحث كم مرة يظهر الحرف. ولدمج النص والأرقام، f-string هي صديقك الأفضل: ضع المتغيرات بين الأقواس المعقوفة وسيصف بايثون النص والأرقام معًا بشكل جميل."
+    }
+   },
+   {
+    "t": "code",
+    "code": "word = 'python'\nprint(word[0])\nprint(word[-1])\nprint(len(word))\nprint(word.upper())",
+    "out": "p\nn\n6\nPYTHON"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: رشته‌ها غیرقابل‌تغییرند (immutable). اگر بنویسی word[0] = 'P' پایتون TypeError می‌دهد؛ باید یک رشتهٔ جدید بسازی.",
+     "en": "Tip: strings are immutable. Writing word[0] = 'P' raises TypeError in Python; you must build a new string instead.",
+     "ar": "نصيحة: السلاسل غير قابلة للتغيير. كتابة word[0] = 'P' ترفع TypeError في بايثون؛ يجب أن تبني سلسلة جديدة بدلًا من ذلك."
+    }
+   },
+   {
+    "t": "code",
+    "code": "name = 'Sara'\nage = 12\nprint(f'{name} is {age} years old')\nprint('ka' * 3)\nprint('python'.count('t'))",
+    "out": "Sara is 12 years old\nkakaka\n1"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "برای رشتهٔ programming سه چیز چاپ کن: طول آن، حرف اول و حرف آخر — هر کدام در یک خط.",
+    "en": "For the string programming print three things: its length, the first letter and the last letter — one per line.",
+    "ar": "للسلسلة programming اطبع ثلاثة أشياء: طولها، أول حرف وآخر حرف — كل واحد في سطر."
+   },
+   "starter": "word = 'programming'\n# print: len(word), word[0], word[-1]\n",
+   "hint": {
+    "fa": "سه بار print بنویس: print(len(word))، بعد word[0] و در آخر word[-1].",
+    "en": "Write three prints: print(len(word)), then word[0] and finally word[-1].",
+    "ar": "اكتب ثلاث مرات print: أولاً print(len(word))، ثم word[0] وأخيرًا word[-1]."
+   },
+   "solution": "word = 'programming'\nprint(len(word))\nprint(word[0])\nprint(word[-1])",
+   "expected": "11\np\ng"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "word = 'python'؛ خروجی word[1] چیست؟",
+     "en": "With word = 'python', what is word[1]?",
+     "ar": "مع word = 'python'، ما هي word[1]؟"
+    },
+    "options": [
+     {
+      "fa": "p",
+      "en": "p",
+      "ar": "p"
+     },
+     {
+      "fa": "y",
+      "en": "y",
+      "ar": "y"
+     },
+     {
+      "fa": "t",
+      "en": "t",
+      "ar": "t"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "اندیس -1 در رشته به چه معناست؟",
+     "en": "What does index -1 mean in a string?",
+     "ar": "ماذا يعني الفهرس -1 في السلسلة؟"
+    },
+    "options": [
+     {
+      "fa": "حرف اول",
+      "en": "the first letter",
+      "ar": "الحرف الأول"
+     },
+     {
+      "fa": "حرف آخر",
+      "en": "the last letter",
+      "ar": "الحرف الأخير"
+     },
+     {
+      "fa": "خطا می‌دهد",
+      "en": "it raises an error",
+      "ar": "يرفع خطأ"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "چگونه یک عدد را وسط متن چاپ کنیم؟",
+     "en": "How do we print a number in the middle of text?",
+     "ar": "كيف نطبع رقمًا في وسط النص؟"
+    },
+    "options": [
+     {
+      "fa": "با f-string و آکولاد",
+      "en": "with an f-string and braces",
+      "ar": "بـ f-string والأقواس المعقوفة"
+     },
+     {
+      "fa": "با ضرب رشته در عدد",
+      "en": "by multiplying the string by the number",
+      "ar": "بضرب السلسلة في الرقم"
+     },
+     {
+      "fa": "نمی‌شود؛ متن و عدد قاطعند",
+      "en": "it is impossible; text and numbers never mix",
+      "ar": "مستحيل؛ النص والأرقام لا تختلط"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "word = 'python'\nprint(word[10])",
+    "why": {
+     "fa": "اندیس از ۰ تا ۵ مجاز است (طول ۶)؛ اندیس ۱۰ بیرون از رشته است و IndexError می‌دهد.",
+     "en": "Valid indexes are 0 to 5 (length 6); index 10 is outside the string and raises IndexError.",
+     "ar": "الفهارس الصحيحة من 0 إلى 5 (الطول 6)؛ الفهرس 10 خارج السلسلة ويرفع IndexError."
+    }
+   },
+   {
+    "bad": "age = 12\nprint('age: ' + age)",
+    "why": {
+     "fa": "متن و عدد با + جمع نمی‌شوند؛ TypeError می‌گیری. یا age = str(age) کن یا از f-string استفاده کن: print(f'age: {age}').",
+     "en": "Text and numbers cannot be added with +; you get TypeError. Either convert with str(age) or use an f-string: print(f'age: {age}').",
+     "ar": "لا يمكن جمع النص والأرقام بـ +؛ ستحصل على TypeError. إما حوّل بـ str(age) أو استخدم f-string: print(f'age: {age}')."
+    }
+   }
+  ]
+ },
+ {
+  "id": "python-14-print-input",
+  "library": "python",
+  "level": "beginner",
+  "order": 14,
+  "minutes": 10,
+  "tags": [
+   "print",
+   "input",
+   "conversion"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/library/functions.html#print",
+  "title": {
+   "fa": "print و input: حرف زدن با برنامه",
+   "en": "print and input: Talking to Your Program",
+   "ar": "print و input: الحديث مع برنامجك"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی خروجی را با print قشنگ‌سازی کنی، ورودی کاربر را با input بگیری و متن را به عدد تبدیل کنی.",
+   "en": "By the end of this lesson you can beautify output with print, take user input with input and convert text to numbers.",
+   "ar": "بنهاية هذا الدرس ستستطيع تجميل المخرجات بـ print، وأخذ مدخلات المستخدم بـ input، وتحويل النص إلى أرقام."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "print چند کارت بازی دارد: با کاما چند چیز را کنار هم می‌چاپد و خودش فاصله می‌گذارد؛ با sep فاصلهٔ بین اجزا را عوض می‌کنی و با end کاری می‌کنی که خط تمام نشود. در همین سایت دکمهٔ Run از Pyodide استفاده می‌کند و ورودی کیبورد ندارد؛ در دفترچه‌های محلی، input('سؤال') یک متن از کاربر می‌گیرد.",
+     "en": "print has several cards up its sleeve: with a comma it prints several things side by side and adds spaces itself; sep changes the separator between parts and end stops the line break. On this site the Run button uses Pyodide which has no keyboard input; in local notebooks, input('question') reads text from the user.",
+     "ar": "لـ print أكثر من ورقة: بالفاصلة يطبع عدة أشياء جنبًا إلى جنب ويضع المسافات بنفسه؛ و sep يغير الفاصل بين الأجزاء، و end يمنع كسر السطر. في هذا الموقع زر التنفيذ يستخدم Pyodide ولا يوجد إدخال لوحة مفاتيح؛ في الدفاتر المحلية تقرأ input('سؤال') نصًا من المستخدم."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "نکتهٔ طلایی: input همیشه متن می‌دهد، حتی اگر کاربر عدد بنویسد! پس اگر بخواهی با آن حساب کنی، اول باید با int() یا float() تبدیلش کنی. این تبدیل را casting می‌گویند و سر سفر هر برنامهٔ واقعی گذاشته شده است.",
+     "en": "Golden rule: input always gives text, even if the user typed a number! So to do math with it you must first convert it with int() or float(). This conversion is called casting and appears in almost every real program.",
+     "ar": "القاعدة الذهبية: input تعطي نصًا دائمًا، حتى إذا كتب المستخدم رقمًا! لذا للقيام بالحساب عليها يجب أولاً تحويلها بـ int() أو float(). يسمى هذا التحويل casting وهو موجود في كل برنامج حقيقي تقريبًا."
+    }
+   },
+   {
+    "t": "code",
+    "code": "name = 'Ali'\nprint('Hello', name)\nprint('score:', 18, 'level:', 2, sep=' | ')",
+    "out": "Hello Ali\nscore: | 18 | level: | 2"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: در playground این سایت اگر input لازم داری، مقدار را در یک متغیر از پیش بگذار — مثل name = 'Ali' — و در اپ واقعی خودت آن را با input() عوض کن.",
+     "en": "Tip: in this site's playground, if you need input, put the value into a variable beforehand — like name = 'Ali' — and swap it for input() in your own real app.",
+     "ar": "نصيحة: في ملعب هذا الموقع إذا احتجت إدخالًا، ضع القيمة في متغير مسبقًا — مثل name = 'Ali' — واستبدلها بـ input() في تطبيقك الحقيقي."
+    }
+   },
+   {
+    "t": "code",
+    "code": "text = '25'\nnumber = int(text)\nprint(number + 5)\nprint(type(text), type(number))",
+    "out": "30\n<class 'str'> <class 'int'>"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "اسم «Dara» و سن متنی «12» داده شده؛ سن را به عدد تبدیل کن و با یک f-string چاپ کن: Dara is 12 years old",
+    "en": "Given the name 'Dara' and the textual age '12', convert the age to a number and print with one f-string: Dara is 12 years old",
+    "ar": "بالنظر إلى الاسم 'Dara' والعمر النصي '12'، حوّل العمر إلى رقم واطبع بـ f-string واحدة: Dara is 12 years old"
+   },
+   "starter": "name = 'Dara'\nage_text = '12'\n# 1) convert age_text to an int named age\n# 2) print f'{name} is {age} years old'\n",
+   "hint": {
+    "fa": "age = int(age_text) و بعد print(f'{name} is {age} years old').",
+    "en": "age = int(age_text) and then print(f'{name} is {age} years old').",
+    "ar": "age = int(age_text) ثم print(f'{name} is {age} years old')."
+   },
+   "solution": "name = 'Dara'\nage_text = '12'\nage = int(age_text)\nprint(f'{name} is {age} years old')",
+   "expected": "Dara is 12 years old"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "خروجی input() همیشه از چه نوعی است؟",
+     "en": "What type does input() always return?",
+     "ar": "ما نوع مخرج input() دائمًا؟"
+    },
+    "options": [
+     {
+      "fa": "int",
+      "en": "int",
+      "ar": "int"
+     },
+     {
+      "fa": "str",
+      "en": "str",
+      "ar": "str"
+     },
+     {
+      "fa": "float",
+      "en": "float",
+      "ar": "float"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "print('a', 'b', sep='-') چه چاپ می‌کند؟",
+     "en": "What does print('a', 'b', sep='-') print?",
+     "ar": "ماذا تطبع print('a', 'b', sep='-')؟"
+    },
+    "options": [
+     {
+      "fa": "a b",
+      "en": "a b",
+      "ar": "a b"
+     },
+     {
+      "fa": "a-b",
+      "en": "a-b",
+      "ar": "a-b"
+     },
+     {
+      "fa": "ab",
+      "en": "ab",
+      "ar": "ab"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "کدام خط عدد متنی '25' را به عدد تبدیل می‌کند؟",
+     "en": "Which line converts the textual number '25' to a number?",
+     "ar": "أي سطر يحول الرقم النصي '25' إلى رقم؟"
+    },
+    "options": [
+     {
+      "fa": "n = str('25')",
+      "en": "n = str('25')",
+      "ar": "n = str('25')"
+     },
+     {
+      "fa": "n = int('25')",
+      "en": "n = int('25')",
+      "ar": "n = int('25')"
+     },
+     {
+      "fa": "n = '25' + 0",
+      "en": "n = '25' + 0",
+      "ar": "n = '25' + 0"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "errors": [
+   {
+    "bad": "age = input()\nprint(age + 1)",
+    "why": {
+     "fa": "age یک متن است؛ متن + عدد TypeError می‌دهد. اول age = int(age) کن بعد جمع کن.",
+     "en": "age is text; text + number raises TypeError. First do age = int(age), then add.",
+     "ar": "age نص؛ نص + رقم يرفع TypeError. أولاً اجعل age = int(age) ثم اجمع."
+    }
+   },
+   {
+    "bad": "n = int('12.5')",
+    "why": {
+     "fa": "int فقط از متن عدد کامل می‌سازد؛ برای اعشار از float('12.5') استفاده کن.",
+     "en": "int only builds whole numbers from text; for decimals use float('12.5').",
+     "ar": "int تبني أرقامًا صحيحة فقط من النص؛ للعشرية استخدم float('12.5')."
+    }
+   }
+  ]
+ },
+ {
+  "id": "python-15-tuples-sets",
+  "library": "python",
+  "level": "beginner",
+  "order": 15,
+  "minutes": 12,
+  "tags": [
+   "tuples",
+   "sets"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset",
+  "title": {
+   "fa": "تاپل و مجموعه",
+   "en": "Tuples and Sets",
+   "ar": "المجموعات الثابتة والمجموعات"
+  },
+  "goal": {
+   "fa": "در پایان این درس می‌توانی تاپل بسازی و باز کنید، بفهمی کجا تاپل بهتر از لیست است و با set تکراری‌ها را حذف کنی.",
+   "en": "By the end of this lesson you can build and unpack tuples, know when a tuple beats a list and remove duplicates with set.",
+   "ar": "بنهاية هذا الدرس ستستطيع بناء المجموعات الثابتة وفكها، ومعرفة متى تتقدم على القوائم، وحذف المكررات باستخدام set."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "تاپل مثل لیست است اما با پرانتز و قفل‌شده: بعد از ساختن، هیچ‌وقت عوض نمی‌شود. برای مختل Sections مثل مختصات نقطه (۳, ۴) یا تاریخ تولد عالی است چون قدم‌هایش را کسی نمی‌تواند جابه‌جا کند. با x, y = point می‌توانی اجزایش را در یک خط باز کنی.",
+     "en": "A tuple is like a list but with parentheses and a lock: once built it never changes. It is perfect for fixed things like a point (3, 4) or a birthday, because nobody can shuffle its pieces. With x, y = point you unpack the parts in one line.",
+     "ar": "المجموعة الثابتة تشبه القائمة لكن بأقواس دائرية وبقفل: بمجرد بنائها لا تتغير أبدًا. مثالية للأشياء الثابتة مثل نقطة (3, 4) أو تاريخ الميلاد، لأن لا أحد يستطيع تبديل قطعها. وباستخدام x, y = point تفكك أجزاءها في سطر واحد."
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "مجموعه (set) مثل سبدی است که از هر میوه فقط یکی می‌پذیرد؛ تکراری‌ها خودکار حذف می‌شوند. این برای «چه زبان‌هایی در کلاس صحبت می‌شود؟» یا «اسامی یکتا از یک فهرست» بی‌نظیر است. سرجست‌وجوی عضویت هم سریع است: in.",
+     "en": "A set is like a basket that accepts only one of each fruit; duplicates vanish automatically. It is unbeatable for 'which languages are spoken in class?' or 'unique names from a list'. Membership checks are fast too: in.",
+     "ar": "المجموعة سلة تقبل من كل فاكهة واحدة فقط؛ تتلاشى المكررات تلقائيًا. لا تُغلب في أسئلة مثل «ما اللغات المتحدثة في الصف؟» أو «الأسماء الفريدة من قائمة». والتحقق من العضوية سريع أيضًا: in."
+    }
+   },
+   {
+    "t": "code",
+    "code": "point = (3, 4)\nprint(point[0], point[1])\nx, y = point\nprint(x + y)",
+    "out": "3 4\n7"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: اگر بنویسی point[0] = 9 پایتون TypeError می‌دهد؛ تاپل غیرقابل‌تغییر است. اگر نسخهٔ تغییرپذیر می‌خواهی، از لیست استفاده کن: point = [3, 4].",
+     "en": "Tip: writing point[0] = 9 raises TypeError; a tuple is immutable. If you want a changeable version, use a list: point = [3, 4].",
+     "ar": "نصيحة: كتابة point[0] = 9 ترفع TypeError؛ المجموعة الثابتة لا تتغير. إذا أردت نسخة قابلة للتغيير استخدم قائمة: point = [3, 4]."
+    }
+   },
+   {
+    "t": "code",
+    "code": "letters = set('banana')\nprint(sorted(letters))\nnums = {1, 2, 2, 3, 3, 3}\nprint(len(nums))\nprint(2 in nums)",
+    "out": "['a', 'b', 'n']\n3\nTrue"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "با تاپل rgb = (255, 128, 0) جمع اجزا را چاپ کن؛ سپس طول مجموعهٔ {1, 3, 3, 5, 5, 5} را چاپ کن (تعداد عدد یکتا).",
+    "en": "With the tuple rgb = (255, 128, 0) print the sum of its parts; then print the length of the set {1, 3, 3, 5, 5, 5} (count of unique numbers).",
+    "ar": "مع المجموعة الثابتة rgb = (255, 128, 0) اطبع مجموع أجزائها؛ ثم اطبع طول المجموعة {1, 3, 3, 5, 5, 5} (عدد الأرقام الفريدة)."
+   },
+   "starter": "rgb = (255, 128, 0)\nnums = {1, 3, 3, 5, 5, 5}\n# print sum(rgb) then len(nums)\n",
+   "hint": {
+    "fa": "دو خط: print(sum(rgb)) و بعد print(len(nums)).",
+    "en": "Two lines: print(sum(rgb)) then print(len(nums)).",
+    "ar": "سطران: print(sum(rgb)) ثم print(len(nums))."
+   },
+   "solution": "rgb = (255, 128, 0)\nnums = {1, 3, 3, 5, 5, 5}\nprint(sum(rgb))\nprint(len(nums))",
+   "expected": "383\n3"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "فرق اصلی تاپل و لیست چیست؟",
+     "en": "What is the main difference between a tuple and a list?",
+     "ar": "ما الفرق الرئيسي بين المجموعة الثابتة والقائمة؟"
+    },
+    "options": [
+     {
+      "fa": "تاپل تغییر نمی‌کند، لیست تغییر می‌کند",
+      "en": "a tuple never changes, a list does",
+      "ar": "الثابتة لا تتغير والقائمة تتغير"
+     },
+     {
+      "fa": "تاپل فقط عدد نگه می‌دارد",
+      "en": "tuples only hold numbers",
+      "ar": "الثابتة تحفظ أرقامًا فقط"
+     },
+     {
+      "fa": "لیست همیشه سریع‌تر است",
+      "en": "lists are always faster",
+      "ar": "القوائم دائمًا أسرع"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "set({2, 2, 2, 3}) چند عضو دارد؟",
+     "en": "How many members does set({2, 2, 2, 3}) have?",
+     "ar": "كم عدد أعضاء set({2, 2, 2, 3})؟"
+    },
+    "options": [
+     {
+      "fa": "2",
+      "en": "2",
+      "ar": "2"
+     },
+     {
+      "fa": "4",
+      "en": "4",
+      "ar": "4"
+     },
+     {
+      "fa": "3",
+      "en": "3",
+      "ar": "3"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q": {
+     "fa": "x, y = (10, 20) بعد از اجرا x چیست؟",
+     "en": "After x, y = (10, 20), what is x?",
+     "ar": "بعد x, y = (10, 20)، ما هي x؟"
+    },
+    "options": [
+     {
+      "fa": "10",
+      "en": "10",
+      "ar": "10"
+     },
+     {
+      "fa": "20",
+      "en": "20",
+      "ar": "20"
+     },
+     {
+      "fa": "(10, 20)",
+      "en": "(10, 20)",
+      "ar": "(10, 20)"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "point = (3, 4)\npoint[0] = 9",
+    "why": {
+     "fa": "تاپل قفل است؛ تغییر عضو TypeError می‌دهد. لیست بساز یا تاپل جدید بساز.",
+     "en": "A tuple is locked; changing a member raises TypeError. Build a list or a brand-new tuple instead.",
+     "ar": "المجموعة الثابتة مقفلة؛ تغيير عضو يرفع TypeError. ابنِ قائمة أو مجموعة ثابتة جديدة."
+    }
+   },
+   {
+    "bad": "my_set = {}\nprint(type(my_set))",
+    "why": {
+     "fa": "آکولاد خالی یک دیکشنری می‌سازد، نه مجموعه! برای مجموعه خالی بنویس my_set = set().",
+     "en": "Empty braces build a dictionary, not a set! For an empty set write my_set = set().",
+     "ar": "الأقواس المعقوفة الفارغة تبني قاموسًا وليس مجموعة! للمجموعة الفارغة اكتب my_set = set()."
+    }
+   }
+  ]
+ },
+ {
+  "id": "python-16-project-game",
+  "library": "python",
+  "level": "beginner",
+  "order": 16,
+  "minutes": 20,
+  "tags": [
+   "project",
+   "game",
+   "capstone"
+  ],
+  "points": 10,
+  "animation": null,
+  "docs": "https://docs.python.org/3/tutorial/controlflow.html",
+  "title": {
+   "fa": "پروژه: بازی حدس عدد",
+   "en": "Project: Number Guessing Game",
+   "ar": "مشروع: لعبة تخمين الرقم"
+  },
+  "goal": {
+   "fa": "در پایان این درس یک بازی حدس عدد کامل می‌سازی که همهٔ چیزهای آموخته‌شده — شرط، حلقه، لیست، تبدیل نوع — را با هم به کار می‌برد و امتیاز بازیکن را حساب می‌کند.",
+   "en": "By the end of this lesson you build a complete number guessing game that uses everything learned — conditions, loops, lists, type conversion — together and computes the player's score.",
+   "ar": "بنهاية هذا الدرس ستبني لعبة كاملة لتخمين الرقم تستخدم كل ما تعلمته — الشروط والحلقات والقوائم وتحويل الأنواع — معًا وتحسب نقاط اللاعب."
+  },
+  "sections": [
+   {
+    "t": "p",
+    "x": {
+     "fa": "زمان فارسی: یک بازی حدس عدد واقعی! کامپیوتر یک عدد مخفی دارد (اینجا ۷) و بازیکن چند حدس می‌زند. برای هر حدس بازی به بازیکن می‌گوید بالاتر برو یا پایین‌تر، و اگر حدس درست باشد برنده می‌شود. چون در مرورگر input نداریم، حدس‌ها را در یک لیست می‌گذاریم — در کامپیوتر خودت فقط یک input() جایگزین کن و بازی زنده می‌شود!",
+     "en": "Play time: a real number guessing game! The computer holds a secret number (here 7) and the player makes guesses. For each guess the game says go higher or go lower, and a correct guess wins. Because the browser has no input, we put the guesses in a list — on your own computer just replace it with a single input() call and the game comes alive!",
+     "ar": "وقت اللعب: لعبة حقيقية لتخمين الرقم! الحاسوب يحتفظ برقم سري (هنا 7) واللاعب يقدم تخمينات. لكل تخمين تقول اللعبة اذهب أعلى أو أقل، وعند التخمين الصحيح يفوز. لأن المتصفح لا يوجد فيه إدخال، نضع التخمينات في قائمة — على حاسوبك استبدلها فقط بـ input() واحدة وتحيا اللعبة!"
+    }
+   },
+   {
+    "t": "p",
+    "x": {
+     "fa": "همان منطق را با امتیازدهی گسترش می‌دهیم: به ازای هر شانس درست یک امتیاز. این الگو — حلقه روی ورودی‌ها + شرط + شمارنده — ستون فقرات صدها بازی و برنامهٔ واقعی است. با تغییر secret و guesses می‌توانی همین حالا بازی خودت را بسازی.",
+     "en": "We extend the same logic with scoring: one point per correct hit. This pattern — loop over inputs + condition + counter — is the backbone of hundreds of real games and programs. Change secret and guesses and you are already building your own game.",
+     "ar": "نوسع نفس المنطق بالتنقيط: نقطة لكل إصابة صحيحة. هذا النمط — حلقة على المدخلات + شرط + عداد — هو العمود الفقري لمئات الألعاب والبرامج الحقيقية. غيّر secret و guesses وتبني لعبتك الخاصة الآن."
+    }
+   },
+   {
+    "t": "code",
+    "code": "secret = 7\nguesses = [3, 9, 7]\nfor g in guesses:\n    if g < secret:\n        print(g, '-> go higher')\n    elif g > secret:\n        print(g, '-> go lower')\n    else:\n        print(g, '-> you win!')\n        break",
+    "out": "3 -> go higher\n9 -> go lower\n7 -> you win!"
+   },
+   {
+    "t": "note",
+    "x": {
+     "fa": "نکته: break وسط حلقه یعنی «بسه، از حلقه خارج شو». اگر حدس درست را پیدا کردی، ادامهٔ چرخیدن بی‌فایده است.",
+     "en": "Tip: break in the middle of a loop means 'enough, leave the loop now'. Once the correct guess is found, spinning further is pointless.",
+     "ar": "نصيحة: break في وسط الحلقة تعني «كفى، اخرج من الحلقة الآن». بمجرد العثور على التخمين الصحيح فالدوران بلا فائدة."
+    }
+   },
+   {
+    "t": "code",
+    "code": "wins = 0\nrounds = 4\nsecret = 5\nattempted = [2, 5, 3, 5]\nfor g in attempted:\n    if g == secret:\n        wins = wins + 1\nprint('score:', wins, 'of', rounds)",
+    "out": "score: 2 of 4"
+   }
+  ],
+  "exercise": {
+   "prompt": {
+    "fa": "بازی را برای secret = 8 و حدس‌های [4, 10, 8] اجرا کن و بعد از حلقه «score: 1» چاپ کن (تعداد حدس‌های درست).",
+    "en": "Run the game for secret = 8 with guesses [4, 10, 8] and print 'score: 1' after the loop (count of correct guesses).",
+    "ar": "شغّل اللعبة لـ secret = 8 مع التخمينات [4, 10, 8] واطبع 'score: 1' بعد الحلقة (عدد التخمينات الصحيحة)."
+   },
+   "starter": "secret = 8\nguesses = [4, 10, 8]\n# 1) for each guess print '<g> -> go higher/lower/you win!'\n# 2) count correct guesses in wins\n# 3) after the loop print('score:', wins)\n",
+   "hint": {
+    "fa": "همان دو بلوک درس را ترکیب کن: if/elif/else برای راهنما و یک شمارندهٔ wins که فقط روی حدس درست +1 می‌شود.",
+    "en": "Combine the two blocks of the lesson: if/elif/else for hints plus a wins counter that goes +1 only on the correct guess.",
+    "ar": "ادمج الكتلتين في الدرس: if/elif/else للإرشاد وعداد wins يزيد +1 فقط عند التخمين الصحيح."
+   },
+   "solution": "secret = 8\nguesses = [4, 10, 8]\nwins = 0\nfor g in guesses:\n    if g < secret:\n        print(g, '-> go higher')\n    elif g > secret:\n        print(g, '-> go lower')\n    else:\n        print(g, '-> you win!')\n        wins = wins + 1\nprint('score:', wins)",
+   "expected": "4 -> go higher\n10 -> go lower\n8 -> you win!\nscore: 1"
+  },
+  "quiz": [
+   {
+    "q": {
+     "fa": "break در حلقه چه می‌کند؟",
+     "en": "What does break do in a loop?",
+     "ar": "ماذا تفعل break في الحلقة؟"
+    },
+    "options": [
+     {
+      "fa": "برنامه را کلاً می‌بندد",
+      "en": "closes the whole program",
+      "ar": "يغلق البرنامج بالكامل"
+     },
+     {
+      "fa": "فقط از حلقه خارج می‌شود",
+      "en": "exits only the loop",
+      "ar": "يخرج من الحلقة فقط"
+     },
+     {
+      "fa": "دور بعدی را رد می‌کند",
+      "en": "skips the next turn",
+      "ar": "يتخطى الدورة التالية"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "در کد اول، برای حدس ۹ بازی چه می‌گوید؟",
+     "en": "In the first code block, what does the game say for guess 9?",
+     "ar": "في الكتلة الأولى، ماذا تقول اللعبة عن التخمين 9؟"
+    },
+    "options": [
+     {
+      "fa": "go higher",
+      "en": "go higher",
+      "ar": "اذهب أعلى"
+     },
+     {
+      "fa": "go lower",
+      "en": "go lower",
+      "ar": "اذهب أقل"
+     },
+     {
+      "fa": "you win!",
+      "en": "you win!",
+      "ar": "لقد فزت!"
+     }
+    ],
+    "answer": 1
+   },
+   {
+    "q": {
+     "fa": "چرا حدس‌ها را در لیست گذاشتیم؟",
+     "en": "Why did we put the guesses in a list?",
+     "ar": "لماذا وضعنا التخمينات في قائمة؟"
+    },
+    "options": [
+     {
+      "fa": "چون مرورگر input ندارد و این راه قابل‌اجرا است",
+      "en": "because the browser has no input and this way stays runnable",
+      "ar": "لأن المتصفح لا يملك إدخالًا وهذه طريقة قابلة للتنفيذ"
+     },
+     {
+      "fa": "چون لیست سریع‌تر از عدد است",
+      "en": "because a list is faster than a number",
+      "ar": "لأن القائمة أسرع من الرقم"
+     },
+     {
+      "fa": "چون پایتون input را ممنوع کرده",
+      "en": "because Python forbids input",
+      "ar": "لأن بايثون تحظر input"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "errors": [
+   {
+    "bad": "if g = secret:\n    print('win')",
+    "why": {
+     "fa": "یک مساوی یعنی انتساب؛ مقایسه با دو مساوی است: if g == secret. وگرنه SyntaxError می‌گیری.",
+     "en": "A single equal sign is assignment; comparison uses two: if g == secret. Otherwise you get a SyntaxError.",
+     "ar": "علامة يساوي واحدة إسناد؛ المقارنة تستخدم اثنتين: if g == secret. وإلا حصلت على SyntaxError."
+    }
+   },
+   {
+    "bad": "for g in guesses:\nif g == secret:\n    print('win')",
+    "why": {
+     "fa": "بدنهٔ for باید تورفتگی داشته باشد؛ بدون تورفتگی پایتون شرط را بیرون از حلقه می‌بیند و SyntaxError می‌دهد.",
+     "en": "The body of for must be indented; without indentation Python sees the condition outside the loop and raises SyntaxError.",
+     "ar": "جسم for يجب أن يكون مزاحًا؛ بدون الإزاحة يرى بايثون الشرط خارج الحلقة ويرفع SyntaxError."
+    }
+   }
+  ]
  }
 ]
