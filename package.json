@@ -1,0 +1,33 @@
+{
+  "name": "learn-ai-interactive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive AI & Data Science learning platform - Python, NumPy, Pandas, Matplotlib. fa/en/ar, RTL/LTR, PWA offline.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "prebuild": "node scripts/gen-manifest.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:postbuild": "vitest run tests/postbuild.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/lang-python": "^6.1.6",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@uiw/react-codemirror": "^4.23.6",
+    "framer-motion": "^11.15.0",
+    "idb": "^8.0.1",
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.0",
+    "playwright": "^1.66.1",
+    "vitest": "^2.1.8"
+  }
+}
