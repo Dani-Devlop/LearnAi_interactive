@@ -4,6 +4,14 @@ import { LocaleProvider } from '@/lib/i18n'
 import { ProgressProvider } from '@/lib/progress'
 import AppChrome from '@/components/AppChrome'
 import { TOTAL_LESSONS } from '@/lib/content'
+import { Vazirmatn, Inter, Noto_Sans_Arabic, Noto_Naskh_Arabic, JetBrains_Mono } from 'next/font/google'
+
+/* perf: self-hosted via next/font — no render-blocking stylesheet request */
+const vazir = Vazirmatn({ subsets: ['arabic'], display: 'swap', variable: '--font-vazir' })
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
+const notoSansArabic = Noto_Sans_Arabic({ subsets: ['arabic'], display: 'swap', variable: '--font-noto-sans-ar' })
+const notoNaskh = Noto_Naskh_Arabic({ subsets: ['arabic'], display: 'swap', variable: '--font-noto-naskh' })
+const jetMono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-jet' })
 
 const bp = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
@@ -40,15 +48,13 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fa" dir="rtl" data-theme="dark" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;500;700;800;900&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="fa"
+      dir="rtl"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${vazir.variable} ${inter.variable} ${notoSansArabic.variable} ${notoNaskh.variable} ${jetMono.variable}`}
+    >
       <body>
         <ToastProvider>
           <LocaleProvider>

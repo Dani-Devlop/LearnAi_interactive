@@ -24,9 +24,9 @@ html.fs-l { font-size: 18px; }
   --radius-sm: 10px;
   --shadow: 0 10px 40px rgba(2, 6, 23, 0.45);
   --glow: 0 0 24px rgba(99, 102, 241, 0.45);
-  --font-fa: 'Vazirmatn', 'Tahoma', sans-serif;
-  --font-en: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+  --font-fa: var(--font-vazir), 'Tahoma', sans-serif;
+  --font-en: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jet), 'Menlo', 'Consolas', monospace;
 }
 html[data-theme='light'] {
   --bg: #f2f5fc;
@@ -39,7 +39,7 @@ html[data-theme='light'] {
   --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
 }
 html[lang='fa'] body, html[lang='ar'] body, html[lang='ckb'] body, html[lang='ur'] body { font-family: var(--font-fa); }
-html[lang='ckb'] body, html[lang='ur'] body { font-family: 'Noto Naskh Arabic', 'Vazirmatn', 'Tahoma', sans-serif; }
+html[lang='ckb'] body, html[lang='ur'] body { font-family: var(--font-noto-naskh), var(--font-vazir), 'Tahoma', sans-serif; }
 html[lang='en'] body, html[lang='tr'] body, html[lang='es'] body, html[lang='fr'] body, html[lang='de'] body, html[lang='ru'] body { font-family: var(--font-en); }
 
 body {

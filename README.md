@@ -14,7 +14,7 @@
 
 ## ✨ Features
 
-### 📚 Complete interactive curriculum — 52 lessons
+### 📚 Complete interactive curriculum — 100 lessons in 10 languages
 | Library | Beginner + Intermediate | Advanced | Total |
 | --- | --- | --- | --- |
 | Python Basics | 10 | — | 10 |
@@ -22,7 +22,7 @@
 | Pandas | 12 | 3 | 15 |
 | Matplotlib | 10 | 2 | 12 |
 
-- Every lesson: plain-language explanation (3 languages), **runnable code examples**, an exercise with auto-checked output, a 3-question quiz, common mistakes and further resources.
+- Every lesson: plain-language explanation (10 languages with en/fa fallback), **runnable code examples**, an exercise with auto-checked output, a 3-question quiz, common mistakes and further resources.
 - Every single code sample in the repository was **executed and verified against its printed output** by an automated validator (120 real python runs).
 - Advanced sections stay **locked until you finish ALL beginner lessons** of that library (the lock screen lists exactly which ones remain, each clickable); beginner lessons of NumPy/Pandas/Matplotlib are always open — including for anonymous visitors. Python Basics unlocks through the onboarding wizard for absolute beginners (with a skippable soft banner instead of a hard lock when the wizard was never done).
 
@@ -49,7 +49,7 @@
 - **/learn roadmap page**: visual phases Python → NumPy → Pandas → Matplotlib with a progress line, overall progress ring, streak/points/level summary and a "continue learning" jump per library.
 
 ### 🌳 Sidebar lesson tree
-- Every library expands into its full lesson tree (🌱 beginner / 🚀 advanced groups, ✅ done / 🔒 locked / ⭕ new status icons, current-lesson highlight) with **search across all three languages**, count badges, a mobile drawer (ESC / overlay close, focus trap, scroll lock) and persisted expand state.
+- Every library expands into its full lesson tree (🌱 beginner / 🚀 advanced groups, ✅ done / 🔒 locked / ⭕ new status icons, current-lesson highlight) with **search across all 10 languages**, count badges, a mobile drawer (ESC / overlay close, focus trap, scroll lock) and persisted expand state.
 - Lesson pages get a quick-jump "فهرست درس‌ها" popover, confetti + badge toast on completion (reduced-motion aware).
 
 ### 🎨 Awwwards-flavoured UI
@@ -63,8 +63,8 @@
 
 ### ♿ Quality & CI
 - **43 automated Vitest tests**: gamification logic, content schema, i18n parity, the new v1.1 gating rules and navigation-route integrity.
-- `npm run check-links` scans every built HTML file for dead internal links and **fails the CI workflow before deploy**; a post-build test suite asserts all 15 quality-bar routes + 52 lesson pages exist.
-- **Playwright smoke suite** (`npm run smoke`) covering hero/library cards, the 52-link drawer, the /learn roadmap, playground run output, install-button/nav non-intersection, 360px horizontal-scroll safety and EN language switching.
+- `npm run check-links` scans every built HTML file for dead internal links and **fails the CI workflow before deploy**; a post-build test suite asserts all 15 quality-bar routes + all 100 lesson pages exist.
+- **Playwright smoke suite** (`npm run smoke`) covering hero/library cards, the 100-link drawer, the /learn roadmap, playground run output, install-button/nav non-intersection, 360px horizontal-scroll safety and EN language switching.
 - axe-core clean on home, /learn, a lesson and the playground; Lighthouse mobile: performance 92, accessibility 100, best-practices 100, SEO 100.
 - Skip-to-content link, aria-current navigation, ≥44px touch targets, focus rings, reduced-motion support.
 
@@ -103,7 +103,7 @@ The app uses a `basePath` of `/LearnAi_interactive` so it works on GitHub Pages 
 │   │                              # glossary, settings, onboarding
 │   ├── components/                # sidebar, topbar, code runner, quiz,
 │   │   └── animations/            # 12 concept animations
-│   ├── content/                   # 52 lessons + glossary + challenges + samples (.mjs data)
+│   ├── content/                   # 100 lessons + glossary + challenges + samples (.mjs data)
 │   ├── lib/                       # i18n, storage, gamification, pyodide, content, progress
 │   └── styles/globals.css         # design system
 ├── scripts/                       # gen-manifest, check-links, smoke (Playwright)
