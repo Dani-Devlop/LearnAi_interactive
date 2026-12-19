@@ -1,4 +1,4 @@
-const basePath = '/LearnAi_interactive-'
+const basePath = '/LearnAi_interactive'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

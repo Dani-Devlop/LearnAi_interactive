@@ -17,7 +17,7 @@ import { chromium } from 'playwright'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(root, 'out')
-const BASE = '/LearnAi_interactive-'
+const BASE = '/LearnAi_interactive'
 const PORT = 8177
 
 if (!existsSync(path.join(OUT, 'index.html'))) {

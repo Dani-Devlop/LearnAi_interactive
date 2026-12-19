@@ -4,11 +4,11 @@
 
 ![Learn AI Interactive](docs/preview.png)
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-6366f1?style=for-the-badge)](https://dani-devlop.github.io/LearnAi_interactive-/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-6366f1?style=for-the-badge)](https://dani-devlop.github.io/LearnAi_interactive/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6?style=for-the-badge)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Dani--Devlop-22d3ee?style=for-the-badge)](https://github.com/Dani-Devlop)
 
-**Live demo:** https://dani-devlop.github.io/LearnAi_interactive-/
+**Live demo:** https://dani-devlop.github.io/LearnAi_interactive/
 
 ---
 
@@ -77,10 +77,10 @@ Next.js 14 (App Router, static export) · React 18 · Three.js · Framer Motion 
 ## 🚀 Run locally
 
 ```bash
-git clone https://github.com/Dani-Devlop/LearnAi_interactive-.git
-cd LearnAi_interactive-
+git clone https://github.com/Dani-Devlop/LearnAi_interactive.git
+cd LearnAi_interactive
 npm install
-npm run dev        # http://localhost:3000/LearnAi_interactive-
+npm run dev        # http://localhost:3000/LearnAi_interactive
 npm test           # 43 tests
 npm run build      # static export -> ./out (+ lesson manifest for the SW)
 npm run check-links
@@ -88,7 +88,7 @@ npm run test:postbuild
 npm run smoke      # Playwright suite against ./out (needs npx playwright install chromium)
 ```
 
-The app uses a `basePath` of `/LearnAi_interactive-` so it works on GitHub Pages project URLs out of the box.
+The app uses a `basePath` of `/LearnAi_interactive` so it works on GitHub Pages project URLs out of the box.
 
 ## 📁 Project structure
 

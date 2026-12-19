@@ -9,7 +9,7 @@ import AxeBuilder from 'axe-core'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(root, 'out')
-const BASE = '/LearnAi_interactive-'
+const BASE = '/LearnAi_interactive'
 const PORT = 8182
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' }
