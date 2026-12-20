@@ -2,6 +2,46 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "mpl-01-what-is-matplotlib": {
+  "g": "学完本课，你将知道 Matplotlib 是什么、『库』意味着什么，并用几行代码画出你的第一张图。",
+  "t": "初识 Matplotlib"
+ },
+ "mpl-02-line-chart": {
+  "g": "你把一周的气温变成折线图，并深入理解横轴与纵轴各自的角色。",
+  "t": "简单折线图"
+ },
+ "mpl-03-labels-legend": {
+  "g": "你把一张光秃秃的图变成完整可读的图：标题、轴标签、图例和网格一个不少。",
+  "t": "标题、轴标签、图例与网格"
+ },
+ "mpl-04-bar-chart": {
+  "g": "你用柱状图比较各月份销量这类相互独立的数据，并理解柱子什么时候胜过折线。",
+  "t": "柱状图"
+ },
+ "mpl-05-scatter": {
+  "g": "你用散点图找出两个量之间的关系，比如学习时长和成绩。",
+  "t": "散点图"
+ },
+ "mpl-06-histogram": {
+  "g": "你理解直方图与柱状图的区别，并画出班级成绩的分布。",
+  "t": "直方图"
+ },
+ "mpl-07-pie-chart": {
+  "g": "你用饼图展示整体中每一部分的占比，比如把一天的 24 小时分开。",
+  "t": "饼图"
+ },
+ "mpl-08-subplots": {
+  "g": "你用 subplots 在同一页排布多张图，并通过 ax 分别指挥每一个格子。",
+  "t": "用 subplots 画多张图"
+ },
+ "mpl-09-styles-colormap": {
+  "g": "你用样式和颜色让图表显得专业，并了解色图如何把数字翻译成颜色。",
+  "t": "样式、颜色与色图"
+ },
+ "mpl-10-project-dashboard": {
+  "g": "你把本课程所学汇成一个真实项目：单页容纳四张图的仪表盘。",
+  "t": "项目：用 subplots 做 2x2 仪表盘"
+ },
  "numpy-01-what-is-numpy": {
   "g": "理解 NumPy 是什么，以及为什么它的数组处理数字比 Python 列表快得多。",
   "t": "NumPy 是什么？"

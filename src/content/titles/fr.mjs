@@ -2,6 +2,46 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "mpl-01-what-is-matplotlib": {
+  "g": "À la fin de cette leçon, tu sais ce qu'est Matplotlib et ce que signifie une librairie, et tu dessines ton premier graphique en quelques lignes de code.",
+  "t": "Découvrir Matplotlib"
+ },
+ "mpl-02-line-chart": {
+  "g": "Tu transformes une semaine de températures en courbe et comprends en profondeur le rôle des axes horizontal et vertical.",
+  "t": "Le simple graphique en courbe"
+ },
+ "mpl-03-labels-legend": {
+  "g": "Tu transformes un graphique nu en un graphique complet et lisible : titre, étiquettes d'axes, légende et grille.",
+  "t": "Titre, étiquettes, légende et grille"
+ },
+ "mpl-04-bar-chart": {
+  "g": "Tu dessines des diagrammes en barres pour comparer des choses distinctes comme les ventes mensuelles et tu comprends où les barres battent les courbes.",
+  "t": "Le diagramme en barres"
+ },
+ "mpl-05-scatter": {
+  "g": "Tu utilises un nuage de points pour trouver la relation entre deux quantités, comme les heures d'étude et les notes.",
+  "t": "Le nuage de points"
+ },
+ "mpl-06-histogram": {
+  "g": "Tu comprends ce qui distingue un histogramme d'un diagramme en barres et tu dessines la distribution des notes de la classe.",
+  "t": "L'histogramme"
+ },
+ "mpl-07-pie-chart": {
+  "g": "Tu montres la part de chaque morceau du tout avec un camembert, comme répartir les 24 heures d'une journée.",
+  "t": "Le diagramme circulaire"
+ },
+ "mpl-08-subplots": {
+  "g": "Tu arranges plusieurs graphiques sur une page avec subplots et tu commandes chaque cellule séparément via ax.",
+  "t": "Plusieurs graphiques avec subplots"
+ },
+ "mpl-09-styles-colormap": {
+  "g": "Tu rends tes graphiques professionnels avec des styles et des couleurs, et tu apprends comment une colormap traduit des nombres en couleurs.",
+  "t": "Styles, couleurs et colormaps"
+ },
+ "mpl-10-project-dashboard": {
+  "g": "Tu réunis tout le cours dans un vrai projet : un tableau de bord avec quatre graphiques sur une seule page.",
+  "t": "Projet : un tableau de bord 2x2 avec subplots"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Comprends ce qu'est NumPy et pourquoi ses tableaux gèrent les nombres bien plus vite que les listes Python.",
   "t": "Qu'est-ce que NumPy ?"

@@ -2,6 +2,46 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "mpl-01-what-is-matplotlib": {
+  "g": "Ao final desta lição você sabe o que é o Matplotlib e o que significa uma biblioteca, e desenha o seu primeiro gráfico com poucas linhas de código.",
+  "t": "Conhecendo o Matplotlib"
+ },
+ "mpl-02-line-chart": {
+  "g": "Você transforma uma semana de temperaturas em um gráfico de linha e entende em profundidade o papel dos eixos horizontal e vertical.",
+  "t": "O simples gráfico de linha"
+ },
+ "mpl-03-labels-legend": {
+  "g": "Você transforma um gráfico nu em um gráfico completo e legível: título, rótulos dos eixos, legenda e grade.",
+  "t": "Título, rótulos, legenda e grade"
+ },
+ "mpl-04-bar-chart": {
+  "g": "Você desenha gráficos de barras para comparar coisas separadas como vendas mensais e entende onde as barras vencem as linhas.",
+  "t": "O gráfico de barras"
+ },
+ "mpl-05-scatter": {
+  "g": "Você usa um gráfico de dispersão para achar a relação entre duas quantidades, como horas de estudo e notas.",
+  "t": "O gráfico de dispersão"
+ },
+ "mpl-06-histogram": {
+  "g": "Você entende como um histograma difere de um gráfico de barras e desenha a distribuição das notas da turma.",
+  "t": "O histograma"
+ },
+ "mpl-07-pie-chart": {
+  "g": "Você mostra a fatia de cada parte do todo com um gráfico de pizza, como dividir as 24 horas de um dia.",
+  "t": "O gráfico de pizza"
+ },
+ "mpl-08-subplots": {
+  "g": "Você organiza vários gráficos em uma página com subplots e comanda cada célula separadamente pelo ax.",
+  "t": "Vários gráficos com subplots"
+ },
+ "mpl-09-styles-colormap": {
+  "g": "Você deixa seus gráficos com cara de profissional com estilos e cores e aprende como um colormap traduz números em cores.",
+  "t": "Estilos, cores e colormaps"
+ },
+ "mpl-10-project-dashboard": {
+  "g": "Você reúne tudo do curso em um projeto real: um painel com quatro gráficos em uma única página.",
+  "t": "Projeto: um painel 2x2 com subplots"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Entenda o que é o NumPy e por que seus arrays lidam com números muito mais rápido que as listas do Python.",
   "t": "O que é NumPy?"

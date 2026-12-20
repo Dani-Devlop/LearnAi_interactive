@@ -2,6 +2,46 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "mpl-01-what-is-matplotlib": {
+  "g": "Am Ende dieser Lektion weißt du, was Matplotlib ist und was eine Bibliothek bedeutet, und zeichnest mit wenigen Codezeilen dein erstes Diagramm.",
+  "t": "Matplotlib kennenlernen"
+ },
+ "mpl-02-line-chart": {
+  "g": "Du machst aus einer Woche Temperaturen ein Liniendiagramm und verstehst tief, welche Rolle die horizontale und die vertikale Achse spielen.",
+  "t": "Das einfache Liniendiagramm"
+ },
+ "mpl-03-labels-legend": {
+  "g": "Du machst aus einem nackten Diagramm ein vollständiges, lesbares: Titel, Achsenbeschriftungen, Legende und Gitter.",
+  "t": "Titel, Beschriftungen, Legende und Gitter"
+ },
+ "mpl-04-bar-chart": {
+  "g": "Du zeichnest Balkendiagramme, um getrennte Dinge wie Monatsumsätze zu vergleichen, und verstehst, wo Balken Linien schlagen.",
+  "t": "Das Balkendiagramm"
+ },
+ "mpl-05-scatter": {
+  "g": "Du nutzt ein Streudiagramm, um die Beziehung zweier Größen zu finden, etwa Lernstunden und Noten.",
+  "t": "Das Streudiagramm"
+ },
+ "mpl-06-histogram": {
+  "g": "Du verstehst, wie sich ein Histogramm vom Balkendiagramm unterscheidet, und zeichnest die Verteilung der Klassennoten.",
+  "t": "Das Histogramm"
+ },
+ "mpl-07-pie-chart": {
+  "g": "Du zeigst mit einem Kreisdiagramm den Anteil jedes Teils am Ganzen, etwa die Aufteilung der 24 Stunden eines Tages.",
+  "t": "Das Kreisdiagramm"
+ },
+ "mpl-08-subplots": {
+  "g": "Du ordnest mit subplots mehrere Diagramme auf einer Seite an und befehligst jede Zelle einzeln über ax.",
+  "t": "Mehrere Diagramme mit subplots"
+ },
+ "mpl-09-styles-colormap": {
+  "g": "Du machst deine Diagramme mit Stilen und Farben professionell und lernst, wie eine Colormap Zahlen in Farben übersetzt.",
+  "t": "Stile, Farben und Colormaps"
+ },
+ "mpl-10-project-dashboard": {
+  "g": "Du bündelst alles aus diesem Kurs in einem echten Projekt: ein Dashboard mit vier Diagrammen auf einer Seite.",
+  "t": "Projekt: ein 2x2-Dashboard mit subplots"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Verstehe, was NumPy ist und warum seine Arrays Zahlen viel schneller verarbeiten als Python-Listen.",
   "t": "Was ist NumPy?"

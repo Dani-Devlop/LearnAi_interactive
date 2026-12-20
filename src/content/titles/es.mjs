@@ -2,6 +2,46 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "mpl-01-what-is-matplotlib": {
+  "g": "Al final de esta lección sabes qué es Matplotlib y qué significa una librería, y dibujas tu primer gráfico con unas pocas líneas de código.",
+  "t": "Conociendo Matplotlib"
+ },
+ "mpl-02-line-chart": {
+  "g": "Conviertes una semana de temperaturas en un gráfico de líneas y entiendes a fondo el papel de los ejes horizontal y vertical.",
+  "t": "El gráfico de líneas simple"
+ },
+ "mpl-03-labels-legend": {
+  "g": "Conviertes un gráfico desnudo en uno completo y legible: título, etiquetas de eje, leyenda y cuadrícula.",
+  "t": "Título, etiquetas, leyenda y cuadrícula"
+ },
+ "mpl-04-bar-chart": {
+  "g": "Dibujas gráficos de barras para comparar cosas separadas como las ventas mensuales y entiendes dónde las barras ganan a las líneas.",
+  "t": "El gráfico de barras"
+ },
+ "mpl-05-scatter": {
+  "g": "Usas un diagrama de dispersión para encontrar la relación entre dos cantidades, como horas de estudio y notas.",
+  "t": "El diagrama de dispersión"
+ },
+ "mpl-06-histogram": {
+  "g": "Entiendes en qué se diferencia un histograma de un gráfico de barras y dibujas la distribución de las notas de la clase.",
+  "t": "El histograma"
+ },
+ "mpl-07-pie-chart": {
+  "g": "Muestras la parte de cada porción del todo con un gráfico de pastel, como repartir las 24 horas de un día.",
+  "t": "El gráfico de pastel"
+ },
+ "mpl-08-subplots": {
+  "g": "Organizas varios gráficos en una página con subplots y diriges cada celda por separado a través de ax.",
+  "t": "Varios gráficos con subplots"
+ },
+ "mpl-09-styles-colormap": {
+  "g": "Haces que tus gráficos luzcan profesionales con estilos y colores y aprendes cómo un colormap traduce números en colores.",
+  "t": "Estilos, colores y colormaps"
+ },
+ "mpl-10-project-dashboard": {
+  "g": "Reunes todo lo del curso en un proyecto real: un panel con cuatro gráficos en una sola página.",
+  "t": "Proyecto: un panel 2x2 con subplots"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Entiende qué es NumPy y por qué sus arrays manejan números mucho más rápido que las listas de Python.",
   "t": "¿Qué es NumPy?"
