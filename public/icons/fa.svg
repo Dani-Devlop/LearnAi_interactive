@@ -1,59 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 427" role="img" aria-label="Historical flag of Iran (1907-1979): green-white-red tricolor with the Lion and Sun emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 427" role="img" aria-label="Lion and Sun flag of Iran: green-white-red tricolor with a golden lion holding a sword and a golden sun">
   <!-- tricolor: green / white / red, horizontal -->
   <rect width="640" height="427" fill="#ffffff"/>
   <rect width="640" height="142.33" fill="#239f40"/>
   <rect y="284.67" width="640" height="142.33" fill="#da0000"/>
+
   <g transform="translate(320,216)">
-    <!-- ===== sun with rays and face (gold), behind the lion ===== -->
-    <g transform="translate(6,-32)">
-      <g fill="#ffb700" stroke="#e09a00" stroke-width="0.8">
-        <path d="M0,-40 L6,-23 L-6,-23 Z"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(30)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(60)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(90)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(120)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(150)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(180)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(210)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(240)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(270)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(300)"/>
-        <path d="M0,-40 L6,-23 L-6,-23 Z" transform="rotate(330)"/>
+    <!-- ============ golden sun above the lion's back ============ -->
+    <g transform="translate(30,-106)">
+      <g fill="#f2b00a" stroke="#c98a00" stroke-width="1">
+        <path d="M0,-47 L7,-26 L-7,-26 Z"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(30)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(60)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(90)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(120)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(150)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(180)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(210)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(240)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(270)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(300)"/>
+        <path d="M0,-47 L7,-26 L-7,-26 Z" transform="rotate(330)"/>
       </g>
-      <circle r="25" fill="#ffc93c" stroke="#e09a00" stroke-width="1.4"/>
-      <path d="M-12,-5 Q-8,-9 -4,-5" fill="none" stroke="#a85b00" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M4,-5 Q8,-9 12,-5" fill="none" stroke="#a85b00" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M-6,7 Q0,12 6,7" fill="none" stroke="#a85b00" stroke-width="1.8" stroke-linecap="round"/>
+      <circle r="26" fill="#ffd34d" stroke="#c98a00" stroke-width="1.6"/>
+      <!-- classic face: brows, closed eyes, nose, smile -->
+      <path d="M-13,-7 Q-9,-11 -5,-7" fill="none" stroke="#8a5c00" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M5,-7 Q9,-11 13,-7" fill="none" stroke="#8a5c00" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-9,-2 Q-5,-5 -1,-2" fill="none" stroke="#8a5c00" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M1,-2 Q5,-5 9,-2" fill="none" stroke="#8a5c00" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M-5,10 Q0,13 5,10" fill="none" stroke="#8a5c00" stroke-width="1.6" stroke-linecap="round"/>
     </g>
-    <!-- ===== lion: standing profile facing the hoist, holding a scimitar ===== -->
-    <!-- tail: raised, curled -->
-    <path d="M44,26 Q56,18 54,4 Q53,-4 46,-4" fill="none" stroke="#da0000" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="45" cy="-6" r="4.5" fill="#da0000"/>
-    <!-- body -->
-    <path d="M-24,16 Q-14,2 4,0 Q22,-2 36,4 Q46,9 46,20 Q46,30 36,32 L-14,32 Q-26,30 -24,16 Z" fill="#da0000"/>
-    <!-- hind legs -->
-    <path d="M30,30 L31,48 L37,48 L38,31 Z" fill="#da0000"/>
-    <path d="M40,28 L43,48 L49,48 L48,27 Z" fill="#da0000"/>
-    <!-- front legs -->
-    <path d="M-16,30 L-19,48 L-13,48 L-9,31 Z" fill="#da0000"/>
-    <path d="M-6,31 L-9,48 L-3,48 L0,31 Z" fill="#da0000"/>
-    <!-- front paw raised toward the sword -->
-    <path d="M-14,20 Q-22,22 -24,14 L-18,10 Q-14,12 -12,16 Z" fill="#da0000"/>
-    <!-- neck and head -->
-    <path d="M-18,8 Q-24,2 -26,-6 L-20,-2 L-22,-14 L-14,-6 L-14,-16 L-8,-8 L-4,-12 L-2,-4 Q4,-4 4,2 Q2,10 -6,14 Q-13,14 -18,8 Z" fill="#da0000"/>
-    <!-- mane: bold spiky arc around the head -->
-    <path d="M-4,-22 Q-12,-30 -22,-28 Q-32,-26 -34,-16 Q-36,-6 -32,0 Q-36,6 -34,14 Q-30,10 -26,6 Q-28,-4 -24,-10 Q-22,-18 -14,-20 Q-8,-22 -4,-22 Z" fill="#b30000"/>
-    <!-- ear -->
-    <circle cx="-8" cy="-18" r="3.2" fill="#b30000"/>
-    <!-- eye -->
-    <circle cx="-16" cy="-6" r="1.7" fill="#ffffff"/>
-    <!-- muzzle line -->
-    <path d="M-26,-2 Q-30,-2 -30,2" fill="none" stroke="#9e0000" stroke-width="1.6" stroke-linecap="round"/>
-    <!-- scimitar: gold, upright, in the raised forepaw -->
-    <g>
-      <line x1="-26" y1="12" x2="-26" y2="-34" stroke="#e09a00" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M-26,-34 Q-22,-44 -12,-44 Q-20,-40 -26,-32 Z" fill="#ffb700" stroke="#e09a00" stroke-width="1"/>
-      <line x1="-32" y1="8" x2="-20" y2="8" stroke="#e09a00" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- ============ golden lion, standing profile facing the hoist ============ -->
+    <!-- tail: long S-curve rising over the back, tuft at the tip -->
+    <path d="M78,-16 C102,-24 112,-42 106,-58 C102,-70 92,-77 82,-75" fill="none" stroke="#c98a00" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="80" cy="-77" r="8" fill="#e09e00" stroke="#a87300" stroke-width="1.2"/>
+
+    <!-- far legs (shadow gold) -->
+    <path d="M-34,16 L-38,64 L-22,64 L-17,18 Z" fill="#d18f00" stroke="#a87300" stroke-width="1"/>
+    <path d="M50,26 L68,52 L74,64 L88,64 L86,50 L66,20 Z" fill="#d18f00" stroke="#a87300" stroke-width="1"/>
+
+    <!-- torso: shoulder, saddle back, rounded haunch, tucked belly -->
+    <path d="M-24,-34 C6,-44 46,-40 66,-24 C82,-10 86,8 82,22 C74,40 56,46 40,48 C12,50 -12,44 -24,32 C-34,18 -36,-16 -24,-34 Z"
+          fill="#f2b00a" stroke="#a87300" stroke-width="1.4"/>
+    <!-- rear thigh shading -->
+    <path d="M44,14 C60,8 74,14 78,28 C80,40 74,50 62,52 C50,52 44,44 42,34 C41,26 41,20 44,14 Z" fill="#e9a306"/>
+
+    <!-- near legs -->
+    <path d="M-12,20 L-17,64 L-1,64 L2,22 Z" fill="#f2b00a" stroke="#a87300" stroke-width="1.1"/>
+    <path d="M40,28 L50,50 L58,64 L72,64 L68,48 L56,26 Z" fill="#f2b00a" stroke="#a87300" stroke-width="1.1"/>
+
+    <!-- mane: bold golden ring of spikes around the head -->
+    <g transform="translate(-40,-42)">
+      <g fill="#e09e00">
+        <path d="M0,-46 L9,-30 L-9,-30 Z"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(30)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(60)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(90)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(120)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(150)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(180)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(210)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(240)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(270)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(300)"/>
+        <path d="M0,-46 L9,-30 L-9,-30 Z" transform="rotate(330)"/>
+      </g>
+      <circle r="33" fill="#c98a00" stroke="#a87300" stroke-width="1.2"/>
     </g>
+
+    <!-- head -->
+    <g transform="translate(-40,-38)">
+      <ellipse cx="0" cy="0" rx="20" ry="18" fill="#f2b00a" stroke="#a87300" stroke-width="1.3"/>
+      <!-- ear -->
+      <circle cx="14" cy="-13" r="6" fill="#c98a00" stroke="#a87300" stroke-width="1"/>
+      <!-- muzzle: lighter golden band protruding to the hoist -->
+      <path d="M-14,-10 Q-28,-10 -28,-2 Q-28,6 -16,8 Q-10,9 -8,4 L-8,-8 Z" fill="#ffd34d" stroke="#a87300" stroke-width="1"/>
+      <circle cx="-25" cy="-2" r="2.1" fill="#5b3a00"/>
+      <path d="M-22,4 Q-18,7 -14,6" fill="none" stroke="#8a5c00" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- eye -->
+      <circle cx="-4" cy="-6" r="2.6" fill="#5b3a00"/>
+    </g>
+
+    <!-- raised forepaw + scimitar -->
+    <path d="M-20,-10 C-34,-18 -48,-16 -58,-8 C-50,0 -34,4 -20,4 Z" fill="#f2b00a" stroke="#a87300" stroke-width="1.2"/>
+    <!-- blade: light gold, slight left lean, tip toward the sun side -->
+    <path d="M-64,-10 L-88,-84 Q-90,-92 -82,-90 L-56,-12 Z" fill="#ffe993" stroke="#c98a00" stroke-width="1.3"/>
+    <line x1="-72" y1="-8" x2="-50" y2="-16" stroke="#a87300" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- paw gripping the hilt (drawn over the grip) -->
+    <circle cx="-60" cy="-6" r="7" fill="#f2b00a" stroke="#a87300" stroke-width="1.2"/>
+    <circle cx="-58" cy="4" r="4" fill="#e09e00" stroke="#a87300" stroke-width="1"/>
   </g>
 </svg>
