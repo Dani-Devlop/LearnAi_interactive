@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useI18n, usePageMeta, LOCALES, dirOf } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
+import { LocaleFlag } from './Misc'
 
 /**
  * v3 wizard (A-2): fixed step order
@@ -200,13 +201,13 @@ export default function Wizard() {
                   onKeyDown={(e) => onKeyDownNav(e, i, optionsForStep.length)}
                 >
                   {icon && (
-                    <span style={{ fontSize: 22 }} aria-hidden="true">
-                      {icon}
+                    <span className="locale-flag" aria-hidden="true">
+                      <LocaleFlag flag={icon} size={20} />
                     </span>
                   )}
                   <span style={{ flex: 1, textAlign: 'start' }}>{current.key === 'lang' ? label : t(label)}</span>
                   {current.key === 'lang' && (
-                    <span className={'chip ' + (dirFlag === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 11.5, padding: '2px 8px' }}>
+                    <span className={'chip locale-dirchip ' + (dirFlag === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 11.5, padding: '2px 8px', minWidth: 44, textAlign: 'center' }}>
                       {dirFlag.toUpperCase()}
                     </span>
                   )}

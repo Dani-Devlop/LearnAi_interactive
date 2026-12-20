@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { useI18n, usePageMeta, LOCALES } from '@/lib/i18n'
+import { LocaleFlag } from '@/components/Misc'
 import { useProgress } from '@/lib/progress'
 import { useToasts } from '@/components/Toasts'
 
@@ -76,7 +77,7 @@ export default function SettingsPage() {
         <div className="seg seg-wrap">
           {LOCALES.map((l) => (
             <button key={l.code} className={locale === l.code ? 'active' : ''} onClick={() => setLocale(l.code)} aria-pressed={locale === l.code}>
-              {l.flag} {l.native}
+              <LocaleFlag flag={l.flag} size={15} alt={l.native} /> {l.native}
             </button>
           ))}
         </div>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useI18n, LOCALES } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
+import { LocaleFlag } from './Misc'
 
 const TITLE_MAP = [
   ['/learn', 'nav.learn'],
@@ -35,8 +36,10 @@ function useOnline() {
 }
 
 /**
- * D: 10-locale switcher (native names, grouped RTL/LTR by order), plus the
- * A-1 wizard reopen button so onboarding can be re-run from the topbar.
+ * v5: 10-locale switcher (V-2 set). V-4: fully opaque panel, elevation shadow,
+ * fixed grid rows (flag | native name | RTL/LTR badge), max-height 60vh with
+ * internal scroll, closes on outside click + ESC, correct in both themes.
+ * V-3: fa row shows the Lion-and-Sun icon.
  */
 function LocaleSwitcher() {
   const { t, locale, setLocale } = useI18n()
@@ -71,11 +74,12 @@ function LocaleSwitcher() {
         aria-expanded={open}
         aria-label={t('common.language') + ': ' + cur.native}
         title={cur.native}
+        data-testid="locale-switcher"
       >
-        {cur.flag}
+        <LocaleFlag flag={cur.flag} size={18} alt={cur.native} />
       </button>
       {open && (
-        <div className="locale-menu" role="listbox" aria-label={t('common.language')}>
+        <div className="locale-menu" role="listbox" aria-label={t('common.language')} data-testid="locale-menu">
           {LOCALES.map((l) => (
             <button
               key={l.code}
@@ -83,14 +87,17 @@ function LocaleSwitcher() {
               aria-selected={l.code === locale}
               className={'locale-item' + (l.code === locale ? ' active' : '')}
               style={{ minHeight: 44, direction: l.dir }}
+              data-testid={'locale-option-' + l.code}
               onClick={() => {
                 setLocale(l.code)
                 setOpen(false)
               }}
             >
-              <span aria-hidden="true">{l.flag}</span>
-              <span style={{ flex: 1, textAlign: 'start' }}>{l.native}</span>
-              <span className={'chip ' + (l.dir === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 10.5, padding: '1px 7px' }}>
+              <span className="locale-flag" aria-hidden="true">
+                <LocaleFlag flag={l.flag} size={16} alt={l.native} />
+              </span>
+              <span className="locale-native">{l.native}</span>
+              <span className={'chip locale-dirchip ' + (l.dir === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 10.5, padding: '2px 7px', minWidth: 44, textAlign: 'center' }}>
                 {l.dir.toUpperCase()}
               </span>
             </button>

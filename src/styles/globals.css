@@ -141,8 +141,14 @@ html[data-theme='light'] .topbar { background: rgba(255, 255, 255, 0.65); }
 .seg.seg-wrap { display: flex; flex-wrap: wrap; }
 /* D: 10-locale menu in the topbar */
 .locale-switcher { position: relative; display: inline-flex; }
-.locale-menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 6px; display: flex; flex-direction: column; gap: 2px; min-width: 210px; z-index: 120; max-height: 60vh; overflow-y: auto; }
-.locale-item { display: flex; align-items: center; gap: 10px; border: none; background: none; color: var(--text); padding: 8px 12px; min-height: 44px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; width: 100%; }
+.locale-menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 50px rgba(2, 6, 23, 0.45); padding: 6px; display: flex; flex-direction: column; gap: 2px; min-width: 240px; z-index: 120; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+/* V-4: fixed grid rows — flag | native name | RTL/LTR badge, perfectly aligned */
+.locale-item { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; border: none; background: none; color: var(--text); padding: 8px 12px; min-height: 44px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; width: 100%; }
+.locale-flag { width: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; overflow: visible; }
+.locale-native { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.locale-dirchip { min-width: 46px; text-align: center; }
+.locale-flag-img { flex: none; }
+html[data-theme='light'] .locale-menu { box-shadow: 0 18px 50px rgba(15, 23, 42, 0.22); }
 .locale-item:hover { background: var(--surface-2); }
 .locale-item.active { background: rgba(99, 102, 241, 0.16); }
 .locale-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
