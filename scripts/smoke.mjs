@@ -468,7 +468,7 @@ async function main() {
     const manifestBase = swManifest.shell[0] ? swManifest.shell[0].split('/_next/')[0] : BASE
     const toPath = (u) => {
       try {
-        return new URL(u).pathname
+        return decodeURIComponent(new URL(u).pathname)
       } catch {
         return u
       }

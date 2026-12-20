@@ -308,7 +308,7 @@ export default function LessonClient({ lesson, neighbors }) {
   const { t, locale } = useI18n()
   usePageMeta('lesson.lessonOf', 'landing.heroSub')
   const { p, ready, actions } = useProgress()
-  useNativeTitles(locale)
+  const titlesVersion = useNativeTitles(locale)
 
   // v6 W-1: load the body chunk for this lesson (per library AND per body locale).
   // fa gets the fa chunk; every other locale gets the en chunk (W-2/W-3 coverage).
@@ -331,7 +331,7 @@ export default function LessonClient({ lesson, neighbors }) {
   // F-12 + v6 W-2: per-lesson title in the active locale (native when available)
   useEffect(() => {
     if (lesson && ready !== false) document.title = localizedTitle(lesson, locale) + ' — Learn AI Interactive'
-  }, [lesson, locale, ready])
+  }, [lesson, locale, ready, titlesVersion])
 
   const [doneState, setDoneState] = useState(false)
   const [wizardSkipped, setWizardSkipped] = useState(true)

@@ -1,56 +1,80 @@
-# RESUME.md — v5 state (updated 2026-12-20)
+# RESUME.md — v6 state (updated 2026-12-20)
 
 ## What is DONE (all pushed to main of Dani-Devlop/LearnAi_interactive)
 
-1. **Migration integrity (STEP 0)**: full 23-commit history from LearnAi_interactive-
-   present in this repo (ancestor of HEAD); basePath `/LearnAi_interactive` (no dash) in
-   next.config.mjs, manifest uses relative paths, zero dash-repo references in code;
-   Pages source = GitHub Actions, deploy workflow green. NOTE: the old repo
-   LearnAi_interactive- has since been DELETED from GitHub (404) — its Pages is
-   definitively off; nothing to restore, history lives here.
-2. **V-1**: default locale = English (DEFAULT_LOCALE 'en', no browser-language sniffing,
-   skip writes en, static html lang=en dir=ltr, manifest lang=en).
-3. **V-2**: exactly 10 locales — en, fa, zh, hi, es, fr, pt, ru, ja, de. RTL = fa ONLY.
-   ar/ckb/ur/tr removed from messages, content chunks, wizard, topbar, settings,
-   tests, README, fonts. zh/hi/pt/ja UI strings authored (303 keys each, parity-tested).
-   Content fields: full fa/en; all other locales resolve via the en fallback Proxy.
-4. **V-3**: fa is represented by the Lion-and-Sun flag of Iran (1907-1979) —
-   public/icons/fa.svg, rendered via LocaleFlag (Misc.jsx) in topbar button, language
-   menu rows, wizard step 1 and settings.
-5. **V-4**: language dropdown fully opaque (var(--bg2)), elevation shadow, fixed grid
-   rows (flag | native | RTL/LTR badge), max-height 60vh scroll, ESC + outside-click
-   close, correct in dark AND light.
-6. **V-5**: light-theme contrast overhaul — theme-aware editor chrome (--code-chrome),
-   darker light-theme --muted/--accent/--warning/--success/--danger, --grad-solid for
-   all white-on-gradient controls, lesson title var(--text). Automated
-   scripts/contrast-check.mjs (28 checks, both themes, >= 4.5:1) wired into CI.
-7. **V-6**: sample clicks actually load code now — root cause was CodeRunner never
-   syncing external initialCode changes; now syncs (samples, saved codes, #code= hash),
-   scrolls editor into view, toasts sample name, exposes window.__learnaiEditor.
-8. **V-7**: sample carousel cards fully wrap labels (no ellipsis), scroll-snap at 360px.
-9. **V-8**: editor height fits content: min 320px, max 60vh (playground fitContent).
-10. **PART A/B**: onboarding guard (onboarding.v5), language-first wizard, allowlist,
-    sidebar tree, /learn roadmap, gating, rich 404, install button (104px offset clears
-    the 91px bottom nav), check-links CI, active-state grouping — verified by smoke.
-11. **PART C**: 100 lessons (python 17, numpy 29, pandas 34, matplotlib 20), every
-    checklist topic covered (tests/curriculum.test.mjs), 22 animations.
-12. **PART E**: vitest 57 tests green (6 files); check-links zero dead; postbuild green;
-    smoke 14/14; axe 0 violations on home, /learn, lesson, playground in BOTH themes;
-    Lighthouse desktop preset: first and second run 100/100/100/100
-    (scripts/lh-run.mjs); contrast-check 28/28 both themes; CI order:
-    tests -> build -> contrast -> check-links -> postbuild -> deploy.
+### v6 — this release (W-1, W-2, W-3)
 
-## REMAINING (ordered, concrete next steps)
+1. **W-1 lazy content chunks (perf)**: lesson bodies split out of the static bundle into
+   dynamic chunks **per library AND per locale** — `src/content/meta/<lib>.mjs` (shell) +
+   `src/content/bodies/<lib>-{en,fa}.mjs` (8 lazy chunks, split by
+   `scripts/split-content.mjs`, round-trip verified 100% identical against the source
+   lessons). Body locale rule: fa users get `<lib>-fa`, every other locale gets
+   `<lib>-en`. `loadLessonBody()` (src/lib/content.js) fetches exactly one body chunk per
+   lesson view; LessonClient shows a skeleton until it arrives. Native title chunks
+   (`src/content/titles/<loc>.mjs`, 8) are lazy too.
+   Service Worker (public/sw.js, cache `learnai-v6-<buildId>`) precaches: app shell
+   (routes + shell chunks from generated `out/sw-manifest.json`), the ACTIVE locale's
+   chunks (default en at install, runtime locale via postMessage from AppChrome) and
+   Pyodide; every other locale is fetched on demand and cached after first use by the
+   runtime handler.
+   **Honest first-load JS, measured with scripts/measure-firstload.mjs (fresh Playwright
+   context, all JS responses, raw / re-gzipped):**
+   | Route | before (v5) | after (v6) | delta |
+   |---|---|---|---|
+   | home `/` | 1183.0 KB raw / 352.3 KB gz | **705.1 KB raw / 218.8 KB gz** | −40.4% raw / −37.9% gz |
+   | lesson page | 1222.5 KB raw / 372.2 KB gz | **787.5 KB raw / 254.7 KB gz** | −35.6% raw / −31.6% gz |
+2. **W-2 native short fields**: every one of the **100 lessons** now has a hand-authored
+   (P-2, no external LLM) **title + goal in zh, hi, es, fr, pt, ru, ja, de**
+   (100 × 8 × 2 = **1600 strings**), authored in 10 commits of 10 lessons each
+   (batches of 5–10 per commit). fa and en were already full. These native strings
+   render in: sidebar lesson tree, /learn roadmap cards (next-lesson title),
+   /learn/<lib> rows, lesson header h1, breadcrumbs (new on lesson pages),
+   prev/next buttons, jump list, dashboard, projects, 404 suggestions and the
+   per-page `document.title` (late chunk arrival re-runs the title effect).
+   Bodies, explanations, exercises and quizzes remain English in these 8 locales;
+   fa/en stay fully translated.
+3. **W-3 coverage transparency**: lesson header shows a translated
+   `🌐 Body: English` chip (`data-testid=coverage-chip`, key `lesson.bodyEnglishChip`)
+   in exactly the 8 fallback locales (fa/en never show it). Language menu rows
+   (Topbar locale menu) and Wizard language rows show a per-locale coverage label —
+   `lang.covFull` for fa/en, `lang.covUiTitles` for the other 8 (translated in all
+   10 UI locales). README gained the language-coverage table
+   (UI strings / titles+goals / body per locale). RESUME.md updated (this file) —
+   completed items removed, REMAINING is empty.
+4. **Quality bar (all green locally + CI)**:
+   - build export OK; check-links zero dead (116 html files, 61 links);
+   - vitest **66/66 in 7 files**, including i18n parity (UI keys, 10 locales) and the
+     new `tests/lesson-fields.test.mjs` asserting every lesson has non-empty
+     title+goal in all 10 locales (plus no-verbatim-en guard for zh/hi/ru/ja and
+     length guards);
+   - smoke **16/16** (scripts/smoke.mjs): the previous 14 assertions still pass PLUS
+     (15) zh sidebar titles 17/17 CJK + coverage chip `正文为英文` + zh doc title,
+     (16) fresh zh home visit downloads only shell+zh chunks — 0 foreign, 0 unknown,
+     **0 body chunks**, zh title chunk loaded (classified via out/sw-manifest.json);
+   - axe **0 violations in BOTH themes** on home, /learn, one lesson, /playground;
+   - Lighthouse desktop preset: first **100/100/100/100**, returning-visit
+     **100/100/100/100** (bar was ≥ 85/90/90/90);
+   - `scripts/curl-routes.mjs`: **15/15** standard routes HTTP 200;
+   - contrast-check 28/28 both themes (V-5 preserved).
+5. **Live verification** (scripts/live-verify-v6.mjs against the deployed Pages site):
+   4/4 — fresh visit → English wizard with 10 locales; zh sidebar titles native
+   (17/17 CJK, e.g. 「像计算机一样思考」); lesson page shows `🌐 正文为英文` chip and zh
+   `<title>`; fresh zh visit fetches only shell+zh chunks (foreign=0, body=0,
+   zhTitleLoaded=true).
 
-1. **Per-locale/per-library lazy content chunks** (perf): pages bundle all lesson
-   bodies (~1.4 MB). Plan: slim src/lib/lesson-index.js for Sidebar/progress/learn
-   pages; dynamic-import lessons-*.mjs only in LessonClient.
-2. **Deep lesson-field translations**: content fields are authored fa/en only; zh/hi/
-   pt/ja/es/fr/de/ru fall back to en via the Proxy (UI fully translated, parity-tested).
-   To go further, translate lesson fields locale by locale (fallback + tests accept).
-3. **Content chunks for the 8 non-fa/en locales** are NOT separate files — the
-   spec's per-locale chunking is approximated by the fallback Proxy; splitting is
-   part of item 1.
+### Carried from v5 (all preserved, no regressions)
+
+- V-1 default locale English (no browser sniffing); V-2 exactly 10 locales, RTL = fa only;
+  V-3 fa = Lion-and-Sun icon (public/icons/fa.svg); V-4 opaque locale menu both themes;
+  V-5 light-theme contrast 28/28; V-6 samples click-load code; V-7 carousel labels wrap;
+  V-8 editor 320px..60vh; onboarding guard (onboarding.v5), allowlist, install button
+  offset, 404 rich view, gating rules, 100 lessons (17 py / 29 np / 34 pd / 20 mpl),
+  22 animations, check-links CI, deploy workflow: tests → build → contrast →
+  check-links → postbuild → Pages.
+
+## REMAINING
+
+(none — v6 scope W-1/W-2/W-3 complete, quality bar green, live-verified)
 
 ## Exact next commands
 
@@ -60,5 +84,6 @@ cd LearnAi_interactive && npm ci
 npx playwright install chromium
 npm test && npm run build && npm run check-links && npm run test:postbuild
 npm run contrast && npm run smoke && node scripts/axe-scan.mjs && node scripts/lh-run.mjs
-# deploy happens automatically on push to main (tests -> build -> contrast -> check-links -> Pages)
+node scripts/curl-routes.mjs && node scripts/live-verify-v6.mjs
+# deploy happens automatically on push to main
 ```
