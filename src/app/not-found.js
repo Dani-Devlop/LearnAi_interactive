@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useI18n } from '@/lib/i18n'
-import { byOrder } from '@/lib/content'
+import { byOrder, localizedTitle } from '@/lib/lesson-index'
+import { useNativeTitles } from '@/lib/useTitles'
 
 /**
  * BUG-6: the 404 keeps brand chrome (header + bottom nav come from AppChrome)
@@ -10,6 +11,7 @@ import { byOrder } from '@/lib/content'
  */
 export default function NotFound() {
   const { t, locale } = useI18n()
+  useNativeTitles(locale)
   const suggested = [
     byOrder('numpy', 'beginner')[0],
     byOrder('pandas', 'beginner')[0],
@@ -47,7 +49,7 @@ export default function NotFound() {
               <Link key={l.id} className="lesson-row" href={'/lesson/' + l.id}>
                 <span className="num">⭕</span>
                 <span className="t">
-                  <b>{l.title[locale]}</b>
+                  <b>{localizedTitle(l, locale)}</b>
                   <span>⏱️ {l.minutes} {t('common.minutes')}</span>
                 </span>
               </Link>

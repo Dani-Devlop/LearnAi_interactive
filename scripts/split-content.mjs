@@ -1,0 +1,147 @@
+#!/usr/bin/env node
+/**
+ * v6 W-1: split lesson source files into lazy-loadable chunks.
+ *
+ * Reads   src/content/lessons-<lib>.mjs   (meta + fa/en bodies in one file)
+ * Writes  src/content/meta/<lib>.mjs        — metadata only (id, library, level, order,
+ *                                            minutes, tags, points, animation, docs,
+ *                                            title{fa,en}, goal{fa,en})
+ *         src/content/bodies/<lib>-en.mjs  — English body chunk (sections, exercise,
+ *                                            quiz, errors as plain strings)
+ *         src/content/bodies/<lib>-fa.mjs  — Persian body chunk (same shape, fa strings)
+ *
+ * SAFETY: after writing, the script recombines meta+en+fa and deep-compares the
+ * result against the original array (JSON.stringify). Any mismatch = hard fail,
+ * so the split can never silently lose or reorder content.
+ *
+ * Idempotent: re-running produces identical files (deterministic output).
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.join(here, '..')
+const CONTENT = path.join(root, 'src', 'content')
+const LIBS = ['python', 'numpy', 'pandas', 'matplotlib']
+const BODIES = ['en', 'fa']
+
+const META_KEYS = ['id', 'library', 'level', 'order', 'minutes', 'tags', 'points', 'animation', 'docs', 'title', 'goal']
+const BODY_KEYS = ['sections', 'exercise', 'quiz', 'errors']
+
+function readLessons(lib) {
+  const file = path.join(CONTENT, `lessons-${lib}.mjs`)
+  const src = readFileSync(file, 'utf8')
+  const json = src.replace(/^export const LESSONS = /, '').replace(/;\s*$/, '')
+  return JSON.parse(json)
+}
+
+function sectionOf(s, loc) {
+  if (s.t === 'code') return { t: 'code', code: s.code, out: s.out }
+  return { t: s.t, x: s.x[loc] }
+}
+
+function bodyOf(l, loc) {
+  return {
+    id: l.id,
+    sections: l.sections.map((s) => sectionOf(s, loc)),
+    exercise: {
+      prompt: l.exercise.prompt[loc],
+      starter: l.exercise.starter,
+      solution: l.exercise.solution,
+      expected: l.exercise.expected,
+      hint: l.exercise.hint[loc]
+    },
+    quiz: l.quiz.map((q) => ({ q: q.q[loc], options: q.options.map((o) => o[loc]), answer: q.answer })),
+    errors: l.errors.map((e) => ({ bad: e.bad, why: e.why[loc] }))
+  }
+}
+
+function metaOf(l) {
+  const meta = {}
+  for (const k of META_KEYS) if (l[k] !== undefined) meta[k] = l[k]
+  return meta
+}
+
+function banner(lines) {
+  return lines.map((l) => '// ' + l).join('\n') + '\n'
+}
+
+function emit(file, commentLines, varName, data) {
+  const json = JSON.stringify(data, null, 1)
+  writeFileSync(file, banner(commentLines) + `export const ${varName} = ` + json + '\n')
+}
+
+let totalLessons = 0
+const indexRows = []
+
+mkdirSync(path.join(CONTENT, 'meta'), { recursive: true })
+mkdirSync(path.join(CONTENT, 'bodies'), { recursive: true })
+
+for (const lib of LIBS) {
+  const lessons = readLessons(lib)
+  totalLessons += lessons.length
+  const metaArr = lessons.map(metaOf)
+  const bodyArrs = Object.fromEntries(BODIES.map((loc) => [loc, lessons.map((l) => bodyOf(l, loc))]))
+
+  // ---- verification: recombine and deep-compare with the original ----
+  // (key order is normalized so only CONTENT differences fail)
+  const stable = (v) =>
+    Array.isArray(v)
+      ? v.map(stable)
+      : v && typeof v === 'object'
+        ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])]))
+        : v
+
+  for (const l of lessons) {
+    const meta = metaOf(l)
+    const enB = bodyArrs.en.find((x) => x.id === l.id)
+    const faB = bodyArrs.fa.find((x) => x.id === l.id)
+    if (!enB || !faB) throw new Error(`missing en/fa body for ${l.id}`)
+    const rebuiltFull = {
+      ...meta,
+      sections: l.sections.map((s, i) => {
+        if (s.t === 'code') return { t: 'code', code: enB.sections[i].code, out: enB.sections[i].out }
+        return { t: s.t, x: { en: enB.sections[i].x, fa: faB.sections[i].x } }
+      }),
+      exercise: {
+        prompt: { en: enB.exercise.prompt, fa: faB.exercise.prompt },
+        starter: enB.exercise.starter,
+        solution: enB.exercise.solution,
+        expected: enB.exercise.expected,
+        hint: { en: enB.exercise.hint, fa: faB.exercise.hint }
+      },
+      quiz: l.quiz.map((q, qi) => ({
+        q: { en: enB.quiz[qi].q, fa: faB.quiz[qi].q },
+        options: q.options.map((_, oi) => ({ en: enB.quiz[qi].options[oi], fa: faB.quiz[qi].options[oi] })),
+        answer: enB.quiz[qi].answer
+      })),
+      errors: l.errors.map((e, ei) => ({ bad: enB.errors[ei].bad, why: { en: enB.errors[ei].why, fa: faB.errors[ei].why } }))
+    }
+    const a = JSON.stringify(stable(l))
+    const b = JSON.stringify(stable(rebuiltFull))
+    if (a !== b) {
+      throw new Error(`ROUND-TRIP MISMATCH for ${l.id}`)
+    }
+  }
+
+  emit(path.join(CONTENT, 'meta', `${lib}.mjs`), [
+    `GENERATED by scripts/split-content.mjs (v6 W-1) - do not edit by hand.`,
+    `Lesson metadata only (no bodies). Source of truth: src/content/lessons-${lib}.mjs.`,
+    `Bodies (sections/exercise/quiz/errors) live in ../bodies/${lib}-<locale>.mjs.`
+  ], 'LESSON_META', metaArr)
+
+  for (const loc of BODIES) {
+    emit(path.join(CONTENT, 'bodies', `${lib}-${loc}.mjs`), [
+      `GENERATED by scripts/split-content.mjs (v6 W-1) - do not edit by hand.`,
+      `${loc.toUpperCase()} body chunk for the ${lib} library (lazy-loaded per locale).`,
+      `Body locale rule: fa users get ${lib}-fa, every other locale gets ${lib}-en.`,
+      `Source of truth: src/content/lessons-${lib}.mjs.`
+    ], 'LESSON_BODIES', bodyArrs[loc])
+  }
+
+  indexRows.push(`${lib}: ${lessons.length} lessons -> meta + ${BODIES.map((l) => l + ' bodies').join(' + ')}`)
+  console.log(indexRows[indexRows.length - 1])
+}
+
+console.log('OK: ' + totalLessons + ' lessons split, round-trip verified 100% identical.')

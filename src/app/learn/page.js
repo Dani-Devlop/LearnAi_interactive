@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
-import { LESSONS, LIBRARIES, byOrder, lockState } from '@/lib/content'
+import { LESSONS, LIBRARIES, byOrder, lockState, localizedTitle } from '@/lib/lesson-index'
+import { useNativeTitles } from '@/lib/useTitles'
 
 /**
  * BUG-1 / F-2: /learn roadmap ("مسیر یادگیری") overview page.
@@ -12,6 +13,7 @@ import { LESSONS, LIBRARIES, byOrder, lockState } from '@/lib/content'
  */
 export default function LearnRoadmap() {
   const { t, locale } = useI18n()
+  useNativeTitles(locale)
   usePageMeta('learn.title', 'learn.roadmapSub')
   const { p, ready, level } = useProgress()
 
@@ -158,8 +160,14 @@ export default function LearnRoadmap() {
                     🏆 {t('learn.doneLib')}
                   </Link>
                 ) : next ? (
-                  <Link className="btn btn-primary" href={'/lesson/' + next.id}>
-                    {t('learn.continueLearning')} →
+                  <Link className="btn btn-primary" href={'/lesson/' + next.id} style={{ maxWidth: '100%' }}>
+                    <span>{t('learn.continueLearning')} →</span>
+                    <span
+                      data-testid="roadmap-next-title"
+                      style={{ display: 'block', fontSize: 12, opacity: 0.85, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+                    >
+                      {localizedTitle(next, locale)}
+                    </span>
                   </Link>
                 ) : (
                   <Link className="btn" href={'/learn/' + lib.slug}>

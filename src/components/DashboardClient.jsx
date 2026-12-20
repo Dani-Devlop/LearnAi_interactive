@@ -4,7 +4,8 @@
 import Link from 'next/link'
 import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
-import { LESSONS, LIBRARIES, byOrder, lockState } from '@/lib/content'
+import { LESSONS, LIBRARIES, byOrder, lockState, localizedTitle } from '@/lib/lesson-index'
+import { useNativeTitles } from '@/lib/useTitles'
 import { BADGES } from '@/lib/gamification'
 
 // v5 (V-2): Intl date locales for the active locale set
@@ -169,7 +170,7 @@ export default function DashboardClient() {
             {LIBRARIES.find((l) => l.id === nextLesson.library)?.icon}
           </span>
           <div style={{ flex: 1, minWidth: 180 }}>
-            <b>{nextLesson.title[locale]}</b>
+            <b>{localizedTitle(nextLesson, locale)}</b>
             <div className="muted" style={{ fontSize: 13 }}>
               {nextLesson.library} · {nextLesson.level === 'advanced' ? t('nav.advanced') : t('nav.beginner')} · ⏱️ {nextLesson.minutes} {t('common.minutes')}
             </div>

@@ -1,7 +1,45 @@
 import { describe, it, expect } from 'vitest'
-import { LESSONS, LESSON_MAP, byOrder, lockState, TOTAL_LESSONS, LIBRARIES, GLOSSARY, CHALLENGES, SAMPLES, PROJECT_LESSONS } from '../src/lib/content.js'
+import {
+  LESSONS,
+  LESSON_MAP,
+  byOrder,
+  lockState,
+  TOTAL_LESSONS,
+  LIBRARIES,
+  GLOSSARY,
+  CHALLENGES,
+  SAMPLES,
+  PROJECT_LESSONS,
+  bodyLocaleOf
+} from '../src/lib/content.js'
+import { localizedTitle, localizedGoal, __setTitleOverrides } from '../src/lib/lesson-index.js'
+import { LESSON_BODIES as PY_EN } from '../src/content/bodies/python-en.mjs'
+import { LESSON_BODIES as PY_FA } from '../src/content/bodies/python-fa.mjs'
+import { LESSON_BODIES as NP_EN } from '../src/content/bodies/numpy-en.mjs'
+import { LESSON_BODIES as NP_FA } from '../src/content/bodies/numpy-fa.mjs'
+import { LESSON_BODIES as PD_EN } from '../src/content/bodies/pandas-en.mjs'
+import { LESSON_BODIES as PD_FA } from '../src/content/bodies/pandas-fa.mjs'
+import { LESSON_BODIES as MP_EN } from '../src/content/bodies/matplotlib-en.mjs'
+import { LESSON_BODIES as MP_FA } from '../src/content/bodies/matplotlib-fa.mjs'
 
-const LANGS = ['fa', 'en']
+/**
+ * v6 W-1 data model:
+ * - LESSONS        = meta only (id/library/level/order/minutes/tags/points/animation/
+ *                    docs + title{fa,en} + goal{fa,en})
+ * - bodies         = per-library AND per-locale chunks (en + fa), locale-resolved strings
+ * - MERGED / FA    = meta + en body / meta + fa body (what loadLessonBody returns)
+ */
+const EN_BODIES = [PY_EN, NP_EN, PD_EN, MP_EN].flat()
+const FA_BODIES = [PY_FA, NP_FA, PD_FA, MP_FA].flat()
+
+const BODY = new Map()
+for (const b of EN_BODIES) BODY.set(b.id, { en: b })
+for (const b of FA_BODIES) BODY.get(b.id).fa = b
+
+const MERGED = LESSONS.map((l) => ({ ...l, ...BODY.get(l.id).en }))
+const MERGED_FA = LESSONS.map((l) => ({ ...l, ...BODY.get(l.id).fa }))
+const MERGED_MAP = Object.fromEntries(MERGED.map((l) => [l.id, l]))
+
 const ALL_LOCALES = ['en', 'fa', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de']
 const VALID_ANIMS = new Set([
   'array-create', 'reshape', 'broadcasting', 'broadcast-grid', 'indexing', 'slicing', 'axis', 'where-mask', 'concat-stack',
@@ -9,9 +47,7 @@ const VALID_ANIMS = new Set([
   'line-chart', 'bar-chart', 'scatter-chart', 'histogram-chart', 'gridspec', 'colormap'
 ])
 
-describe('content integrity', () => {
-  // v3: counts grow with the curriculum — assert structure invariants and a
-  // floor (the original 52) instead of exact totals.
+describe('content integrity (v6 W-1 model)', () => {
   it('has >= 52 lessons across 4 libraries and every library has 2 sections', () => {
     expect(TOTAL_LESSONS).toBeGreaterThanOrEqual(52)
     for (const lib of ['python', 'numpy', 'pandas', 'matplotlib']) {
@@ -19,9 +55,7 @@ describe('content integrity', () => {
       if (lib !== 'python') expect(byOrder(lib, 'advanced').length).toBeGreaterThanOrEqual(2)
       for (const l of byOrder(lib, 'beginner')) expect(l.library).toBe(lib)
     }
-    expect(TOTAL_LESSONS).toBe(
-      LESSONS.length
-    )
+    expect(TOTAL_LESSONS).toBe(LESSONS.length)
   })
 
   it('ids are unique and LESSON_MAP is complete', () => {
@@ -30,31 +64,64 @@ describe('content integrity', () => {
     for (const id of ids) expect(LESSON_MAP[id]).toBeTruthy()
   })
 
-  it('every text field is trilingual', () => {
+  it('every lesson has meta (title/goal fa+en) and BOTH body chunks', () => {
     for (const l of LESSONS) {
-      for (const lang of LANGS) {
-        expect(String(l.title[lang]).length).toBeGreaterThan(1)
-        expect(String(l.goal[lang]).length).toBeGreaterThan(1)
+      for (const lang of ['fa', 'en']) {
+        expect(String(l.title[lang]).length, l.id + ' title.' + lang).toBeGreaterThan(1)
+        expect(String(l.goal[lang]).length, l.id + ' goal.' + lang).toBeGreaterThan(1)
       }
-      for (const s of l.sections) {
-        if (s.t === 'p' || s.t === 'note') {
-          for (const lang of LANGS) expect(String(s.x[lang]).length).toBeGreaterThan(1)
+      const pair = BODY.get(l.id)
+      expect(pair, l.id).toBeTruthy()
+      expect(pair.en, l.id + ' en body').toBeTruthy()
+      expect(pair.fa, l.id + ' fa body').toBeTruthy()
+      expect(pair.en.sections.length, l.id + ' section count parity').toBe(pair.fa.sections.length)
+    }
+    expect(EN_BODIES.length).toBe(LESSONS.length)
+    expect(FA_BODIES.length).toBe(LESSONS.length)
+  })
+
+  it('body text fields are complete in en AND fa (same section count/order)', () => {
+    for (const l of LESSONS) {
+      const { en, fa } = BODY.get(l.id)
+      en.sections.forEach((s, i) => {
+        expect(s.t, l.id + '#' + i).toBe(fa.sections[i].t)
+        if (s.t === 'code') {
+          expect(String(s.code).length, l.id + '#code' + i).toBeGreaterThan(0)
+          expect(String(fa.sections[i].code).length).toBeGreaterThan(0)
+        } else {
+          expect(String(s.x).length, l.id + '#' + i + ' en').toBeGreaterThan(1)
+          expect(String(fa.sections[i].x).length, l.id + '#' + i + ' fa').toBeGreaterThan(1)
         }
+      })
+      for (const [loc, b] of [['en', en], ['fa', fa]]) {
+        expect(String(b.exercise.prompt).length, l.id + ' prompt ' + loc).toBeGreaterThan(1)
+        expect(String(b.exercise.hint).length, l.id + ' hint ' + loc).toBeGreaterThan(1)
+        for (const q of b.quiz) {
+          expect(String(q.q).length, l.id + ' quiz ' + loc).toBeGreaterThan(1)
+          for (const op of q.options) expect(String(op).length, l.id + ' option ' + loc).toBeGreaterThan(0)
+        }
+        for (const e of b.errors) expect(String(e.why).length, l.id + ' err ' + loc).toBeGreaterThan(1)
       }
-      for (const q of l.quiz) {
-        for (const lang of LANGS) expect(String(q.q[lang]).length).toBeGreaterThan(1)
-        for (const op of q.options) for (const lang of LANGS) expect(String(op[lang]).length).toBeGreaterThan(0)
-      }
-      for (const lang of LANGS) {
-        expect(String(l.exercise.prompt[lang]).length).toBeGreaterThan(1)
-        expect(String(l.exercise.hint[lang]).length).toBeGreaterThan(1)
-      }
-      for (const e of l.errors) for (const lang of LANGS) expect(String(e.why[lang]).length).toBeGreaterThan(1)
+    }
+  })
+
+  it('code bodies are identical across locales (code is language-neutral)', () => {
+    for (const l of LESSONS) {
+      const { en, fa } = BODY.get(l.id)
+      en.sections.forEach((s, i) => {
+        if (s.t === 'code') {
+          expect(s.code, l.id + '#' + i).toBe(fa.sections[i].code)
+          expect(s.out).toBe(fa.sections[i].out)
+        }
+      })
+      expect(en.exercise.starter).toBe(fa.exercise.starter)
+      expect(en.exercise.solution).toBe(fa.exercise.solution)
+      expect(en.exercise.expected).toBe(fa.exercise.expected)
     }
   })
 
   it('quiz structure is 3 questions x 3 options with valid answers', () => {
-    for (const l of LESSONS) {
+    for (const l of MERGED) {
       expect(l.quiz.length).toBe(3)
       for (const q of l.quiz) {
         expect(q.options.length).toBe(3)
@@ -64,13 +131,20 @@ describe('content integrity', () => {
   })
 
   it('every lesson has runnable code and a verified expected answer for the exercise', () => {
-    for (const l of LESSONS) {
+    for (const l of MERGED) {
       const codes = l.sections.filter((s) => s.t === 'code')
       expect(codes.length).toBeGreaterThan(0)
       expect(typeof l.exercise.solution).toBe('string')
       expect(l.exercise.solution).toContain('print')
       expect(typeof l.exercise.expected).toBe('string')
       expect(l.exercise.expected.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('body locale rule: fa gets fa chunk, every other locale gets the en chunk', () => {
+    expect(bodyLocaleOf('fa')).toBe('fa')
+    for (const loc of ['en', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de']) {
+      expect(bodyLocaleOf(loc), loc).toBe('en')
     }
   })
 
@@ -99,17 +173,25 @@ describe('content integrity', () => {
   })
 
   it('has no placeholder text', () => {
-    const blob = JSON.stringify(LESSONS)
+    const blob = JSON.stringify(LESSONS) + JSON.stringify(EN_BODIES) + JSON.stringify(FA_BODIES)
     expect(blob).not.toContain('TODO')
     expect(blob).not.toContain('XXX')
   })
 
-  it('locale fallback proxies resolve every locale for localized dicts (v3 D)', () => {
+  it('localizedTitle/localizedGoal resolve every locale without native overrides (en fallback)', () => {
     for (const l of LESSONS) {
       for (const lang of ALL_LOCALES) {
-        expect(String(l.title[lang]).length, l.id + ' title[' + lang + ']').toBeGreaterThan(1)
+        expect(String(localizedTitle(l, lang)).length, l.id + ' title[' + lang + ']').toBeGreaterThan(1)
+        expect(String(localizedGoal(l, lang)).length, l.id + ' goal[' + lang + ']').toBeGreaterThan(1)
       }
     }
+  })
+
+  it('localizedTitle prefers a native override when one is registered (W-2)', () => {
+    __setTitleOverrides('zz', { [LESSONS[0].id]: { t: 'Native Title', g: 'Native Goal' } })
+    expect(localizedTitle(LESSONS[0], 'zz')).toBe('Native Title')
+    expect(localizedGoal(LESSONS[0], 'zz')).toBe('Native Goal')
+    expect(localizedTitle(LESSONS[1], 'zz')).toBe(LESSONS[1].title.en)
   })
 
   it('docs links, when present, are valid https URLs', () => {
@@ -177,5 +259,15 @@ describe('lock logic (v1.1 rules — BUG-4)', () => {
 
   it('libraries are exposed with slugs', () => {
     expect(LIBRARIES.map((l) => l.slug)).toEqual(['python-basics', 'numpy', 'pandas', 'matplotlib'])
+  })
+
+  it('merged lessons keep meta fields alongside body fields (loadLessonBody shape)', () => {
+    for (const l of MERGED) {
+      expect(l.library, l.id).toBeTruthy()
+      expect(l.title.en.length).toBeGreaterThan(1)
+      expect(typeof l.sections).toBe('object')
+      expect(Array.isArray(l.quiz)).toBe(true)
+      expect(MERGED_MAP[l.id].id).toBe(l.id)
+    }
   })
 })

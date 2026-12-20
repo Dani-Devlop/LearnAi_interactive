@@ -1,17 +1,48 @@
-import { LESSONS as PY } from '../content/lessons-python.mjs'
-import { LESSONS as NP } from '../content/lessons-numpy.mjs'
-import { LESSONS as PD } from '../content/lessons-pandas.mjs'
-import { LESSONS as MP } from '../content/lessons-matplotlib.mjs'
 import { GLOSSARY as GLOSSARY_RAW } from '../content/glossary.mjs'
 import { CHALLENGES as CHALLENGES_RAW } from '../content/challenges.mjs'
 import { SAMPLES as SAMPLES_RAW } from '../content/samples.mjs'
+import { LESSON_MAP, bodyLocaleOf } from './lesson-index.js'
 
 /**
- * D: locale fallback for localized content fields.
- * Every localized dict inside lesson/challenge/glossary objects is wrapped in
- * a Proxy so that `obj[locale]` works for ALL v5 locales (V-2 set):
- * if the exact locale key is missing it falls back to en. Components keep
- * using `lesson.title[locale]` unchanged.
+ * v6 W-1: this module no longer statically bundles lesson BODIES.
+ * - Lesson METADATA (id/library/level/order/minutes/tags/points/animation/docs/
+ *   title{fa,en}/goal{fa,en}) comes from the slim shell module ./lesson-index.js
+ *   and is re-exported here for compatibility.
+ * - Lesson BODIES (sections/exercise/quiz/errors) live in per-library AND
+ *   per-locale chunks (src/content/bodies/<lib>-<en|fa>.mjs) and are loaded on
+ *   demand by loadLessonBody(). Body locale rule: fa users get the fa chunk,
+ *   every other locale gets the en chunk (bodies stay English in the 8 fallback
+ *   locales — v6 W-2/W-3).
+ * - GLOSSARY / CHALLENGES / SAMPLES are small and keep their {fa,en} dicts,
+ *   wrapped in the fallback Proxy below (all v5 locales resolve).
+ */
+
+export {
+  LESSONS,
+  LESSON_MAP,
+  TOTAL_LESSONS,
+  LIBRARIES,
+  byOrder,
+  lessonsOf,
+  neighborIds,
+  lockState,
+  libCompletion,
+  ANIMATIONS,
+  PROJECT_LESSONS,
+  TITLE_LOCALES,
+  FULL_LOCALES,
+  bodyLocaleOf,
+  localizedTitle,
+  localizedGoal,
+  loadTitleOverrides,
+  titlesLoadedVersion
+} from './lesson-index.js'
+
+/**
+ * D: locale fallback for localized content fields (glossary/challenges/samples).
+ * Every localized dict inside these objects is wrapped in a Proxy so that
+ * `obj[locale]` works for ALL v5 locales (V-2 set): if the exact locale key is
+ * missing it falls back to en. Components keep using `item.title[locale]`.
  */
 const LOC_KEYS = new Set(['en', 'fa', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de'])
 const wrapped = new WeakMap()
@@ -53,101 +84,52 @@ export const GLOSSARY = deepWrap(GLOSSARY_RAW)
 export const CHALLENGES = deepWrap(CHALLENGES_RAW)
 export const SAMPLES = deepWrap(SAMPLES_RAW)
 
-const RAW_LESSONS = [...PY, ...NP, ...PD, ...MP]
-export const LESSONS = deepWrap(RAW_LESSONS)
-export const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.id, l]))
+/* ---------------- lazy body chunks (W-1) ---------------- */
 
-export const LIBRARIES = [
-  { id: 'python', slug: 'python-basics', route: '/learn/python-basics', icon: '📖', color: '#f59e0b' },
-  { id: 'numpy', slug: 'numpy', route: '/learn/numpy', icon: '🔢', color: '#22d3ee' },
-  { id: 'pandas', slug: 'pandas', route: '/learn/pandas', icon: '🐼', color: '#34d399' },
-  { id: 'matplotlib', slug: 'matplotlib', route: '/learn/matplotlib', icon: '📈', color: '#a78bfa' }
-]
-
-export function byOrder(lib, level) {
-  return LESSONS.filter((l) => l.library === lib && l.level === level).sort((a, b) => a.order - b.order)
+// Explicit loader map: webpack emits one lazy chunk per entry — exactly one
+// chunk per library AND per body locale (8 chunks total).
+const BODY_CHUNK_LOADERS = {
+  'python-en': () => import('../content/bodies/python-en.mjs'),
+  'python-fa': () => import('../content/bodies/python-fa.mjs'),
+  'numpy-en': () => import('../content/bodies/numpy-en.mjs'),
+  'numpy-fa': () => import('../content/bodies/numpy-fa.mjs'),
+  'pandas-en': () => import('../content/bodies/pandas-en.mjs'),
+  'pandas-fa': () => import('../content/bodies/pandas-fa.mjs'),
+  'matplotlib-en': () => import('../content/bodies/matplotlib-en.mjs'),
+  'matplotlib-fa': () => import('../content/bodies/matplotlib-fa.mjs')
 }
 
-export function lessonsOf(lib) {
-  return LESSONS.filter((l) => l.library === lib)
+const bodyChunkCache = new Map()
+
+async function loadBodyChunk(key) {
+  if (!bodyChunkCache.has(key)) bodyChunkCache.set(key, BODY_CHUNK_LOADERS[key]())
+  return bodyChunkCache.get(key)
 }
 
-export function neighborIds(lesson) {
-  const list = byOrder(lesson.library, lesson.level)
-  const i = list.findIndex((l) => l.id === lesson.id)
-  return {
-    prev: i > 0 ? list[i - 1].id : null,
-    next: i < list.length - 1 ? list[i + 1].id : null,
-    index: i + 1,
-    total: list.length
-  }
-}
+const bodyIndexCache = new Map() // chunkKey -> Map(id -> body)
 
 /**
- * Gating rules (v1.1 — BUG-4):
- * - Beginner lessons of numpy/pandas/matplotlib are NEVER locked (anonymous visitors included).
- * - python-basics lessons are locked only when the wizard was completed with a non-beginner
- *   experience. If the wizard was never done (no profile), python lessons stay open and the
- *   UI shows a soft "do the 30s wizard or skip" banner instead.
- * - Advanced lessons are locked until ALL beginner lessons of the same library are completed.
- *   The lock result carries the exact list of remaining lessons for the lock view.
+ * Loads one lesson's full body for the given UI locale and merges it with the
+ * meta object. Resolves to a complete lesson (meta + sections/exercise/quiz/
+ * errors) with locale-resolved plain strings. Throws when the id is unknown.
  */
-export function lockState(lesson, progress) {
-  const prof = progress && progress.profile
-  if (prof && prof.experience === 'pro') return { locked: false, reason: null }
-
-  if (lesson.library === 'python') {
-    if (!prof) return { locked: false, reason: null }
-    return prof.experience === 'none'
-      ? { locked: false, reason: null }
-      : { locked: true, reason: 'python' }
+export async function loadLessonBody(lib, id, locale) {
+  const meta = LESSON_MAP[id]
+  if (!meta) throw new Error('unknown lesson: ' + id)
+  const chunkKey = lib + '-' + bodyLocaleOf(locale)
+  if (!BODY_CHUNK_LOADERS[chunkKey]) throw new Error('no body chunk: ' + chunkKey)
+  const mod = await loadBodyChunk(chunkKey)
+  let index = bodyIndexCache.get(chunkKey)
+  if (!index) {
+    index = new Map(mod.LESSON_BODIES.map((b) => [b.id, b]))
+    bodyIndexCache.set(chunkKey, index)
   }
-
-  if (lesson.level === 'advanced') {
-    const beg = byOrder(lesson.library, 'beginner')
-    const remaining = beg.filter((l) => !(progress.completed && progress.completed[l.id]))
-    if (remaining.length === 0) return { locked: false, reason: null }
-    return { locked: true, reason: 'advanced', remaining, done: beg.length - remaining.length, need: beg.length }
-  }
-
-  // beginner / intermediate lessons of numpy, pandas, matplotlib
-  return { locked: false, reason: null }
+  const body = index.get(id)
+  if (!body) throw new Error('no body for ' + id + ' in ' + chunkKey)
+  return { ...meta, ...body }
 }
 
-export function libCompletion(progress) {
-  const res = {}
-  for (const lib of ['python', 'numpy', 'pandas', 'matplotlib']) {
-    const list = byOrder(lib, 'beginner')
-    const done = list.filter((l) => progress.completed[l.id]).length
-    res[lib] = list.length > 0 && done === list.length
-  }
-  return res
+/** True once the given library+locale body chunk has been fetched (tests). */
+export function bodyChunkLoaded(lib, locale) {
+  return bodyChunkCache.has(lib + '-' + bodyLocaleOf(locale))
 }
-
-export const ANIMATIONS = [
-  { id: 'array-create', lib: 'numpy' },
-  { id: 'reshape', lib: 'numpy' },
-  { id: 'broadcasting', lib: 'numpy' },
-  { id: 'broadcast-grid', lib: 'numpy' },
-  { id: 'indexing', lib: 'numpy' },
-  { id: 'slicing', lib: 'numpy' },
-  { id: 'axis', lib: 'numpy' },
-  { id: 'where-mask', lib: 'numpy' },
-  { id: 'concat-stack', lib: 'numpy' },
-  { id: 'filter-rows', lib: 'pandas' },
-  { id: 'groupby-rows', lib: 'pandas' },
-  { id: 'groupby-transform', lib: 'pandas' },
-  { id: 'merge-tables', lib: 'pandas' },
-  { id: 'pivot-melt', lib: 'pandas' },
-  { id: 'resample-rolling', lib: 'pandas' },
-  { id: 'str-accessor', lib: 'pandas' },
-  { id: 'line-chart', lib: 'matplotlib' },
-  { id: 'bar-chart', lib: 'matplotlib' },
-  { id: 'scatter-chart', lib: 'matplotlib' },
-  { id: 'histogram-chart', lib: 'matplotlib' },
-  { id: 'gridspec', lib: 'matplotlib' },
-  { id: 'colormap', lib: 'matplotlib' }
-]
-
-export const PROJECT_LESSONS = LESSONS.filter((l) => /project/.test(l.id))
-export const TOTAL_LESSONS = LESSONS.length

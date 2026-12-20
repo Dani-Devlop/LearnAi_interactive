@@ -33,7 +33,7 @@ export default function AppChrome({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
   const { p } = useProgress()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   /**
    * A-1: first visit to ANY route redirects to /onboarding (client guard).
@@ -87,6 +87,24 @@ export default function AppChrome({ children }) {
       navigator.serviceWorker.register(bp + '/sw.js').catch(() => {})
     }
   }, [])
+
+  // v6 W-1: tell the Service Worker which locale is active so its title/body
+  // chunks are precached (other locales stay on-demand, cached after first use).
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return
+    const send = () => {
+      try {
+        navigator.serviceWorker.controller &&
+          navigator.serviceWorker.controller.postMessage({ type: 'learnai:locale', locale })
+      } catch {}
+    }
+    send()
+    navigator.serviceWorker.ready.then((reg) => {
+      try {
+        reg.active && reg.active.postMessage({ type: 'learnai:locale', locale })
+      } catch {}
+    })
+  }, [locale])
 
   useEffect(() => {
     setMobileOpen(false)

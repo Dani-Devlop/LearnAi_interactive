@@ -12,7 +12,10 @@
     "check-links": "node scripts/check-links.mjs",
     "smoke": "node scripts/smoke.mjs",
     "test:postbuild": "vitest run tests/postbuild.test.mjs",
-    "contrast": "node scripts/contrast-check.mjs"
+    "contrast": "node scripts/contrast-check.mjs",
+    "postbuild": "node scripts/gen-sw-manifest.mjs",
+    "split-content": "node scripts/split-content.mjs",
+    "measure": "node scripts/measure-firstload.mjs"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.1.6",

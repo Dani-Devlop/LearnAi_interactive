@@ -3,10 +3,12 @@
 import Link from 'next/link'
 import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
-import { LIBRARIES, byOrder, lockState } from '@/lib/content'
+import { LIBRARIES, byOrder, lockState, localizedTitle } from '@/lib/lesson-index'
+import { useNativeTitles } from '@/lib/useTitles'
 
 export default function LibraryClient({ libId }) {
   const { t, locale } = useI18n()
+  useNativeTitles(locale)
   usePageMeta('nav.' + libId, 'learn.sub')
   const { p, ready } = useProgress()
 
@@ -34,7 +36,7 @@ export default function LibraryClient({ libId }) {
       <>
         <span className={'num' + (isDone ? ' done' : '')}>{isDone ? '✓' : lesson.order}</span>
         <span className="t">
-          <b>{lesson.title[locale]}</b>
+          <b>{localizedTitle(lesson, locale)}</b>
           <span>
             ⏱️ {lesson.minutes} {t('common.minutes')} · +{lesson.points} ✨
             {lockedReason ? ' · 🔒 ' + t('lesson.locked' + (lockedReason === 'python' ? 'Python' : 'Advanced')) : ''}

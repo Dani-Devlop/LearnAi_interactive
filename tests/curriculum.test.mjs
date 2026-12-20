@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest'
 import { LESSONS, LESSON_MAP, byOrder } from '../src/lib/content.js'
+import { LESSON_BODIES as PY_EN } from '../src/content/bodies/python-en.mjs'
+import { LESSON_BODIES as NP_EN } from '../src/content/bodies/numpy-en.mjs'
+import { LESSON_BODIES as PD_EN } from '../src/content/bodies/pandas-en.mjs'
+import { LESSON_BODIES as MP_EN } from '../src/content/bodies/matplotlib-en.mjs'
+
+// v6 W-1: LESSONS is meta-only; merge the en body chunks for completeness checks
+const BODY = new Map()
+for (const b of [PY_EN, NP_EN, PD_EN, MP_EN].flat()) BODY.set(b.id, b)
+const MERGED = LESSONS.map((l) => ({ ...l, ...BODY.get(l.id) }))
 
 /**
  * PART C: the whole curriculum is encoded here as topic-id -> lesson-id.
@@ -153,7 +162,7 @@ describe('curriculum coverage (PART C)', () => {
   })
 
   it('each lesson is complete: goal, story sections, code+output, quiz, exercise, mistakes, docs', () => {
-    for (const l of LESSONS) {
+    for (const l of MERGED) {
       expect(String(l.goal.en).length, l.id + ' goal').toBeGreaterThan(3)
       // story: at least one prose paragraph + one note or second paragraph
       const prose = l.sections.filter((s) => s.t === 'p')

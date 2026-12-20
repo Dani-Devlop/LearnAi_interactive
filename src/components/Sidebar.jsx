@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useI18n } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
-import { byOrder, LESSONS, LESSON_MAP, LIBRARIES, lockState, TOTAL_LESSONS } from '@/lib/content'
+import { byOrder, LESSONS, LESSON_MAP, LIBRARIES, lockState, TOTAL_LESSONS, localizedTitle } from '@/lib/lesson-index'
+import { useNativeTitles } from '@/lib/useTitles'
 
 const TREE_KEY = 'learnai.sbTree'
 
@@ -28,17 +29,17 @@ function readTreeState() {
   }
 }
 
-function matchesQuery(lesson, q) {
+function matchesQuery(lesson, q, locale, overrideTitle) {
   if (!q) return true
   const s = q.trim().toLowerCase()
   if (!s) return true
-  // search across fa/en plus any other locale title (fallback proxies make
-  // all v5 codes readable, so scan every string value we can get)
+  // search across fa/en plus the active locale's native title (W-2) and the id
   const titles = new Set()
-  for (const k of ['en', 'fa', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de']) {
+  for (const k of ['en', 'fa']) {
     const v = lesson.title[k]
     if (typeof v === 'string' && v) titles.add(v.toLowerCase())
   }
+  if (overrideTitle) titles.add(String(overrideTitle).toLowerCase())
   titles.add(lesson.id.toLowerCase())
   for (const tv of titles) if (tv.includes(s)) return true
   return false
@@ -48,6 +49,7 @@ export default function Sidebar({ open, collapsed, onToggle, onClose }) {
   const pathname = usePathname()
   const { t, locale } = useI18n()
   const { p, ready } = useProgress()
+  useNativeTitles(locale)
   const asideRef = useRef(null)
 
   const [tree, setTree] = useState({})
@@ -186,6 +188,7 @@ export default function Sidebar({ open, collapsed, onToggle, onClose }) {
     const st = statusOf(lesson)
     const isCurrent = currentLesson && currentLesson.id === lesson.id
     const icon = st === 'done' ? '✅' : st === 'locked' ? '🔒' : '⭕'
+    const nat = localizedTitle(lesson, locale)
     return (
       <Link
         href={'/lesson/' + lesson.id}
@@ -193,12 +196,12 @@ export default function Sidebar({ open, collapsed, onToggle, onClose }) {
         data-current={isCurrent ? 'true' : undefined}
         className={'tree-lesson' + (isCurrent ? ' current' : '') + (st === 'locked' ? ' locked' : '')}
         aria-current={isCurrent ? 'page' : undefined}
-        title={lesson.title[locale]}
+        title={nat}
       >
         <span className="tl-status" aria-hidden="true">
           {icon}
         </span>
-        <span className="tl-title">{lesson.title[locale]}</span>
+        <span className="tl-title">{nat}</span>
       </Link>
     )
   }
@@ -207,8 +210,8 @@ export default function Sidebar({ open, collapsed, onToggle, onClose }) {
     const beg = byOrder(lib.id, 'beginner')
     const adv = byOrder(lib.id, 'advanced')
     const expanded = searching || !!tree[lib.id]
-    const begVisible = beg.filter((l) => matchesQuery(l, q))
-    const advVisible = adv.filter((l) => matchesQuery(l, q))
+    const begVisible = beg.filter((l) => matchesQuery(l, q, locale, localizedTitle(l, locale)))
+    const advVisible = adv.filter((l) => matchesQuery(l, q, locale, localizedTitle(l, locale)))
     if (searching && begVisible.length + advVisible.length === 0) return null
     const active = isActiveGroup(lib.id)
     const doneCount = ready && p ? [...beg, ...adv].filter((l) => p.completed && p.completed[l.id]).length : 0
