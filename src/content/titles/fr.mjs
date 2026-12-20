@@ -54,6 +54,46 @@ export const TITLES = {
   "g": "Utilise un dtype personnalisé pour construire un tableau dont les éléments sont des enregistrements à plusieurs champs.",
   "t": "Tableaux structurés"
  },
+ "numpy-14-vectorization": {
+  "g": "Remplace une boucle for par des opérations sur le tableau entier et mesure l'écart de vitesse.",
+  "t": "Vectorisation et optimisation"
+ },
+ "numpy-15-project-monte-carlo": {
+  "g": "Estime le nombre pi en lançant au hasard des milliers de fléchettes dans un carré.",
+  "t": "Projet : estimer pi par Monte-Carlo"
+ },
+ "numpy-16-dtype": {
+  "g": "À la fin de cette leçon, tu comprends que chaque tableau a un dtype uniforme, tu sais le choisir à la création, le changer avec astype, et calculer combien d'octets mange un tableau.",
+  "t": "dtype : types de données et mémoire"
+ },
+ "numpy-17-where": {
+  "g": "À la fin de cette leçon, tu maîtrises les trois visages de np.where : construire un nouveau tableau depuis deux branches, trouver les index où une condition est vraie, et localiser le plus grand membre.",
+  "t": "np.where : sélection conditionnelle"
+ },
+ "numpy-18-fancy-indexing": {
+  "g": "À la fin de cette leçon, tu peux saisir plusieurs membres choisis d'un coup avec une liste d'index, les réordonner, et viser lignes et colonnes en même temps dans un tableau 2-D.",
+  "t": "Indexation avancée (fancy indexing)"
+ },
+ "numpy-19-transpose": {
+  "g": "À la fin de cette leçon, tu échanges lignes et colonnes avec .T, tu prédis la forme du résultat et tu transformes un vecteur 1-D en vraie colonne.",
+  "t": "Transposer et fabriquer des colonnes"
+ },
+ "numpy-20-concat-stack": {
+  "g": "À la fin de cette leçon, tu colles des tableaux avec concatenate le long de n'importe quel axe, tu connais la différence entre vstack et hstack et tu reconnais la règle de compatibilité des formes.",
+  "t": "Concaténer et empiler des tableaux"
+ },
+ "numpy-21-axis": {
+  "g": "À la fin de cette leçon, tu retiens axis=0 contre axis=1 en une phrase et choisis la bonne direction pour chaque question (par colonne ? par ligne ?).",
+  "t": "axis : la direction du calcul"
+ },
+ "numpy-22-compare-logic": {
+  "g": "À la fin de cette leçon, tu transformes des comparaisons case à case en tableaux bool, tu résumes avec all/any et tu bâtis des conditions combinées avec & et |.",
+  "t": "Comparaison et logique vectorisées"
+ },
+ "numpy-23-sort-search": {
+  "g": "À la fin de cette leçon, tu tries des tableaux avec np.sort et np.argsort (en obtenant l'ordre des index) et tu trouves où un nombre s'insérerait dans un tableau trié avec np.searchsorted.",
+  "t": "Trier et chercher"
+ },
  "python-00-think": {
   "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
   "t": "Penser comme un ordinateur"

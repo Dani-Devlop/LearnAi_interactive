@@ -54,6 +54,46 @@ export const TITLES = {
   "g": "Usa un dtype personalizado para construir un array cuyos elementos son registros con varios campos.",
   "t": "Arrays estructurados"
  },
+ "numpy-14-vectorization": {
+  "g": "Sustituye un bucle for por operaciones sobre el array completo y percibe la diferencia de velocidad.",
+  "t": "Vectorización y optimización"
+ },
+ "numpy-15-project-monte-carlo": {
+  "g": "Estima el número pi lanzando al azar miles de dardos contra un cuadrado.",
+  "t": "Proyecto: estimar pi con Monte Carlo"
+ },
+ "numpy-16-dtype": {
+  "g": "Al final de esta lección entiendes que cada array tiene un dtype uniforme, sabes elegirlo al crearlo y cambiarlo con astype, y puedes calcular cuántos bytes consume un array.",
+  "t": "dtype: tipos de datos y memoria"
+ },
+ "numpy-17-where": {
+  "g": "Al final de esta lección manejas las tres caras de np.where: construir un array nuevo desde dos ramas, hallar los índices donde se cumple una condición y localizar el miembro más grande.",
+  "t": "np.where: selección condicional"
+ },
+ "numpy-18-fancy-indexing": {
+  "g": "Al final de esta lección puedes tomar varios miembros elegidos de una vez con una lista de índices, reordenarlos y apuntar a filas y columnas a la vez en arrays 2-D.",
+  "t": "Indexación de lujo (fancy indexing)"
+ },
+ "numpy-19-transpose": {
+  "g": "Al final de esta lección puedes intercambiar filas y columnas con .T, predecir la forma del resultado y convertir un vector 1-D en una verdadera columna.",
+  "t": "Transponer y crear columnas"
+ },
+ "numpy-20-concat-stack": {
+  "g": "Al final de esta lección pegas arrays con concatenate en cualquier eje, conoces la diferencia entre vstack y hstack y reconoces la regla de compatibilidad de formas.",
+  "t": "Concatenar y apilar arrays"
+ },
+ "numpy-21-axis": {
+  "g": "Al final de esta lección recuerdas axis=0 frente a axis=1 en una frase y eliges la dirección correcta para cualquier pregunta (¿por columna? ¿por fila?).",
+  "t": "axis: la dirección del cálculo"
+ },
+ "numpy-22-compare-logic": {
+  "g": "Al final de esta lección conviertes comparaciones posición a posición en arrays bool, resumes con all/any y construyes condiciones combinadas con & y |.",
+  "t": "Comparación y lógica vectorizadas"
+ },
+ "numpy-23-sort-search": {
+  "g": "Al final de esta lección ordenas arrays con np.sort y np.argsort (obteniendo el orden de índices) y encuentras dónde insertaría un número en un array ordenado con np.searchsorted.",
+  "t": "Ordenar y buscar"
+ },
  "python-00-think": {
   "g": "Al final de esta lección entenderás que programar consiste en dividir una tarea grande en pasos pequeños y ordenados, y escribirás y ejecutarás un algoritmo sencillo de cuatro pasos.",
   "t": "Piensa como una computadora"

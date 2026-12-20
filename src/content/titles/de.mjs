@@ -54,6 +54,46 @@ export const TITLES = {
   "g": "Baue mit einem eigenen dtype ein Array, dessen Elemente Datensätze mit mehreren Feldern sind.",
   "t": "Strukturierte Arrays"
  },
+ "numpy-14-vectorization": {
+  "g": "Ersetze eine for-Schleife durch Operationen auf dem ganzen Array und spüre den Geschwindigkeitsunterschied.",
+  "t": "Vektorisierung und Optimierung"
+ },
+ "numpy-15-project-monte-carlo": {
+  "g": "Schätze die Zahl pi, indem du zufällig Tausende Pfeile auf ein Quadrat wirfst.",
+  "t": "Projekt: Pi mit Monte Carlo schätzen"
+ },
+ "numpy-16-dtype": {
+  "g": "Am Ende dieser Lektion verstehst du, dass jedes Array einen einheitlichen dtype hat, wählst ihn beim Erzeugen, änderst ihn mit astype und berechnest, wie viele Bytes ein Array frisst.",
+  "t": "dtype: Datentypen und Speicher"
+ },
+ "numpy-17-where": {
+  "g": "Am Ende dieser Lektion beherrschst du alle drei Seiten von np.where: ein neues Array aus zwei Zweigen bauen, die Indizes finden, an denen eine Bedingung gilt, und das größte Element orten.",
+  "t": "np.where: Bedingte Auswahl"
+ },
+ "numpy-18-fancy-indexing": {
+  "g": "Am Ende dieser Lektion greifst du mit einer Indexliste mehrere ausgewählte Elemente auf einmal, ordnest sie um und zielst in 2-D-Arrays gleichzeitig auf Zeilen und Spalten.",
+  "t": "Fancy-Indexierung"
+ },
+ "numpy-19-transpose": {
+  "g": "Am Ende dieser Lektion tauschst du mit .T Zeilen und Spalten, sagst die Form des Ergebnisses voraus und machst aus einem 1-D-Vektor eine echte Spalte.",
+  "t": "Transponieren und Spalten bilden"
+ },
+ "numpy-20-concat-stack": {
+  "g": "Am Ende dieser Lektion klebst du Arrays mit concatenate entlang jeder Achse zusammen, kennst den Unterschied zwischen vstack und hstack und erkennst die Formkompatibilitätsregel.",
+  "t": "Arrays verketten und stapeln"
+ },
+ "numpy-21-axis": {
+  "g": "Am Ende dieser Lektion behältst du axis=0 gegen axis=1 in einem Satz und wählst für jede Frage die richtige Richtung (pro Spalte? pro Zeile?).",
+  "t": "axis: Die Richtung einer Berechnung"
+ },
+ "numpy-22-compare-logic": {
+  "g": "Am Ende dieser Lektion machst du aus slotweisen Vergleichen bool-Arrays, fasst mit all/any zusammen und baust kombinierte Bedingungen mit & und |.",
+  "t": "Vektorisierter Vergleich und Logik"
+ },
+ "numpy-23-sort-search": {
+  "g": "Am Ende dieser Lektion sortierst du Arrays mit np.sort und np.argsort (du bekommst die Index-Reihenfolge) und findest mit np.searchsorted, wohin eine Zahl in ein sortiertes Array einsortiert würde.",
+  "t": "Sortieren und Suchen"
+ },
  "python-00-think": {
   "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
   "t": "Denke wie ein Computer"
