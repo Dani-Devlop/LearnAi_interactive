@@ -170,7 +170,6 @@ export default function PlaygroundClient() {
                   className="pg-sample"
                   data-testid={'sample-card-' + i}
                   onClick={() => loadSample(s)}
-                  aria-label={t('play.loadSample') + ': ' + (s.name[locale] || s.name.en)}
                 >
                   <span className="pg-sample-name">{s.name[locale] || s.name.en}</span>
                   <span className="pg-sample-desc">{s.desc[locale] || s.desc.en}</span>

@@ -55,19 +55,38 @@ async function run(page, url, label) {
     const nodes = item.nodes || []
     console.log('  -', item.id, '(' + nodes.length + ' nodes)', '-', item.help)
   }
+  return v.length
 }
 
 async function main() {
   await new Promise((r) => server.listen(PORT, r))
   const browser = await chromium.launch({ args: ['--no-sandbox'] })
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+  await ctx.addInitScript(() => {
+    localStorage.setItem('onboarding.v5', 'done')
+    localStorage.setItem('learnai.locale', 'en')
+  })
+  const page = await ctx.newPage()
   const base = 'http://127.0.0.1:' + PORT + BASE + '/'
-  await run(page, base, 'home /')
-  await run(page, base + 'learn/', '/learn/')
-  await run(page, base + 'lesson/numpy-01-what-is-numpy/', 'lesson numpy-01')
-  await run(page, base + 'playground/', '/playground/')
+  let totalBad = 0
+  for (const theme of ['dark', 'light']) {
+    for (const [sub, label] of [['', 'home /'], ['learn/', '/learn/'], ['lesson/numpy-01-what-is-numpy/', 'lesson numpy-01'], ['playground/', '/playground/']]) {
+      await page.goto(base + sub, { waitUntil: 'domcontentloaded' })
+      await page.evaluate((t) => {
+        document.documentElement.dataset.theme = t
+      }, theme)
+      await page.waitForTimeout(1200)
+      const v = await run(page, page.url(), theme + ' ' + label)
+      if (v > 0) totalBad += v
+    }
+  }
   await browser.close()
   server.close()
+  if (totalBad > 0) {
+    console.error('AXE: ' + totalBad + ' violation kinds across both themes')
+    process.exit(1)
+  }
+  console.log('AXE: 0 violations in BOTH themes')
 }
 
 main().catch((e) => { console.error('AXE ERROR:', e && e.message); process.exit(1) })

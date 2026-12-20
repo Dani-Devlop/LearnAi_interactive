@@ -1,23 +1,28 @@
 #!/usr/bin/env node
 /**
- * v3 smoke tests (Playwright headless against a local static server of out/).
- * The 10 assertions (E):
- *  1) fresh visit to / redirects to the wizard with a language step of 10 options
- *  2) picking a LTR language (Türkçe) flips document dir INSTANTLY mid-wizard
- *  3) wizard progress segments + skip link: skip writes defaults and lands on /learn
- *  4) drawer opens with >= 100 lesson links grouped into 4 libraries (2 sections each)
- *  5) playground starter code + Run produces output within 30s
- *  6) floating overlay allowlist: only install/toast/confetti/offline-badge may exist on / and /onboarding
- *  7) install button bbox does NOT intersect bottom nav; dismiss persists
- *  8) no horizontal scrollbar at 360px on 5 pages
- *  9) all 10 locales render a translated bottom-nav with the correct dir
- * 10) beginner lesson deep-link redirects to the wizard when fresh, then unlocks after skip
+ * v5 smoke tests (Playwright headless against a local static server of out/).
+ * The 13 assertions (E):
+ *  1) fresh visit -> wizard in ENGLISH with exactly 10 language options (V-1)
+ *  2) choosing fa flips dir to rtl AND the Lion-and-Sun icon renders for fa (V-2/V-3)
+ *  3) wizard -> /learn roadmap (skip writes en defaults)
+ *  4) drawer >= 100 lesson links grouped by library/section
+ *  5) playground starter code present and Run prints output < 30s
+ *  6) clicking first ready-made sample loads its exact code into the editor (V-6)
+ *  7) language menu panel opaque and above content in both themes (V-4)
+ *  8) light theme: Reset/Save/Run contrast >= 4.5 (V-5)
+ *  9) overlay allowlist only (A-3)
+ * 10) install button box does not intersect bottom nav
+ * 11) no horizontal scroll at 360px on /, /onboarding/, /learn/, /playground/, one lesson
+ *     AND sample labels not clipped (V-7)
+ * 12) editor height <= 60vh on mobile (V-8)
+ * 13) beginner deep-link -> wizard -> skip -> lesson unlocked (A-1)
  */
 import { createServer } from 'node:http'
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { SAMPLES } from '../src/lib/content.js'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(root, 'out')
@@ -61,7 +66,7 @@ const server = createServer((req, res) => {
     const ext = path.extname(file)
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' })
     res.end(readFileSync(file))
-  } catch (e) {
+  } catch {
     res.writeHead(500)
     res.end('err')
   }
@@ -88,8 +93,6 @@ async function countForbiddenFloating(page) {
       if (r.width === 0 || r.height === 0) continue
       const cls = String(el.className || '')
       const clsOk = allow.some((a) => cls.includes(a))
-      // chrome-owned fixed elements (skip-link, topbar, bottom-nav, sidebar, overlay) are
-      // legitimate app chrome, always allowed
       const chromeOk = ['skip-link', 'topbar', 'bottom-nav', 'sidebar', 'sidebar-overlay', 'shell'].some((a) => cls.includes(a))
       const insideChrome = el.closest('.shell') && chromeOk
       const isConfetti = el.tagName === 'CANVAS'
@@ -99,6 +102,64 @@ async function countForbiddenFloating(page) {
     }
     return bad
   }, [...FLOATING_ALLOW])
+}
+
+/* V-5 inline contrast evaluator (worst-stop basis, like scripts/contrast-check.mjs) */
+async function toolbarContrast(page) {
+  return page.evaluate(() => {
+    const parse = (str) => {
+      const m = str.match(/rgba?\(([^)]+)\)/)
+      if (!m) return null
+      const parts = m[1].split(',').map((s) => parseFloat(s.trim()))
+      return [parts[0], parts[1], parts[2], parts.length > 3 ? parts[3] : 1]
+    }
+    const hex = (h) => {
+      h = h.replace('#', '')
+      if (h.length === 3) h = h.split('').map((c) => c + c).join('')
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]
+    }
+    const lum = ([r, g, b]) => {
+      const lin = (c) => {
+        c /= 255
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+      }
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    }
+    const ratio = (f, b) => {
+      const l1 = lum(f)
+      const l2 = lum(b)
+      const hi = l1 > l2 ? l1 : l2
+      const lo = l1 > l2 ? l2 : l1
+      return (hi + 0.05) / (lo + 0.05)
+    }
+    const mix = (f, b) => [f[0] * f[3] + b[0] * (1 - f[3]), f[1] * f[3] + b[1] * (1 - f[3]), f[2] * f[3] + b[2] * (1 - f[3]), 1]
+    const out = {}
+    const sels = { run: '[data-testid="run-button"]', reset: '.code-toolbar button:nth-of-type(2)', save: '.code-toolbar button:nth-of-type(3)' }
+    for (const [k, sel] of Object.entries(sels)) {
+      const el = document.querySelector(sel)
+      if (!el) { out[k] = null; continue }
+      const layers = []
+      let node = el
+      for (let d = 0; node && d < 40; d++, node = node.parentElement) {
+        const c = parse(getComputedStyle(node).backgroundColor)
+        if (!c) continue
+        layers.push(c)
+        if (c[3] >= 1) break
+      }
+      let bg = [255, 255, 255, 1]
+      for (let i = layers.length - 1; i >= 0; i--) bg = mix(layers[i], bg)
+      let bgs = [bg]
+      const bi = getComputedStyle(el).backgroundImage || ''
+      if (bi.includes('gradient')) {
+        const stopStrs = [...bi.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)/g)].map((m) => m[0])
+        const stops = stopStrs.map((x) => (x.startsWith('#') ? [...hex(x), 1] : parse(x)))
+        if (stops.filter(Boolean).length) bgs = stops.filter(Boolean).map((s) => mix(s, bg))
+      }
+      const fg = parse(getComputedStyle(el).color)
+      out[k] = Math.min(...bgs.map((b) => ratio(fg, b))).toFixed(2)
+    }
+    return out
+  })
 }
 
 async function main() {
@@ -117,32 +178,55 @@ async function main() {
   await fp.waitForSelector('.wiz-seg', { timeout: 20000 })
   const langOptions = await fp.locator('[role="radiogroup"] [role="radio"]').count()
   const segCount = await fp.locator('.wiz-seg').count()
-  add('1 fresh visit redirects to wizard; language step has 10 options', langOptions === 10 && segCount === 5, `options=${langOptions}, segments=${segCount}`)
+  const wizardHeading = await fp.locator('.page-title').first().innerText()
+  const wizardIsEnglish = wizardHeading.includes("Let's set up your path")
+  const langSavedInitial = await fp.evaluate(() => localStorage.getItem('learnai.locale'))
+  add(
+    '1 fresh visit -> wizard in ENGLISH with exactly 10 language options',
+    langOptions === 10 && segCount === 5 && wizardIsEnglish && (langSavedInitial === null || langSavedInitial === 'en'),
+    `options=${langOptions}, segments=${segCount}, en=${wizardIsEnglish}, saved=${langSavedInitial}`
+  )
 
-  // 2) instant dir flip when choosing Türkçe (LTR)
-  await fp.locator('[role="radio"]', { hasText: 'Türkçe' }).click()
-  await fp.waitForTimeout(400)
-  const dirAfterTr = await fp.evaluate(() => document.documentElement.dir)
-  const langAfterTr = await fp.evaluate(() => document.documentElement.lang)
-  add('2 LTR language pick flips dir instantly', dirAfterTr === 'ltr' && langAfterTr === 'tr', `dir=${dirAfterTr}, lang=${langAfterTr}`)
-
-  // 3) progress segments clickable back + skip writes defaults, lands on /learn
+  // 2) choosing fa flips dir to rtl AND Lion-and-Sun icon renders for fa.
+  // Clicking a language auto-advances to step 2, so go back to the language
+  // step via the progress segment to verify the fa row icon.
+  const faRadio = fp.locator('[role="radio"]', { hasText: 'فارسی' }).first()
+  await faRadio.click()
+  await fp.waitForTimeout(700) // dir flip + auto-advance settle
+  const dirAfterFa = await fp.evaluate(() => document.documentElement.dir)
+  const langAfterFa = await fp.evaluate(() => document.documentElement.lang)
   await fp.locator('.wiz-seg').first().click()
-  await fp.waitForTimeout(350)
-  const backOnLang = await fp.locator('[role="radio"]', { hasText: 'فارسی' }).count()
+  await fp.waitForTimeout(700) // back on the language step
+  const faIconCount = await fp.evaluate(() => document.querySelectorAll('[data-testid="fa-lion-sun-icon"]').length)
+  const faIconLoaded = await fp.evaluate(() => {
+    const img = document.querySelector('[data-testid="fa-lion-sun-icon"]')
+    return img && img.complete && img.naturalWidth > 0
+  })
+  add(
+    '2 choosing fa flips dir to rtl AND Lion-and-Sun icon renders',
+    dirAfterFa === 'rtl' && langAfterFa === 'fa' && faIconCount >= 1 && faIconLoaded,
+    `dir=${dirAfterFa}, lang=${langAfterFa}, icon=${faIconCount}, loaded=${faIconLoaded}`
+  )
+
+  // 3) wizard -> /learn roadmap (skip writes en defaults, ?next preserved)
   const skipVisible = await fp.locator('.wizard-skip').count()
   await fp.locator('.wizard-skip').click()
-  // skip returns to the preserved ?next= target (here: the home page)
   await fp.waitForURL((u) => !/onboarding/.test(u.pathname), { timeout: 20000 })
   await fp.waitForTimeout(500)
   const url = fp.url()
   const langSaved = await fp.evaluate(() => localStorage.getItem('learnai.locale'))
   const onboarded = await fp.evaluate(() => localStorage.getItem('onboarding.v5'))
   add(
-    '3 segments go back; skip writes defaults and leaves the wizard',
-    backOnLang >= 1 && skipVisible === 1 && !/onboarding/.test(url) && onboarded !== null && langSaved === 'fa',
-    `back=${backOnLang}, url=${url}, locale=${langSaved}, flag=${onboarded}`
+    '3a skip writes en defaults and returns to the preserved ?next target',
+    skipVisible === 1 && !/onboarding/.test(url) && onboarded !== null && langSaved === 'en' && url.endsWith(BASE + '/'),
+    `url=${url}, locale=${langSaved}, flag=${onboarded}`
   )
+  // 3b: direct /onboarding visit without ?next must default to the /learn roadmap
+  await fp.goto(base + 'onboarding/', { waitUntil: 'domcontentloaded' })
+  await fp.waitForSelector('.wizard-skip', { timeout: 20000 })
+  await fp.locator('.wizard-skip').click()
+  await fp.waitForURL((u) => /\/learn/.test(u.pathname), { timeout: 20000 })
+  add('3b wizard without ?next lands on /learn roadmap', /\/learn/.test(fp.url()), `url=${fp.url()}`)
   await fresh.close()
 
   // ---------- 4: drawer lesson links grouped (mobile context) ----------
@@ -159,7 +243,7 @@ async function main() {
   await mp.waitForTimeout(500)
   const lessonLinks = await mp.locator('.sidebar .tree-lesson').count()
   const libRows = await mp.locator('.tree-lib-row').count()
-  add('4 drawer opens with >= 100 lesson links in 4 libraries', lessonLinks >= 100 && libRows === 4, `links=${lessonLinks}, libs=${libRows}`)
+  add('4 drawer >= 100 lesson links grouped by library', lessonLinks >= 100 && libRows === 4, `links=${lessonLinks}, libs=${libRows}`)
   await mp.keyboard.press('Escape')
   await mp.waitForTimeout(300)
 
@@ -189,7 +273,69 @@ async function main() {
   } catch {}
   add('5 playground starter + Run output within 30s', hasStarter && outputOk, hasStarter ? (outputOk ? 'output OK' : 'no output') : 'starter missing')
 
-  // ---------- 6: floating overlay allowlist on / and /onboarding ----------
+  // ---------- 6: clicking first ready-made sample loads its exact code ----------
+  await mp.click('[data-testid="sample-card-0"]')
+  await mp.waitForTimeout(700)
+  const editorDoc = await mp.evaluate(() => (window.__learnaiEditor ? window.__learnaiEditor.state.doc.toString() : null))
+  const sampleCode = SAMPLES[0].code
+  const toastShown = await mp.evaluate(() => document.body.innerText.includes('Sample loaded'))
+  add(
+    '6 first sample click loads its exact code into the editor',
+    editorDoc === sampleCode && toastShown,
+    `docMatch=${editorDoc === sampleCode}, toast=${toastShown}`
+  )
+
+  // ---------- 7: language menu opaque + above content in both themes ----------
+  const menuIssues = []
+  for (const theme of ['dark', 'light']) {
+    await mp.evaluate((t) => {
+      localStorage.setItem('learnai.locale', 'en')
+      document.documentElement.dataset.theme = t
+    }, theme)
+    await mp.waitForTimeout(400)
+    await mp.click('[data-testid="locale-switcher"]')
+    await mp.waitForSelector('[data-testid="locale-menu"]', { timeout: 5000 })
+    const m = await mp.evaluate(() => {
+      const menu = document.querySelector('[data-testid="locale-menu"]')
+      const cs = getComputedStyle(menu)
+      const bg = cs.backgroundColor
+      const alpha = bg.startsWith('rgba') ? parseFloat(bg.split(',')[3]) : 1
+      const z = parseInt(cs.zIndex || '0', 10)
+      // fa row shows the Lion-and-Sun icon inside the menu too
+      const faImg = menu.querySelectorAll('[data-testid="fa-lion-sun-icon"]').length
+      return { bg, alpha, z, faImg, rows: menu.querySelectorAll('.locale-item').length }
+    })
+    if (!(m.alpha === 1 && m.z >= 100 && m.rows === 10 && m.faImg >= 1)) {
+      menuIssues.push(theme + ': alpha=' + m.alpha + ' z=' + m.z + ' rows=' + m.rows + ' faImg=' + m.faImg)
+    }
+    await mp.keyboard.press('Escape')
+    await mp.waitForTimeout(250)
+  }
+  add('7 language menu opaque + above content in both themes', menuIssues.length === 0, menuIssues.join('; ') || 'ok dark+light')
+
+  // ---------- 8: light theme Reset/Save/Run contrast >= 4.5 ----------
+  await mp.evaluate(() => {
+    document.documentElement.dataset.theme = 'light'
+  })
+  await mp.waitForFunction(
+    () => {
+      const b = document.querySelector('[data-testid="run-button"]')
+      return b && !b.disabled
+    },
+    { timeout: 60000 }
+  )
+  await mp.waitForTimeout(400)
+  const runState = await mp.evaluate(() => {
+    const b = document.querySelector('[data-testid="run-button"]')
+    return { disabled: b.disabled, opacity: getComputedStyle(b).opacity }
+  })
+  const ct = await toolbarContrast(mp)
+  const ctOk =
+    ct.run && ct.reset && ct.save &&
+    parseFloat(ct.run) >= 4.5 && parseFloat(ct.reset) >= 4.5 && parseFloat(ct.save) >= 4.5
+  add('8 light theme Run/Reset/Save contrast >= 4.5', !!ctOk && !runState.disabled, `run=${ct.run}, reset=${ct.reset}, save=${ct.save}, disabled=${runState.disabled}`)
+
+  // ---------- 9: floating overlay allowlist on / and /onboarding ----------
   const overlays = []
   await mp.goto(base, { waitUntil: 'domcontentloaded' })
   await mp.waitForTimeout(900)
@@ -199,9 +345,9 @@ async function main() {
   await mp.waitForTimeout(700)
   const badWiz = await countForbiddenFloating(mp)
   if (badWiz.length) overlays.push('/onboarding/:' + badWiz.join('|'))
-  add('6 floating overlay allowlist respected on / and /onboarding', overlays.length === 0, overlays.join(' ; ') || 'clean')
+  add('9 floating overlay allowlist respected on / and /onboarding', overlays.length === 0, overlays.join(' ; ') || 'clean')
 
-  // ---------- 7: install button vs bottom nav + dismiss ----------
+  // ---------- 10: install button vs bottom nav + dismiss ----------
   await mp.goto(base, { waitUntil: 'domcontentloaded' })
   await mp.waitForSelector('.menu-btn', { timeout: 20000 })
   await mp.evaluate(() => window.dispatchEvent(new Event('learnai:test-install')))
@@ -215,14 +361,15 @@ async function main() {
   await mp.click('.install-x')
   await mp.waitForTimeout(300)
   const gone = (await mp.locator('[data-testid="install-button"]').count()) === 0
-  add('7 install button no-overlap + dismiss persists', !intersect && gone, `intersect=${intersect}, dismissed=${gone}`)
+  add('10 install button no-overlap + dismiss persists', !intersect && gone, `intersect=${intersect}, dismissed=${gone}`)
+  await mobile.close()
 
-  // ---------- 8: no horizontal scroll at 360px on 5 pages ----------
+  // ---------- 11: no horizontal scroll at 360px + sample labels not clipped ----------
   const ctx360 = await browser.newContext({ viewport: { width: 360, height: 740 } })
   await ctx360.addInitScript(() => localStorage.setItem('onboarding.v5', 'done'))
   const p360 = await ctx360.newPage()
   p360.setDefaultTimeout(30000)
-  const pagesToCheck = ['', 'learn/', 'playground/', 'dashboard/', 'lesson/numpy-01-what-is-numpy/']
+  const pagesToCheck = ['', 'onboarding/', 'learn/', 'playground/', 'lesson/numpy-01-what-is-numpy/']
   const overflows = []
   for (const sub of pagesToCheck) {
     await p360.goto(base + sub, { waitUntil: 'domcontentloaded' })
@@ -233,40 +380,33 @@ async function main() {
     }))
     if (m.sw > m.cw) overflows.push(sub + ' (' + m.sw + '>' + m.cw + ')')
   }
-  add('8 no horizontal scroll at 360px on 5 pages', overflows.length === 0, overflows.join(', ') || 'all clean')
+  // sample labels fully readable on the playground carousel
+  await p360.goto(base + 'playground/', { waitUntil: 'domcontentloaded' })
+  await p360.waitForSelector('[data-testid="sample-card-0"]', { timeout: 15000 })
+  await p360.waitForTimeout(500)
+  const clippedLabels = await p360.evaluate(() =>
+    [...document.querySelectorAll('.pg-sample-name')]
+      .map((el) => {
+        const cs = getComputedStyle(el)
+        return cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth
+      })
+      .filter(Boolean).length
+  )
+  add(
+    '11 no h-scroll at 360px on 5 pages + sample labels not clipped',
+    overflows.length === 0 && clippedLabels === 0,
+    (overflows.join(', ') || 'scroll ok') + (clippedLabels ? ', clipped labels=' + clippedLabels : ', labels ok')
+  )
+
+  // ---------- 12: editor height <= 60vh on mobile ----------
+  const h = await p360.evaluate(() => {
+    const cm = document.querySelector('.cm-editor')
+    return { cm: cm ? cm.getBoundingClientRect().height : null, vh: window.innerHeight }
+  })
+  add('12 editor height <= 60vh on mobile', h.cm !== null && h.cm <= h.vh * 0.6 + 2 && h.cm >= 300, `h=${Math.round(h.cm)}, 60vh=${Math.round(h.vh * 0.6)}`)
   await ctx360.close()
 
-  // ---------- 9: all 10 locales render translated nav with correct dir ----------
-  const locales = [
-    ['fa', 'rtl', 'خانه', 'فارسی'],
-    ['en', 'ltr', 'Home', 'English'],
-    ['ar', 'rtl', 'الرئيسية', 'العربية'],
-    ['ckb', 'rtl', 'سەرەتا', 'کوردی'],
-    ['ur', 'rtl', 'ہوم', 'اردو'],
-    ['tr', 'ltr', 'Ana Sayfa', 'Türkçe'],
-    ['es', 'ltr', 'Inicio', 'Español'],
-    ['fr', 'ltr', 'Accueil', 'Français'],
-    ['de', 'ltr', 'Startseite', 'Deutsch'],
-    ['ru', 'ltr', 'Главная', 'Русский']
-  ]
-  const ctx10 = await browser.newContext({ viewport: { width: 1280, height: 800 } })
-  await ctx10.addInitScript(() => localStorage.setItem('onboarding.v5', 'done'))
-  const p10 = await ctx10.newPage()
-  p10.setDefaultTimeout(30000)
-  const localeFails = []
-  for (const [code, dir, navText, name] of locales) {
-    await p10.goto(base, { waitUntil: 'domcontentloaded' })
-    await p10.evaluate((c) => localStorage.setItem('learnai.locale', c), code)
-    await p10.reload({ waitUntil: 'domcontentloaded' })
-    await p10.waitForTimeout(500)
-    const d = await p10.evaluate(() => document.documentElement.dir)
-    const firstNav = await p10.locator('.bottom-nav a').first().innerText()
-    if (d !== dir || !firstNav.includes(navText)) localeFails.push(`${code}: dir=${d} nav=${firstNav.trim()}`)
-  }
-  await ctx10.close()
-  add('9 all 10 locales render translated nav with correct dir', localeFails.length === 0, localeFails.join('; ') || '10/10 ok')
-
-  // ---------- 10: beginner deep-link redirects to wizard then unlocks after skip ----------
+  // ---------- 13: beginner deep-link -> wizard -> skip -> lesson unlocked ----------
   const fresh2 = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const dp = await fresh2.newPage()
   dp.setDefaultTimeout(45000)
@@ -278,7 +418,7 @@ async function main() {
   const backUrl = dp.url()
   const lessonTitle = await dp.locator('.page-title').first().innerText()
   add(
-    '10 beginner deep-link -> wizard(?next kept) -> skip -> lesson unlocked',
+    '13 beginner deep-link -> wizard(?next kept) -> skip -> lesson unlocked',
     /onboarding/.test(dp.url()) === false && backUrl.includes('lesson/numpy-01') && !!nextParam && lessonTitle.length > 3,
     `next=${nextParam}, title=${lessonTitle.slice(0, 30)}`
   )

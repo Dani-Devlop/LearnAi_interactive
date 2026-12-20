@@ -406,7 +406,8 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 /* ---------- BUG-5: install button above bottom nav ---------- */
 .install-float {
   position: fixed;
-  bottom: calc(76px + env(safe-area-inset-bottom) + 12px);
+  /* V-5/SMOKE-10: bottom nav is ~91px tall — 104px keeps a 12px+ gap */
+  bottom: calc(104px + env(safe-area-inset-bottom));
   inset-inline-end: 16px;
   z-index: 80;
   display: flex;
