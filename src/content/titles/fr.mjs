@@ -174,6 +174,46 @@ export const TITLES = {
   "g": "Transforme des données longues en résumé compact lignes-contre-colonnes et gère les cellules vides avec fill_value.",
   "t": "Tableaux croisés avec pivot_table"
  },
+ "pandas-15-project-real-data": {
+  "g": "Construis un dataset déterministe de 20 lignes et extrais-en de vrais résumés avec groupby et pivot_table.",
+  "t": "Projet : analyser un jeu de données simulé"
+ },
+ "pandas-16-excel": {
+  "g": "À la fin de cette leçon, tu écris une table dans un fichier xlsx puis la relis, tu choisis le nom de la feuille et tu sais quand Excel est le bon format d'échange.",
+  "t": "Lire et écrire Excel"
+ },
+ "pandas-17-json-sql": {
+  "g": "À la fin de cette leçon, tu vas et viens en JSON, tu construis une vraie base de données avec sqlite3 et tu vois le résultat d'une requête SQL atterrir directement dans un DataFrame.",
+  "t": "JSON et SQL : deux autres portes"
+ },
+ "pandas-18-index-reset": {
+  "g": "À la fin de cette leçon, tu transformes une colonne en index, tu récupères une valeur par étiquette avec loc et tu remets tout en numéros simples avec reset_index.",
+  "t": "L'index : set_index et reset_index"
+ },
+ "pandas-19-dupes-dtypes": {
+  "g": "À la fin de cette leçon, tu trouves et supprimes les lignes en double, tu inspectes les dtypes des colonnes et tu convertis les types pour préparer les données.",
+  "t": "Doublons et dtypes"
+ },
+ "pandas-20-strings": {
+  "g": "À la fin de cette leçon, tu travailles une colonne entière de texte avec l'accesseur .str : majuscules, longueur, slicing, remplacement et recherche — sans une seule boucle.",
+  "t": "str : la boîte à outils du texte"
+ },
+ "pandas-21-apply-map": {
+  "g": "À la fin de cette leçon, tu fais tourner ta propre fonction sur une colonne avec map, sur des lignes avec apply, et tu construis de nouvelles colonnes sans danger avec assign.",
+  "t": "apply et map : ta fonction sur les données"
+ },
+ "pandas-22-groupby-transform": {
+  "g": "À la fin de cette leçon, tu comprends agg face à transform, tu diffuse la moyenne de chaque groupe sur toutes ses lignes et tu calcules l'« écart à la moyenne du groupe ».",
+  "t": "groupby + transform"
+ },
+ "pandas-23-melt-crosstab": {
+  "g": "À la fin de cette leçon, tu fais passer une table large au format long avec melt, tu construis une table de fréquences à deux colonnes avec crosstab et tu sais à quoi sert chaque format.",
+  "t": "melt et crosstab : long et large"
+ },
+ "pandas-24-concat": {
+  "g": "À la fin de cette leçon, tu colles des tables l'une sous l'autre (axis=0) et côte à côte (axis=1), tu utilises ignore_index au bon moment et tu gères les colonnes dépareillées.",
+  "t": "concat : coller des tables"
+ },
  "python-00-think": {
   "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
   "t": "Penser comme un ordinateur"

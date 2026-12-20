@@ -174,6 +174,46 @@ export const TITLES = {
   "g": "把长表数据变成紧凑的「行对列」汇总，并用 fill_value 处理空单元格。",
   "t": "用 pivot_table 做透视表"
  },
+ "pandas-15-project-real-data": {
+  "g": "构建一个确定的 20 行数据集，并用 groupby 和 pivot_table 从中提取真实的汇总。",
+  "t": "项目：分析一份模拟数据集"
+ },
+ "pandas-16-excel": {
+  "g": "学完本课，你可以把表格写入 xlsx 文件再读回来、指定工作表名称，并知道 Excel 何时是合适的交换格式。",
+  "t": "读写 Excel"
+ },
+ "pandas-17-json-sql": {
+  "g": "学完本课，你将往返于 JSON、用 sqlite3 建一个真正的数据库，并看到 SQL 查询结果直接落进 DataFrame。",
+  "t": "JSON 与 SQL：另外两扇门"
+ },
+ "pandas-18-index-reset": {
+  "g": "学完本课，你将把一列变成索引、用 loc 按标签取值，并用 reset_index 把一切还原成普通编号。",
+  "t": "索引：set_index 与 reset_index"
+ },
+ "pandas-19-dupes-dtypes": {
+  "g": "学完本课，你将找到并删除重复行、检查各列 dtype，并转换类型为分析做准备。",
+  "t": "重复行与 dtype"
+ },
+ "pandas-20-strings": {
+  "g": "学完本课，你将用 .str 访问器处理整列文本：大写、长度、切片、替换和搜索——一个循环都不写。",
+  "t": "str：文本工具箱"
+ },
+ "pandas-21-apply-map": {
+  "g": "学完本课，你将用 map 对列、用 apply 对行运行自己的函数，并用 assign 安全地构建新列。",
+  "t": "apply 与 map：把你的函数用在使用者数据上"
+ },
+ "pandas-22-groupby-transform": {
+  "g": "学完本课，你将分清 agg 与 transform，把每组的均值广播回该组的每一行，并计算「与组均值的偏差」。",
+  "t": "groupby + transform"
+ },
+ "pandas-23-melt-crosstab": {
+  "g": "学完本课，你将用 melt 把宽表变成长格式、用 crosstab 构建两列的频数表，并明白每种格式的用途。",
+  "t": "melt 与 crosstab：长格式与宽格式"
+ },
+ "pandas-24-concat": {
+  "g": "学完本课，你将把表上下粘合（axis=0）与左右并排（axis=1）、在对的时机使用 ignore_index，并处理列不齐的情况。",
+  "t": "concat：粘合表"
+ },
  "python-00-think": {
   "g": "学完本课，你将理解编程就是把大任务拆成一串有顺序的小步骤，并能编写和运行一个简单的四步算法。",
   "t": "像计算机一样思考"

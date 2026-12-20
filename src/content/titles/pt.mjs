@@ -174,6 +174,46 @@ export const TITLES = {
   "g": "Transforme dados longos em um resumo compacto de linhas-versus-colunas e trate células vazias com fill_value.",
   "t": "Tabelas dinâmicas com pivot_table"
  },
+ "pandas-15-project-real-data": {
+  "g": "Construa um dataset determinístico de 20 linhas e extraia resumos reais dele com groupby e pivot_table.",
+  "t": "Projeto: analisando um dataset simulado"
+ },
+ "pandas-16-excel": {
+  "g": "Ao final desta lição você escreve uma tabela em um arquivo xlsx e lê de volta, escolhe o nome da planilha e sabe quando Excel é o formato certo de intercâmbio.",
+  "t": "Lendo e escrevendo Excel"
+ },
+ "pandas-17-json-sql": {
+  "g": "Ao final desta lição você vai e volta com JSON, constrói um banco de dados real com sqlite3 e vê o resultado de uma consulta SQL pousar direto em um DataFrame.",
+  "t": "JSON e SQL: mais duas portas"
+ },
+ "pandas-18-index-reset": {
+  "g": "Ao final desta lição você transforma uma coluna em índice, busca um valor pelo rótulo com loc e devolve tudo a números simples com reset_index.",
+  "t": "O índice: set_index e reset_index"
+ },
+ "pandas-19-dupes-dtypes": {
+  "g": "Ao final desta lição você encontra e descarta linhas duplicadas, inspeciona os dtypes das colunas e converte tipos para preparar os dados.",
+  "t": "Duplicatas e dtypes"
+ },
+ "pandas-20-strings": {
+  "g": "Ao final desta lição você trabalha uma coluna inteira de texto com o acessador .str: maiúsculas, comprimento, fatias, substituição e busca — sem um único laço.",
+  "t": "str: a caixa de ferramentas de texto"
+ },
+ "pandas-21-apply-map": {
+  "g": "Ao final desta lição você roda a sua própria função em uma coluna com map, em linhas com apply, e constrói novas colunas com segurança com assign.",
+  "t": "apply e map: a sua função sobre os dados"
+ },
+ "pandas-22-groupby-transform": {
+  "g": "Ao final desta lição você entende agg versus transform, espalha a média de cada grupo sobre todas as linhas dele e calcula o «desvio da média do grupo».",
+  "t": "groupby + transform"
+ },
+ "pandas-23-melt-crosstab": {
+  "g": "Ao final desta lição você leva uma tabela larga ao formato longo com melt, constrói uma tabela de frequência de duas colunas com crosstab e sabe para que serve cada formato.",
+  "t": "melt e crosstab: longo e largo"
+ },
+ "pandas-24-concat": {
+  "g": "Ao final desta lição você cola tabelas uma embaixo da outra (axis=0) e lado a lado (axis=1), usa ignore_index no momento certo e lida com colunas que não combinam.",
+  "t": "concat: colando tabelas"
+ },
  "python-00-think": {
   "g": "Ao final desta lição você entenderá que programar é dividir uma tarefa grande em passos pequenos e ordenados, e escreverá e executará um algoritmo simples de quatro passos.",
   "t": "Pense como um computador"

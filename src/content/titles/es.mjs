@@ -174,6 +174,46 @@ export const TITLES = {
   "g": "Convierte datos largos en un resumen compacto filas-contra-columnas y maneja celdas vacías con fill_value.",
   "t": "Tablas dinámicas con pivot_table"
  },
+ "pandas-15-project-real-data": {
+  "g": "Construye un dataset determinista de 20 filas y extrae resúmenes reales de él con groupby y pivot_table.",
+  "t": "Proyecto: analizando un conjunto de datos simulado"
+ },
+ "pandas-16-excel": {
+  "g": "Al final de esta lección puedes escribir una tabla en un archivo xlsx y leerla de vuelta, elegir el nombre de la hoja y saber cuándo Excel es el formato adecuado para intercambiar datos.",
+  "t": "Leer y escribir Excel"
+ },
+ "pandas-17-json-sql": {
+  "g": "Al final de esta lección vas y vienes con JSON, construyes una base de datos real con sqlite3 y ves el resultado de una consulta SQL aterrizar directamente en un DataFrame.",
+  "t": "JSON y SQL: dos puertas más"
+ },
+ "pandas-18-index-reset": {
+  "g": "Al final de esta lección conviertes una columna en el índice, traes un valor por etiqueta con loc y devuelves todo a números planos con reset_index.",
+  "t": "El índice: set_index y reset_index"
+ },
+ "pandas-19-dupes-dtypes": {
+  "g": "Al final de esta lección encuentras y eliminas filas duplicadas, inspeccionas los dtypes de las columnas y conviertes tipos para preparar los datos.",
+  "t": "Duplicados y dtypes"
+ },
+ "pandas-20-strings": {
+  "g": "Al final de esta lección trabajas una columna entera de texto con el accesor .str: mayúsculas, longitud, slicing, reemplazo y búsqueda — sin un solo bucle.",
+  "t": "str: la caja de herramientas de texto"
+ },
+ "pandas-21-apply-map": {
+  "g": "Al final de esta lección ejecutas tu propia función sobre una columna con map, sobre filas con apply, y construyes columnas nuevas de forma segura con assign.",
+  "t": "apply y map: tu función sobre los datos"
+ },
+ "pandas-22-groupby-transform": {
+  "g": "Al final de esta lección entiendes agg frente a transform, difundes la media de cada grupo sobre todas sus filas y calculas la «desviación respecto a la media del grupo».",
+  "t": "groupby + transform"
+ },
+ "pandas-23-melt-crosstab": {
+  "g": "Al final de esta lección pasas una tabla ancha a formato largo con melt, construyes una tabla de frecuencias de dos columnas con crosstab y sabes para qué sirve cada formato.",
+  "t": "melt y crosstab: largo y ancho"
+ },
+ "pandas-24-concat": {
+  "g": "Al final de esta lección pegas tablas una debajo de otra (axis=0) y lado a lado (axis=1), usas ignore_index en el momento justo y gestionas columnas que no coinciden.",
+  "t": "concat: pegando tablas"
+ },
  "python-00-think": {
   "g": "Al final de esta lección entenderás que programar consiste en dividir una tarea grande en pasos pequeños y ordenados, y escribirás y ejecutarás un algoritmo sencillo de cuatro pasos.",
   "t": "Piensa como una computadora"

@@ -174,6 +174,46 @@ export const TITLES = {
   "g": "Verwandle lange Daten in eine kompakte Zeilen-gegen-Spalten-Zusammenfassung und behandle leere Zellen mit fill_value.",
   "t": "Pivot-Tabellen mit pivot_table"
  },
+ "pandas-15-project-real-data": {
+  "g": "Baue einen deterministischen 20-Zeilen-Datensatz und ziehe mit groupby und pivot_table echte Zusammenfassungen daraus.",
+  "t": "Projekt: einen simulierten Datensatz analysieren"
+ },
+ "pandas-16-excel": {
+  "g": "Am Ende dieser Lektion schreibst du eine Tabelle in eine xlsx-Datei und liest sie zurück, wählst den Blattnamen und weißt, wann Excel das richtige Austauschformat ist.",
+  "t": "Excel lesen und schreiben"
+ },
+ "pandas-17-json-sql": {
+  "g": "Am Ende dieser Lektion gehst du zu/von JSON, baust mit sqlite3 eine echte Datenbank und siehst, wie das Ergebnis einer SQL-Abfrage direkt in einem DataFrame landet.",
+  "t": "JSON und SQL: zwei weitere Tore"
+ },
+ "pandas-18-index-reset": {
+  "g": "Am Ende dieser Lektion machst du eine Spalte zum Index, holst einen Wert per Label mit loc und bringst mit reset_index alles auf einfache Nummern zurück.",
+  "t": "Der Index: set_index und reset_index"
+ },
+ "pandas-19-dupes-dtypes": {
+  "g": "Am Ende dieser Lektion findest und entfernst du doppelte Zeilen, prüfst die dtypes der Spalten und wandelst Typen um, um Daten vorzubereiten.",
+  "t": "Duplikate und dtypes"
+ },
+ "pandas-20-strings": {
+  "g": "Am Ende dieser Lektion bearbeitest du eine ganze Textspalte mit dem .str-Zugriff: Großbuchstaben, Länge, Slicing, Ersetzen und Suchen — ohne eine einzige Schleife.",
+  "t": "str: Der Text-Werkzeugkasten"
+ },
+ "pandas-21-apply-map": {
+  "g": "Am Ende dieser Lektion startest du deine eigene Funktion mit map auf einer Spalte, mit apply auf Zeilen, und baust mit assign sicher neue Spalten.",
+  "t": "apply und map: deine Funktion auf Daten"
+ },
+ "pandas-22-groupby-transform": {
+  "g": "Am Ende dieser Lektion verstehst du agg gegen transform, sendest den Mittelwert jeder Gruppe an alle ihre Zeilen und berechnest die «Abweichung vom Gruppenmittel».",
+  "t": "groupby + transform"
+ },
+ "pandas-23-melt-crosstab": {
+  "g": "Am Ende dieser Lektion bringst du eine breite Tabelle mit melt ins lange Format, baust mit crosstab eine Zweispalten-Frequenztabelle und weißt, wofür jedes Format gut ist.",
+  "t": "melt und crosstab: lang und breit"
+ },
+ "pandas-24-concat": {
+  "g": "Am Ende dieser Lektion klebst du Tabellen untereinander (axis=0) und nebeneinander (axis=1), setzt ignore_index im richtigen Moment ein und handhabst ungleiche Spalten.",
+  "t": "concat: Tabellen zusammenkleben"
+ },
  "python-00-think": {
   "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
   "t": "Denke wie ein Computer"
