@@ -134,6 +134,46 @@ export const TITLES = {
   "g": "Verstehe das CSV-Format und mache aus Daten mit read_csv und StringIO einen DataFrame.",
   "t": "Daten aus einer CSV lesen"
  },
+ "pandas-05-select-columns": {
+  "g": "Wähle eine Spalte als Series und mehrere Spalten als einen kleineren DataFrame.",
+  "t": "Spalten auswählen"
+ },
+ "pandas-06-loc-iloc": {
+  "g": "Verstehe den Unterschied zwischen Index-Label und Positionsnummer und nimm mit loc und iloc jede beliebige Zeile oder Zelle.",
+  "t": "Zeilen mit loc und iloc auswählen"
+ },
+ "pandas-07-filter-rows": {
+  "g": "Wähle die Zeilen, die eine Bedingung erfüllen, und verbinde zwei Bedingungen mit &.",
+  "t": "Zeilen nach einer Bedingung filtern"
+ },
+ "pandas-08-sorting": {
+  "g": "Sortiere eine Tabelle nach einer Spalte in beide Richtungen und baue danach den Index neu auf.",
+  "t": "Sortieren mit sort_values"
+ },
+ "pandas-09-groupby": {
+  "g": "Gruppiere Zeilen nach einer Spalte und berechne für jede Gruppe eine Summe oder einen Mittelwert.",
+  "t": "Gruppieren mit groupby"
+ },
+ "pandas-10-aggregation": {
+  "g": "Verstehe Aggregation und hole mit fertigen Funktionen und agg mehrere Zusammenfassungen auf einmal.",
+  "t": "Aggregationsfunktionen: sum, mean, count und agg"
+ },
+ "pandas-11-missing-data": {
+  "g": "Finde die leeren Zellen und entscheide: mit fillna füllen oder mit dropna Zeilen wegwerfen.",
+  "t": "Fehlende Werte: isna, fillna und dropna"
+ },
+ "pandas-12-project-sales": {
+  "g": "Wende jede Fähigkeit des Kurses auf eine realistische Verkaufstabelle an und baue einen Drei-Zeilen-Bericht.",
+  "t": "Projekt: Verkaufsdaten analysieren"
+ },
+ "pandas-13-merge-join": {
+  "g": "Nähe zwei Tabellen über eine gemeinsame Spalte mit merge zusammen und stapel mehrere Tabellen mit concat.",
+  "t": "Tabellen mit merge und concat kombinieren"
+ },
+ "pandas-14-pivot-table": {
+  "g": "Verwandle lange Daten in eine kompakte Zeilen-gegen-Spalten-Zusammenfassung und behandle leere Zellen mit fill_value.",
+  "t": "Pivot-Tabellen mit pivot_table"
+ },
  "python-00-think": {
   "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
   "t": "Denke wie ein Computer"

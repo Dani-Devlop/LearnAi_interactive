@@ -134,6 +134,46 @@ export const TITLES = {
   "g": "了解 CSV 格式，并用 read_csv 和 StringIO 把数据变成 DataFrame。",
   "t": "从 CSV 读取数据"
  },
+ "pandas-05-select-columns": {
+  "g": "把一列选成 Series，把多列选成一个更小的 DataFrame。",
+  "t": "选择列"
+ },
+ "pandas-06-loc-iloc": {
+  "g": "理解索引标签与位置编号的区别，并用 loc 和 iloc 取出任意行或单元格。",
+  "t": "用 loc 和 iloc 选择行"
+ },
+ "pandas-07-filter-rows": {
+  "g": "挑出满足条件的行，并用 & 组合两个条件。",
+  "t": "按条件筛选行"
+ },
+ "pandas-08-sorting": {
+  "g": "按一列以任意方向给表排序，并在之后重建索引。",
+  "t": "用 sort_values 排序"
+ },
+ "pandas-09-groupby": {
+  "g": "按一列给行分组，并为每一组计算总和或均值。",
+  "t": "用 groupby 分组"
+ },
+ "pandas-10-aggregation": {
+  "g": "理解聚合的含义，用现成函数和 agg 一次性拿到多个汇总。",
+  "t": "聚合函数：sum、mean、count 与 agg"
+ },
+ "pandas-11-missing-data": {
+  "g": "找出空单元格，并选择用 fillna 填充还是用 dropna 删除行。",
+  "t": "缺失值：isna、fillna 与 dropna"
+ },
+ "pandas-12-project-sales": {
+  "g": "把课程的每项技能应用到一张真实的销售表上，并做出三行代码的报表。",
+  "t": "项目：分析销售数据"
+ },
+ "pandas-13-merge-join": {
+  "g": "用 merge 沿共享列缝合两张表，用 concat 把多张表堆叠在一起。",
+  "t": "用 merge 和 concat 组合表"
+ },
+ "pandas-14-pivot-table": {
+  "g": "把长表数据变成紧凑的「行对列」汇总，并用 fill_value 处理空单元格。",
+  "t": "用 pivot_table 做透视表"
+ },
  "python-00-think": {
   "g": "学完本课，你将理解编程就是把大任务拆成一串有顺序的小步骤，并能编写和运行一个简单的四步算法。",
   "t": "像计算机一样思考"

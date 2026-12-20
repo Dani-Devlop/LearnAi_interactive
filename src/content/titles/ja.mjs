@@ -134,6 +134,46 @@ export const TITLES = {
   "g": "CSV 形式を理解し、read_csv と StringIO でデータを DataFrame に変換します。",
   "t": "CSV からデータを読む"
  },
+ "pandas-05-select-columns": {
+  "g": "1 列を Series として選び、複数の列をより小さな DataFrame として取り出します。",
+  "t": "列の選択"
+ },
+ "pandas-06-loc-iloc": {
+  "g": "インデックスラベルと位置番号の違いを理解し、loc と iloc で任意の行やセルを取り出します。",
+  "t": "loc と iloc で行を選ぶ"
+ },
+ "pandas-07-filter-rows": {
+  "g": "条件を満たす行を選び、& で 2 つの条件を組み合わせます。",
+  "t": "条件で行を絞り込む"
+ },
+ "pandas-08-sorting": {
+  "g": "1 つの列を基準に表をどちらの向きにも並べ替え、その後にインデックスを再構築します。",
+  "t": "sort_values で並べ替え"
+ },
+ "pandas-09-groupby": {
+  "g": "1 つの列で行をグループ化し、グループごとに合計や平均を計算します。",
+  "t": "groupby でグループ化"
+ },
+ "pandas-10-aggregation": {
+  "g": "集計とは何かを理解し、組み込み関数と agg で複数のサマリーを一度に取り出します。",
+  "t": "集計関数：sum・mean・count・agg"
+ },
+ "pandas-11-missing-data": {
+  "g": "空のセルを見つけ、fillna で埋めるか dropna で行を削除するかを選びます。",
+  "t": "欠損値：isna・fillna・dropna"
+ },
+ "pandas-12-project-sales": {
+  "g": "コースの全スキルを現実的な売上表に適用し、3 行のレポートを作ります。",
+  "t": "プロジェクト：売上データの分析"
+ },
+ "pandas-13-merge-join": {
+  "g": "merge で共有列を手がかりに 2 つの表を縫い合わせ、concat で複数の表を積み重ねます。",
+  "t": "merge と concat で表を組み合わせる"
+ },
+ "pandas-14-pivot-table": {
+  "g": "縦長データをコンパクトな行×列のサマリーに変え、fill_value で空セルを処理します。",
+  "t": "pivot_table でピボット表"
+ },
  "python-00-think": {
   "g": "このレッスンの終わりには、プログラミングとは大きな課題を順番のついた小さなステップに分解することだと理解し、簡単な 4 ステップのアルゴリズムを書いて実行できるようになります。",
   "t": "コンピュータのように考える"

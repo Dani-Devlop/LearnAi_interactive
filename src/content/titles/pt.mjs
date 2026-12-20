@@ -134,6 +134,46 @@ export const TITLES = {
   "g": "Entenda o formato CSV e transforme dados em um DataFrame com read_csv e StringIO.",
   "t": "Lendo dados de um CSV"
  },
+ "pandas-05-select-columns": {
+  "g": "Selecione uma coluna como Series e várias colunas como um DataFrame menor.",
+  "t": "Selecionando colunas"
+ },
+ "pandas-06-loc-iloc": {
+  "g": "Entenda a diferença entre rótulo de índice e número de posição, e pegue qualquer linha ou célula com loc e iloc.",
+  "t": "Selecionando linhas com loc e iloc"
+ },
+ "pandas-07-filter-rows": {
+  "g": "Escolha as linhas que satisfazem uma condição e combine duas condições com &.",
+  "t": "Filtrando linhas com uma condição"
+ },
+ "pandas-08-sorting": {
+  "g": "Ordene uma tabela por uma coluna em qualquer direção e reconstrua o índice depois.",
+  "t": "Ordenando com sort_values"
+ },
+ "pandas-09-groupby": {
+  "g": "Agrupe linhas por uma coluna e calcule uma soma ou média para cada grupo.",
+  "t": "Agrupando com groupby"
+ },
+ "pandas-10-aggregation": {
+  "g": "Entenda agregação e consiga vários resumos de uma vez com funções prontas e agg.",
+  "t": "Funções de agregação: sum, mean, count e agg"
+ },
+ "pandas-11-missing-data": {
+  "g": "Encontre as células vazias e escolha entre preenchê-las com fillna ou descartar linhas com dropna.",
+  "t": "Valores ausentes: isna, fillna e dropna"
+ },
+ "pandas-12-project-sales": {
+  "g": "Aplique cada habilidade do curso a uma tabela de vendas realista e construa um relatório de três linhas.",
+  "t": "Projeto: analisando dados de vendas"
+ },
+ "pandas-13-merge-join": {
+  "g": "Costure duas tabelas em uma coluna compartilhada com merge e empilhe várias tabelas com concat.",
+  "t": "Combinando tabelas com merge e concat"
+ },
+ "pandas-14-pivot-table": {
+  "g": "Transforme dados longos em um resumo compacto de linhas-versus-colunas e trate células vazias com fill_value.",
+  "t": "Tabelas dinâmicas com pivot_table"
+ },
  "python-00-think": {
   "g": "Ao final desta lição você entenderá que programar é dividir uma tarefa grande em passos pequenos e ordenados, e escreverá e executará um algoritmo simples de quatro passos.",
   "t": "Pense como um computador"

@@ -134,6 +134,46 @@ export const TITLES = {
   "g": "Comprends le format CSV et transforme des données en DataFrame avec read_csv et StringIO.",
   "t": "Lire des données depuis un CSV"
  },
+ "pandas-05-select-columns": {
+  "g": "Sélectionne une colonne comme Series et plusieurs colonnes comme un DataFrame plus petit.",
+  "t": "Sélectionner des colonnes"
+ },
+ "pandas-06-loc-iloc": {
+  "g": "Comprends la différence entre étiquette d'index et numéro de position, et prends n'importe quelle ligne ou cellule avec loc et iloc.",
+  "t": "Sélectionner des lignes avec loc et iloc"
+ },
+ "pandas-07-filter-rows": {
+  "g": "Choisis les lignes qui satisfont une condition et combine deux conditions avec &.",
+  "t": "Filtrer des lignes avec une condition"
+ },
+ "pandas-08-sorting": {
+  "g": "Trie une table selon une colonne dans l'un ou l'autre sens et reconstruis l'index ensuite.",
+  "t": "Trier avec sort_values"
+ },
+ "pandas-09-groupby": {
+  "g": "Groupe des lignes selon une colonne et calcule une somme ou une moyenne pour chaque groupe.",
+  "t": "Grouper avec groupby"
+ },
+ "pandas-10-aggregation": {
+  "g": "Comprends l'agrégation et obtiens plusieurs résumés d'un coup avec les fonctions prêtes et agg.",
+  "t": "Fonctions d'agrégation : sum, mean, count et agg"
+ },
+ "pandas-11-missing-data": {
+  "g": "Repère les cellules vides et choisis entre les remplir avec fillna ou supprimer des lignes avec dropna.",
+  "t": "Valeurs manquantes : isna, fillna et dropna"
+ },
+ "pandas-12-project-sales": {
+  "g": "Applique toutes les compétences du cours à une table de ventes réaliste et construis un rapport en trois lignes.",
+  "t": "Projet : analyser des données de ventes"
+ },
+ "pandas-13-merge-join": {
+  "g": "Couds deux tables sur une colonne partagée avec merge et empile plusieurs tables avec concat.",
+  "t": "Combiner des tables avec merge et concat"
+ },
+ "pandas-14-pivot-table": {
+  "g": "Transforme des données longues en résumé compact lignes-contre-colonnes et gère les cellules vides avec fill_value.",
+  "t": "Tableaux croisés avec pivot_table"
+ },
  "python-00-think": {
   "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
   "t": "Penser comme un ordinateur"
