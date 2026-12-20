@@ -11,9 +11,9 @@ import { Vazirmatn, Inter, Noto_Sans_SC, Noto_Sans_Devanagari, Noto_Sans_JP, Jet
    Noto Sans Devanagari hi; Noto Sans JP ja; Inter latin/cyrillic for the rest. */
 const vazir = Vazirmatn({ subsets: ['arabic'], display: 'swap', variable: '--font-vazir' })
 const inter = Inter({ subsets: ['latin', 'cyrillic'], display: 'swap', variable: '--font-inter' })
-const notoSC = Noto_Sans_SC({ display: 'swap', variable: '--font-noto-sc' })
+const notoSC = Noto_Sans_SC({ subsets: ['latin'], display: 'swap', variable: '--font-noto-sc' })
 const notoDev = Noto_Sans_Devanagari({ subsets: ['devanagari'], display: 'swap', variable: '--font-noto-dev' })
-const notoJP = Noto_Sans_JP({ display: 'swap', variable: '--font-noto-jp' })
+const notoJP = Noto_Sans_JP({ subsets: ['latin'], display: 'swap', variable: '--font-noto-jp' })
 const jetMono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-jet' })
 
 const bp = process.env.NEXT_PUBLIC_BASE_PATH || ''

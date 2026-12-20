@@ -45,6 +45,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # V-5: automated light/dark contrast audit of key controls (4.5:1)
+      - name: Contrast check (both themes)
+        run: npm run contrast
+
       # BUG-8: a broken build can never deploy — dead links fail the workflow
       - name: Check internal links
         run: npm run check-links

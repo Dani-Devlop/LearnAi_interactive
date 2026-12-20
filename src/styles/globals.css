@@ -5,6 +5,8 @@ html.fs-s { font-size: 14px; }
 html.fs-l { font-size: 18px; }
 
 :root {
+  --code-chrome: #131927; /* V-5: opaque editor toolbar background (dark theme) */
+  --grad-solid: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); /* V-5: white-text gradients always >= 4.5:1 */
   --bg: #0b1020;
   --bg2: #101731;
   --surface: rgba(255, 255, 255, 0.055);
@@ -29,13 +31,21 @@ html.fs-l { font-size: 18px; }
   --font-mono: var(--font-jet), 'Menlo', 'Consolas', monospace;
 }
 html[data-theme='light'] {
+  --code-chrome: #e9edf8; /* V-5: opaque editor toolbar background (light theme) */
+  /* V-5: darker gradient stops so gradient TEXT stays readable on light bg */
+  --grad: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #0e7490 100%);
+  /* V-5: darker status colors so chip/label text passes 4.5:1 on light surfaces */
+  --accent: #0e7490;
+  --warning: #b45309;
+  --success: #047857;
+  --danger: #b91c1c;
   --bg: #f2f5fc;
   --bg2: #ffffff;
   --surface: rgba(15, 23, 42, 0.045);
   --surface-2: rgba(15, 23, 42, 0.08);
   --border: rgba(15, 23, 42, 0.12);
   --text: #10162b;
-  --muted: #5a6a92;
+  --muted: #47536f;
   --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
 }
 /* v5 (V-2): per-locale font stacks — Vazirmatn fa; Noto Sans SC zh;
@@ -89,7 +99,7 @@ html[data-theme='light'] .sidebar { background: rgba(255, 255, 255, 0.8); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 8px 10px 16px; }
 .brand-logo {
   width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px;
-  background: var(--grad); display: grid; place-items: center;
+  background: var(--grad-solid); display: grid; place-items: center;
   font-weight: 800; font-size: 15px; color: #fff; letter-spacing: 0.5px;
   box-shadow: var(--glow);
 }
@@ -137,7 +147,7 @@ html[data-theme='light'] .topbar { background: rgba(255, 255, 255, 0.65); }
 /* language + theme switch */
 .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 2px; }
 .seg button { border: none; background: none; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 9px; cursor: pointer; transition: all 0.15s; }
-.seg button.active { background: var(--grad); color: #fff; }
+.seg button.active { background: var(--grad-solid); color: #fff; }
 .seg.seg-wrap { display: flex; flex-wrap: wrap; }
 /* D: 10-locale menu in the topbar */
 .locale-switcher { position: relative; display: inline-flex; }
@@ -163,8 +173,8 @@ html[data-theme='light'] .locale-menu { box-shadow: 0 18px 50px rgba(15, 23, 42,
 }
 .btn:hover { transform: translateY(-2px); background: var(--surface-2); }
 .btn:active { transform: translateY(0) scale(0.98); }
-.btn-primary { background: var(--grad); border: none; color: #fff; box-shadow: var(--glow); }
-.btn-primary:hover { box-shadow: 0 0 34px rgba(99, 102, 241, 0.65); background: var(--grad); }
+.btn-primary { background: var(--grad-solid); border: none; color: #fff; box-shadow: var(--glow); }
+.btn-primary:hover { box-shadow: 0 0 34px rgba(99, 102, 241, 0.65); background: var(--grad-solid); }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
 .btn-ghost:hover { color: var(--text); background: var(--surface); }
 .btn-sm { padding: 7px 13px; font-size: 13px; border-radius: 11px; }
@@ -181,6 +191,7 @@ html[data-theme='light'] .locale-menu { box-shadow: 0 18px 50px rgba(15, 23, 42,
 }
 .card.hover:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(99, 102, 241, 0.5); }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+html[data-theme='light'] .chip { background: rgba(15, 23, 42, 0.03); } /* V-5: keep chip text >= 4.5:1 on light */
 .chip.ok { color: var(--success); border-color: rgba(52, 211, 153, 0.4); }
 .chip.warn { color: var(--warning); border-color: rgba(251, 191, 36, 0.4); }
 .chip.info { color: var(--accent); border-color: rgba(34, 211, 238, 0.4); }
@@ -219,14 +230,14 @@ html[data-theme='light'] .locale-menu { box-shadow: 0 18px 50px rgba(15, 23, 42,
 .lock-card .big { font-size: 46px; margin-bottom: 14px; }
 
 /* ---------- Code editor ---------- */
-.code-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #0d1117; direction: ltr; text-align: left; }
+.code-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--code-chrome); direction: ltr; text-align: left; }
 .code-wrap .cm-editor { font-size: 13.5px; }
-.code-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border); flex-wrap: wrap; }
+.code-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--code-chrome); border-top: 1px solid var(--border); flex-wrap: wrap; }
 .output-box { background: #080c16; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-top: 12px; min-height: 52px; max-height: 420px; overflow: auto; direction: ltr; text-align: left; }
 .output-box pre { margin: 0; font-family: var(--font-mono); font-size: 13.5px; white-space: pre-wrap; word-break: break-word; color: #d3e2ff; }
 .output-box .err-line { color: var(--danger); }
 .output-box .plot-img { max-width: 100%; border-radius: 10px; margin: 10px 0; background: #fff; display: block; }
-.output-empty { color: var(--muted); font-size: 13.5px; }
+.output-empty { color: #8b98b8; font-size: 13.5px; }
 .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); display: inline-block; }
 .status-dot.on { background: var(--success); box-shadow: 0 0 8px var(--success); }
 .status-dot.busy { background: var(--warning); animation: pulse 1s infinite; }
@@ -596,7 +607,7 @@ html[dir='rtl'] .tree-chevron.open { transform: scaleX(-1) rotate(90deg); }
 .jump-item .ji-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- BUG-10: lesson header typography + uniform meta chips ---------- */
-.lesson-body .page-title { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+.lesson-body .page-title { color: var(--text); font-weight: 800; letter-spacing: -0.01em; }
 html[data-theme='light'] .lesson-body .page-title { color: #10162b; }
 .meta-row { gap: 8px; flex-wrap: wrap; align-items: stretch; }
 .meta-row .chip { min-height: 34px; padding: 6px 13px; flex-wrap: wrap; }

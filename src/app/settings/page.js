@@ -148,7 +148,7 @@ export default function SettingsPage() {
             style={{ display: 'none' }}
             onChange={(e) => e.target.files && doImport(e.target.files[0])}
           />
-          <button className="btn btn-sm" style={{ borderColor: 'rgba(248,113,113,.5)', color: 'var(--danger)' }} onClick={doReset}>
+          <button className="btn btn-sm" data-testid="settings-reset-btn" style={{ borderColor: 'rgba(248,113,113,.5)', color: 'var(--danger)' }} onClick={doReset}>
             {t('settings.resetBtn')}
           </button>
         </div>
