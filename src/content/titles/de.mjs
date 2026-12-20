@@ -14,6 +14,46 @@ export const TITLES = {
   "g": "Baue ein 2-D-Array und lies seine shape und dtype.",
   "t": "Zweidimensionale Arrays und Matrizen"
  },
+ "numpy-04-indexing-slicing": {
+  "g": "Erreiche einzelne Elemente per Indexierung und hole mit Slicing ein zusammenhängendes Stück des Arrays.",
+  "t": "Indexierung und Slicing"
+ },
+ "numpy-05-math-operations": {
+  "g": "Führe Addition, Multiplikation und Potenz auf einem ganzen Array aus und begreife, wie sich Python-Listen unterscheiden.",
+  "t": "Elementweise Mathematik"
+ },
+ "numpy-06-reshape": {
+  "g": "Verwandle mit reshape ein 1-D-Array in eine Matrix und lerne die goldene Regel der Dimensionen.",
+  "t": "Form ändern mit reshape"
+ },
+ "numpy-07-special-arrays": {
+  "g": "Nutze vier fertige Array-Fabriken, um Arrays ohne getippte Liste zu bauen.",
+  "t": "Spezielle Arrays: zeros, ones, arange, linspace"
+ },
+ "numpy-08-copy-view": {
+  "g": "Verstehe, warum das Bearbeiten eines Slices das Originalarray verändern kann und wie copy das verhindert.",
+  "t": "Kopie gegen Ansicht"
+ },
+ "numpy-09-broadcasting": {
+  "g": "Führe mit Broadcasting Operationen zwischen Arrays unterschiedlicher Formen aus.",
+  "t": "Broadcasting: Operationen zwischen verschiedenen Formen"
+ },
+ "numpy-10-boolean-masks": {
+  "g": "Baue mit einer Bedingung wie a > 5 eine Maske und filtere nur die Elemente heraus, die du willst.",
+  "t": "Filtern mit booleschen Masken"
+ },
+ "numpy-11-statistics": {
+  "g": "Berechne Mittelwert, Minimum, Maximum, Standardabweichung und argmax auf einem Array.",
+  "t": "Statistikfunktionen in NumPy"
+ },
+ "numpy-12-ufuncs": {
+  "g": "Verstehe, was eine ufunc ist und warum Funktionen wie np.sqrt und np.floor Python-Schleifen schlagen.",
+  "t": "Universelle Funktionen (ufuncs)"
+ },
+ "numpy-13-structured-arrays": {
+  "g": "Baue mit einem eigenen dtype ein Array, dessen Elemente Datensätze mit mehreren Feldern sind.",
+  "t": "Strukturierte Arrays"
+ },
  "python-00-think": {
   "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
   "t": "Denke wie ein Computer"

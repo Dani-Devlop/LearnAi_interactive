@@ -14,6 +14,46 @@ export const TITLES = {
   "g": "Construa um array 2-D e leia a shape e o dtype dele.",
   "t": "Arrays bidimensionais e matrizes"
  },
+ "numpy-04-indexing-slicing": {
+  "g": "Chegue a elementos individuais com indexação e pegue um pedaço contínuo do array com slicing.",
+  "t": "Indexação e slicing"
+ },
+ "numpy-05-math-operations": {
+  "g": "Faça soma, multiplicação e potência em um array inteiro e entenda em que isso difere das listas do Python.",
+  "t": "Operações matemáticas elemento a elemento"
+ },
+ "numpy-06-reshape": {
+  "g": "Transforme um array 1-D em matriz com reshape e aprenda a regra de ouro das dimensões.",
+  "t": "Mudando a forma com reshape"
+ },
+ "numpy-07-special-arrays": {
+  "g": "Use quatro fábricas de arrays prontas para construir arrays sem digitar uma lista.",
+  "t": "Arrays especiais: zeros, ones, arange, linspace"
+ },
+ "numpy-08-copy-view": {
+  "g": "Entenda por que editar um slice pode mudar o array original e como a copy evita isso.",
+  "t": "Cópia versus view"
+ },
+ "numpy-09-broadcasting": {
+  "g": "Faça operações entre arrays de formas diferentes usando broadcasting.",
+  "t": "Broadcasting: operações entre formas diferentes"
+ },
+ "numpy-10-boolean-masks": {
+  "g": "Construa uma máscara com uma condição como a > 5 e filtre só os elementos que quiser.",
+  "t": "Filtrando com máscaras booleanas"
+ },
+ "numpy-11-statistics": {
+  "g": "Calcule média, mínimo, máximo, desvio padrão e argmax em um array.",
+  "t": "Funções estatísticas no NumPy"
+ },
+ "numpy-12-ufuncs": {
+  "g": "Entenda o que é uma ufunc e por que funções como np.sqrt e np.floor vencem os laços do Python.",
+  "t": "Funções universais (ufuncs)"
+ },
+ "numpy-13-structured-arrays": {
+  "g": "Use um dtype personalizado para construir um array cujos elementos são registros com vários campos.",
+  "t": "Arrays estruturados"
+ },
  "python-00-think": {
   "g": "Ao final desta lição você entenderá que programar é dividir uma tarefa grande em passos pequenos e ordenados, e escreverá e executará um algoritmo simples de quatro passos.",
   "t": "Pense como um computador"

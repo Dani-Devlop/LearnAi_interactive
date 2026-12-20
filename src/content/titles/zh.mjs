@@ -14,6 +14,46 @@ export const TITLES = {
   "g": "创建一个二维数组，并读取它的 shape 和 dtype。",
   "t": "二维数组与矩阵"
  },
+ "numpy-04-indexing-slicing": {
+  "g": "用索引访问单个元素，用切片取出数组中连续的一段。",
+  "t": "索引与切片"
+ },
+ "numpy-05-math-operations": {
+  "g": "对整个数组执行加法、乘法和乘方，并体会它与 Python 列表的区别。",
+  "t": "按元素进行的数学运算"
+ },
+ "numpy-06-reshape": {
+  "g": "用 reshape 把一维数组变成矩阵，并记住维度的黄金法则。",
+  "t": "用 reshape 改变形状"
+ },
+ "numpy-07-special-arrays": {
+  "g": "使用四个现成的数组工厂，无需手动输入列表就能构建数组。",
+  "t": "特殊数组：zeros、ones、arange、linspace"
+ },
+ "numpy-08-copy-view": {
+  "g": "理解为什么修改切片可能改变原数组，以及 copy 如何避免这一点。",
+  "t": "副本与视图"
+ },
+ "numpy-09-broadcasting": {
+  "g": "利用广播机制，在不同形状的数组之间执行运算。",
+  "t": "广播：不同形状之间的运算"
+ },
+ "numpy-10-boolean-masks": {
+  "g": "用 a > 5 这样的条件构建掩码，只筛选出你想要的元素。",
+  "t": "用布尔掩码筛选"
+ },
+ "numpy-11-statistics": {
+  "g": "对数组计算均值、最小值、最大值、标准差和 argmax。",
+  "t": "NumPy 的统计函数"
+ },
+ "numpy-12-ufuncs": {
+  "g": "理解 ufunc 是什么，以及 np.sqrt、np.floor 这类函数为什么胜过 Python 循环。",
+  "t": "通用函数（ufuncs）"
+ },
+ "numpy-13-structured-arrays": {
+  "g": "用自定义 dtype 构建一个数组，让每个元素都是带有多个字段的记录。",
+  "t": "结构化数组"
+ },
  "python-00-think": {
   "g": "学完本课，你将理解编程就是把大任务拆成一串有顺序的小步骤，并能编写和运行一个简单的四步算法。",
   "t": "像计算机一样思考"

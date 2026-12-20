@@ -14,6 +14,46 @@ export const TITLES = {
   "g": "Construis un tableau 2-D et lis sa shape et son dtype.",
   "t": "Tableaux 2D et matrices"
  },
+ "numpy-04-indexing-slicing": {
+  "g": "Atteins des éléments précis par indexation et prends une portion continue du tableau avec le slicing.",
+  "t": "Indexation et slicing"
+ },
+ "numpy-05-math-operations": {
+  "g": "Effectue addition, multiplication et puissance sur un tableau entier et comprends en quoi les listes Python diffèrent.",
+  "t": "Opérations mathématiques élément par élément"
+ },
+ "numpy-06-reshape": {
+  "g": "Transforme un tableau 1-D en matrice avec reshape et apprends la règle d'or des dimensions.",
+  "t": "Changer la forme avec reshape"
+ },
+ "numpy-07-special-arrays": {
+  "g": "Utilise quatre fabriques de tableaux toutes prêtes pour construire des tableaux sans taper une liste.",
+  "t": "Tableaux spéciaux : zeros, ones, arange, linspace"
+ },
+ "numpy-08-copy-view": {
+  "g": "Comprends pourquoi modifier un slice peut changer le tableau d'origine et comment copy l'évite.",
+  "t": "Copie ou vue"
+ },
+ "numpy-09-broadcasting": {
+  "g": "Effectue des opérations entre tableaux de formes différentes grâce au broadcasting.",
+  "t": "Broadcasting : opérations entre formes différentes"
+ },
+ "numpy-10-boolean-masks": {
+  "g": "Construis un masque avec une condition comme a > 5 et ne garde que les éléments voulus.",
+  "t": "Filtrer avec des masques booléens"
+ },
+ "numpy-11-statistics": {
+  "g": "Calcule moyenne, min, max, écart-type et argmax sur un tableau.",
+  "t": "Fonctions statistiques en NumPy"
+ },
+ "numpy-12-ufuncs": {
+  "g": "Comprends ce qu'est une ufunc et pourquoi des fonctions comme np.sqrt et np.floor battent les boucles Python.",
+  "t": "Fonctions universelles (ufuncs)"
+ },
+ "numpy-13-structured-arrays": {
+  "g": "Utilise un dtype personnalisé pour construire un tableau dont les éléments sont des enregistrements à plusieurs champs.",
+  "t": "Tableaux structurés"
+ },
  "python-00-think": {
   "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
   "t": "Penser comme un ordinateur"
