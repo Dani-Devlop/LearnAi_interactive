@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useI18n, usePageMeta, LOCALES, dirOf } from '@/lib/i18n'
+import { FULL_LOCALES } from '@/lib/lesson-index'
 import { useProgress } from '@/lib/progress'
 import { LocaleFlag } from './Misc'
 
@@ -207,9 +208,17 @@ export default function Wizard() {
                   )}
                   <span style={{ flex: 1, textAlign: 'start' }}>{current.key === 'lang' ? label : t(label)}</span>
                   {current.key === 'lang' && (
-                    <span className={'chip locale-dirchip ' + (dirFlag === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 11.5, padding: '2px 8px', minWidth: 44, textAlign: 'center' }}>
-                      {dirFlag.toUpperCase()}
-                    </span>
+                    <>
+                      <span
+                        data-testid={'wizard-cov-' + val}
+                        style={{ fontSize: 10.5, opacity: 0.75, whiteSpace: 'nowrap' }}
+                      >
+                        {FULL_LOCALES.includes(val) ? t('lang.covFull') : t('lang.covUiTitles')}
+                      </span>
+                      <span className={'chip locale-dirchip ' + (dirFlag === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 11.5, padding: '2px 8px', minWidth: 44, textAlign: 'center' }}>
+                        {dirFlag.toUpperCase()}
+                      </span>
+                    </>
                   )}
                 </button>
               ))}

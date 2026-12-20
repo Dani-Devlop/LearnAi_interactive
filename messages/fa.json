@@ -19,6 +19,10 @@
     "advanced": "پیشرفته",
     "main": "اصلی"
   },
+  "lang": {
+    "covFull": "کامل",
+    "covUiTitles": "رابط + عنوان‌ها"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "هوش مصنوعی و علم داده را تعاملی یاد بگیر",
@@ -206,7 +210,8 @@
     "wizardBanner": "ویزارد ۳۰ ثانیه‌ای را انجام بده تا مسیرت دقیق‌تر شود، یا همین حالا رد شو.",
     "wizardSkip": "رد شدن و ادامه",
     "remainingCount": "درس‌هایی که باید اول کامل کنی",
-    "lockGoNumpy": "برو سراغ NumPy"
+    "lockGoNumpy": "برو سراغ NumPy",
+    "bodyEnglishChip": "متن درس: انگلیسی"
   },
   "game": {
     "streak": "روز پیاپی",

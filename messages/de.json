@@ -19,6 +19,10 @@
     "advanced": "Fortgeschritten",
     "main": "Haupt"
   },
+  "lang": {
+    "covFull": "Vollständig",
+    "covUiTitles": "Oberfläche + Titel"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "KI und Data Science interaktiv lernen",
@@ -206,7 +210,8 @@
     "wizardBanner": "Mach den 30-Sekunden-Assistenten für deinen Pfad oder überspringe ihn jetzt.",
     "wizardSkip": "Überspringen und weiter",
     "remainingCount": "Lektionen, die du zuerst beenden musst",
-    "lockGoNumpy": "Lieber zu NumPy gehen"
+    "lockGoNumpy": "Lieber zu NumPy gehen",
+    "bodyEnglishChip": "Lektionstext auf Englisch"
   },
   "game": {
     "streak": "Tage-Serie",

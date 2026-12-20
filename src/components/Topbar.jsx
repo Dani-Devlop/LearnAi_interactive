@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useI18n, LOCALES } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
+import { FULL_LOCALES } from '@/lib/lesson-index'
 import { LocaleFlag } from './Misc'
 
 const TITLE_MAP = [
@@ -96,7 +97,15 @@ function LocaleSwitcher() {
               <span className="locale-flag" aria-hidden="true">
                 <LocaleFlag flag={l.flag} size={16} alt={l.native} />
               </span>
-              <span className="locale-native">{l.native}</span>
+              <span className="locale-native" style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15, gap: 1 }}>
+                <span>{l.native}</span>
+                <span
+                  data-testid={'locale-cov-' + l.code}
+                  style={{ fontSize: 10, opacity: 0.75, whiteSpace: 'nowrap' }}
+                >
+                  {FULL_LOCALES.includes(l.code) ? t('lang.covFull') : t('lang.covUiTitles')}
+                </span>
+              </span>
               <span className={'chip locale-dirchip ' + (l.dir === 'rtl' ? 'warn' : 'info')} style={{ direction: 'ltr', fontSize: 10.5, padding: '2px 7px', minWidth: 44, textAlign: 'center' }}>
                 {l.dir.toUpperCase()}
               </span>

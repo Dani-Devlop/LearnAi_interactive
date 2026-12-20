@@ -19,6 +19,10 @@
     "advanced": "Advanced",
     "main": "Main"
   },
+  "lang": {
+    "covFull": "Full",
+    "covUiTitles": "UI + titles"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "Learn AI and data science, interactively",
@@ -206,7 +210,8 @@
     "wizardBanner": "Take the 30-second wizard to tune your path, or skip it right now.",
     "wizardSkip": "Skip and continue",
     "remainingCount": "Lessons you need to finish first",
-    "lockGoNumpy": "Go to NumPy instead"
+    "lockGoNumpy": "Go to NumPy instead",
+    "bodyEnglishChip": "Body: English"
   },
   "game": {
     "streak": "day streak",

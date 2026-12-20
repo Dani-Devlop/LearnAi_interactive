@@ -19,6 +19,10 @@
     "advanced": "Avanzado",
     "main": "Principal"
   },
+  "lang": {
+    "covFull": "Completo",
+    "covUiTitles": "Interfaz + títulos"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "Aprende IA y ciencia de datos de forma interactiva",
@@ -206,7 +210,8 @@
     "wizardBanner": "Haz el asistente de 30 segundos para ajustar tu ruta, u omítelo ahora mismo.",
     "wizardSkip": "Omitir y continuar",
     "remainingCount": "Lecciones que debes terminar primero",
-    "lockGoNumpy": "Ir mejor a NumPy"
+    "lockGoNumpy": "Ir mejor a NumPy",
+    "bodyEnglishChip": "Cuerpo en inglés"
   },
   "game": {
     "streak": "días de racha",

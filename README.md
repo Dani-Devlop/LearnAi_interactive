@@ -110,6 +110,28 @@ The app uses a `basePath` of `/LearnAi_interactive` so it works on GitHub Pages 
 └── tests/                         # vitest suites
 ```
 
+## 🌍 Language coverage (v6)
+
+| Locale | UI strings | Lesson titles + goals | Lesson body | What you see |
+|--------|------------|----------------------|-------------|--------------|
+| 🇬🇧 English (default) | Full | Full | Full | Everything translated |
+| 🇮🇷 فارسی (fa) | Full | Full | Full | Everything translated, RTL |
+| 🇨🇳 中文 (zh) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇮🇳 हिन्दी (hi) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇪🇸 Español (es) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇫🇷 Français (fr) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇧🇷 Português (pt) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇷🇺 Русский (ru) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇯🇵 日本語 (ja) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+| 🇩🇪 Deutsch (de) | Full | Native (100 lessons) | English | Coverage chip on lesson pages |
+
+- Every translated string is hand-authored (no machine translation).
+- The language menu and the wizard mark each row: **Full** for fa/en, **UI + titles** for the other 8.
+- In the 8 fallback locales every lesson page shows a small chip saying the body text is English;
+  titles, goals, UI and navigation are fully native.
+- Lesson bodies load as lazy chunks per library AND per locale — a first visit only downloads the
+  app shell plus the active locale's chunks (first-load JS measured in RESUME.md).
+
 ## 🧪 Content validation
 
 All lesson code is machine-verified:

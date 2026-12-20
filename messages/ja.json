@@ -19,6 +19,10 @@
     "advanced": "上級",
     "main": "メイン"
   },
+  "lang": {
+    "covFull": "フル対応",
+    "covUiTitles": "UI＋タイトル"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "AI とデータサイエンスをインタラクティブに学ぶ",
@@ -206,7 +210,8 @@
     "wizardBanner": "30 秒のウィザードでパスを調整するか、今すぐスキップしましょう。",
     "wizardSkip": "スキップして続ける",
     "remainingCount": "先に完了すべきレッスン",
-    "lockGoNumpy": "代わりに NumPy へ"
+    "lockGoNumpy": "代わりに NumPy へ",
+    "bodyEnglishChip": "本文は英語"
   },
   "game": {
     "streak": "日連続",

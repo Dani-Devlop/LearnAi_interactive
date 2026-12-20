@@ -19,6 +19,10 @@
     "advanced": "高级",
     "main": "主菜单"
   },
+  "lang": {
+    "covFull": "完整",
+    "covUiTitles": "界面 + 标题"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "交互式学习人工智能与数据科学",
@@ -206,7 +210,8 @@
     "wizardBanner": "花 30 秒完成向导来调整路径，或者现在就跳过。",
     "wizardSkip": "跳过并继续",
     "remainingCount": "你需要先完成的课程",
-    "lockGoNumpy": "先去学 NumPy"
+    "lockGoNumpy": "先去学 NumPy",
+    "bodyEnglishChip": "正文为英文"
   },
   "game": {
     "streak": "天连续学习",

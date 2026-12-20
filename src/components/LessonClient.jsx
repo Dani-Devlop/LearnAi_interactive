@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
-import { LIBRARIES, byOrder, lockState, localizedTitle, localizedGoal, bodyLocaleOf } from '@/lib/lesson-index'
+import { LIBRARIES, byOrder, lockState, localizedTitle, localizedGoal, bodyLocaleOf, FULL_LOCALES } from '@/lib/lesson-index'
 import { loadLessonBody } from '@/lib/content'
 import { useNativeTitles } from '@/lib/useTitles'
 import CodeRunner from './CodeRunner'
@@ -427,6 +427,12 @@ export default function LessonClient({ lesson, neighbors }) {
         <span className="chip">⏱️ {lesson.minutes} {t('common.minutes')}</span>
         <span className="chip">{lesson.level === 'advanced' ? '🚀 ' + t('nav.advanced') : '🌱 ' + t('nav.beginner')}</span>
         <span className="chip">🏷️ {lesson.tags.join(' · ')}</span>
+        {/* v6 W-3: coverage transparency — body stays English in the 8 fallback locales */}
+        {!FULL_LOCALES.includes(locale) && (
+          <span className="chip warn" data-testid="coverage-chip" title={t('lesson.bodyEnglishChip')}>
+            🌐 {t('lesson.bodyEnglishChip')}
+          </span>
+        )}
       </div>
 
       <div className="goal-box">

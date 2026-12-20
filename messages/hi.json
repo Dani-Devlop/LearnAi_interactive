@@ -19,6 +19,10 @@
     "advanced": "उन्नत",
     "main": "मुख्य"
   },
+  "lang": {
+    "covFull": "पूर्ण",
+    "covUiTitles": "UI + शीर्षक"
+  },
   "common": {
     "brand": "Learn AI Interactive",
     "tagline": "एआई और डेटा साइंस सीखें, इंटरैक्टिव तरीके से",
@@ -206,7 +210,8 @@
     "wizardBanner": "30 सेकंड का विज़ार्ड चलाकर अपना पथ ठीक करें, या अभी छोड़ दें।",
     "wizardSkip": "छोड़ें और आगे बढ़ें",
     "remainingCount": "पहले पूरे करने के पाठ",
-    "lockGoNumpy": "इसके बजाय NumPy पर जाएँ"
+    "lockGoNumpy": "इसके बजाय NumPy पर जाएँ",
+    "bodyEnglishChip": "मुख्य पाठ अंग्रेज़ी में"
   },
   "game": {
     "streak": "दिन की स्ट्रीक",
