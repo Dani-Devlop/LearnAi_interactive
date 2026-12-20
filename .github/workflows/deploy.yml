@@ -46,6 +46,9 @@ jobs:
         run: npm run build
 
       # V-5: automated light/dark contrast audit of key controls (4.5:1)
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
       - name: Contrast check (both themes)
         run: npm run contrast
 
