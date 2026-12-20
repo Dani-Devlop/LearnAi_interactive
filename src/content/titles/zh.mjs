@@ -42,6 +42,46 @@ export const TITLES = {
   "g": "你把本课程所学汇成一个真实项目：单页容纳四张图的仪表盘。",
   "t": "项目：用 subplots 做 2x2 仪表盘"
  },
+ "mpl-11-3d-plots": {
+  "g": "借助 mpl_toolkits.mplot3d 模块加上第三根轴，把你的点种进三维空间。",
+  "t": "用 mpl_toolkits.mplot3d 画三维图"
+ },
+ "mpl-12-animation": {
+  "g": "你理解动画的构成方式，用 FuncAnimation 做出一个真正的动画，并打印它的帧数。",
+  "t": "用 FuncAnimation 做动画"
+ },
+ "mpl-13-box-violin": {
+  "g": "学完本课，你将用 boxplot 看到四分位数和离群点、用 percentile 计算四分位数，并用 violinplot 展示分布的形状。",
+  "t": "箱线图与小提琴图"
+ },
+ "mpl-14-errorbar": {
+  "g": "学完本课，你将用 errorbar 画出不确定性、用 NumPy 计算上下界，并理解没有误差的图表有时是在说谎。",
+  "t": "误差条：要诚实"
+ },
+ "mpl-15-imshow-contour": {
+  "g": "学完本课，你将用 imshow 把二维数组当图像查看、用 contour 画等值线，并理解什么是像素。",
+  "t": "图像与等高线"
+ },
+ "mpl-16-grid-spines": {
+  "g": "学完本课，你将用 grid 加辅助线、关掉多余的边框，并用 set_xlim 设定坐标范围。",
+  "t": "网格与边框"
+ },
+ "mpl-17-annotate": {
+  "g": "学完本课，你将用 annotate 和箭头标记图表的关键点，并用 ax.text 放置普通文字。",
+  "t": "标注与箭头"
+ },
+ "mpl-18-savefig": {
+  "g": "学完本课，你将用 savefig 把图表存成 PNG 和 SVG、调整 dpi，并知道 bbox_inches='tight' 能裁掉多余空白。",
+  "t": "把图表保存成文件"
+ },
+ "mpl-19-twinx": {
+  "g": "学完本课，你将用 twinx 建出第二根 y 轴、在同一张图上比较两种不同的单位，并给每条线配上自己的颜色。",
+  "t": "用 twinx 做双 y 轴"
+ },
+ "mpl-20-project-scientific-figure": {
+  "g": "学完本项目，你将做出一张三面板的科研图：用 subplots 放折线、柱状与散点，用 suptitle 写总标题、调好间距并按目标 dpi 保存——可以直接发给教授或团队。",
+  "t": "项目：多面板科研图"
+ },
  "numpy-01-what-is-numpy": {
   "g": "理解 NumPy 是什么，以及为什么它的数组处理数字比 Python 列表快得多。",
   "t": "NumPy 是什么？"
@@ -244,7 +284,7 @@ export const TITLES = {
  },
  "pandas-22-groupby-transform": {
   "g": "学完本课，你将分清 agg 与 transform，把每组的均值广播回该组的每一行，并计算「与组均值的偏差」。",
-  "t": "groupby + transform"
+  "t": "groupby 与 transform"
  },
  "pandas-23-melt-crosstab": {
   "g": "学完本课，你将用 melt 把宽表变成长格式、用 crosstab 构建两列的频数表，并明白每种格式的用途。",

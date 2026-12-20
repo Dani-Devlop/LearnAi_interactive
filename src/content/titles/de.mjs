@@ -42,6 +42,46 @@ export const TITLES = {
   "g": "Du bündelst alles aus diesem Kurs in einem echten Projekt: ein Dashboard mit vier Diagrammen auf einer Seite.",
   "t": "Projekt: ein 2x2-Dashboard mit subplots"
  },
+ "mpl-11-3d-plots": {
+  "g": "Mit dem Modul mpl_toolkits.mplot3d fügst du die dritte Achse hinzu und pflanzt deine Punkte in den 3D-Raum.",
+  "t": "3D-Plots mit mpl_toolkits.mplot3d"
+ },
+ "mpl-12-animation": {
+  "g": "Du verstehst, wie eine Animation aufgebaut ist, und erstellst mit FuncAnimation eine echte und gibst ihre Bildanzahl aus.",
+  "t": "Animation mit FuncAnimation"
+ },
+ "mpl-13-box-violin": {
+  "g": "Am Ende dieser Lektion siehst du Quartile und Ausreißer mit boxplot, berechnest Quartile mit percentile und zeigst die Form einer Verteilung mit violinplot.",
+  "t": "Box- und Violin-Plots"
+ },
+ "mpl-14-errorbar": {
+  "g": "Am Ende dieser Lektion zeichnest du Unsicherheit mit errorbar, berechnest obere/untere Grenzen mit NumPy und verstehst, warum ein Diagramm ohne Fehler manchmal lügt.",
+  "t": "Fehlerbalken: Sei ehrlich"
+ },
+ "mpl-15-imshow-contour": {
+  "g": "Am Ende dieser Lektion betrachtest du ein 2-D-Array mit imshow als Bild, zeichnest Niveaulinien mit contour und verstehst, was ein Pixel ist.",
+  "t": "Bilder und Höhenlinien"
+ },
+ "mpl-16-grid-spines": {
+  "g": "Am Ende dieser Lektion ergänzt du Hilfslinien mit grid, schaltest überflüssige Spines ab und setzt die Achsen mit set_xlim.",
+  "t": "Gitter und Spines"
+ },
+ "mpl-17-annotate": {
+  "g": "Am Ende dieser Lektion markierst du den Schlüsselpunkt eines Diagramms mit annotate und einem Pfeil und platzierst einfachen Text mit ax.text.",
+  "t": "Anmerkungen und Pfeile"
+ },
+ "mpl-18-savefig": {
+  "g": "Am Ende dieser Lektion speicherst du ein Diagramm mit savefig als PNG und SVG, stellst das dpi ein und kennst bbox_inches='tight' zum Abschneiden von Weißraum.",
+  "t": "Diagramme in Dateien speichern"
+ },
+ "mpl-19-twinx": {
+  "g": "Am Ende dieser Lektion baust du mit twinx eine zweite Achse, vergleichst zwei verschiedene Einheiten in einem Diagramm und gibst jeder Linie ihre eigene Farbe.",
+  "t": "Zwei y-Achsen mit twinx"
+ },
+ "mpl-20-project-scientific-figure": {
+  "g": "Am Ende dieses Projekts baust du eine wissenschaftliche Abbildung mit drei Panels: Linie, Balken und Streuung mit subplots, ein gemeinsamer Titel via suptitle, Feinschliff der Abstände und ein finales dpi-Speichern — bereit zum Schicken an Professor oder Team.",
+  "t": "Projekt: Wissenschaftliche Multi-Panel-Abbildung"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Verstehe, was NumPy ist und warum seine Arrays Zahlen viel schneller verarbeiten als Python-Listen.",
   "t": "Was ist NumPy?"

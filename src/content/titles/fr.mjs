@@ -42,6 +42,46 @@ export const TITLES = {
   "g": "Tu réunis tout le cours dans un vrai projet : un tableau de bord avec quatre graphiques sur une seule page.",
   "t": "Projet : un tableau de bord 2x2 avec subplots"
  },
+ "mpl-11-3d-plots": {
+  "g": "Avec le module mpl_toolkits.mplot3d, tu ajoutes le troisième axe et plantes tes points dans l'espace 3D.",
+  "t": "Graphiques 3D avec mpl_toolkits.mplot3d"
+ },
+ "mpl-12-animation": {
+  "g": "Tu comprends comment une animation est construite et, avec FuncAnimation, tu en crées une vraie et imprimes son nombre d'images.",
+  "t": "Animation avec FuncAnimation"
+ },
+ "mpl-13-box-violin": {
+  "g": "À la fin de cette leçon, tu vois quartiles et valeurs aberrantes avec boxplot, tu calcules les quartiles avec percentile et tu montres la forme d'une distribution avec violinplot.",
+  "t": "Boîtes à moustaches et violons"
+ },
+ "mpl-14-errorbar": {
+  "g": "À la fin de cette leçon, tu dessines l'incertitude avec errorbar, tu calcules les bornes haute/basse avec NumPy et tu comprends pourquoi un graphique sans erreurs ment parfois.",
+  "t": "Barres d'erreur : sois honnête"
+ },
+ "mpl-15-imshow-contour": {
+  "g": "À la fin de cette leçon, tu vois un tableau 2-D comme une image avec imshow, tu dessines des lignes de niveau avec contour et tu comprends ce qu'est un pixel.",
+  "t": "Images et courbes de niveau"
+ },
+ "mpl-16-grid-spines": {
+  "g": "À la fin de cette leçon, tu ajoutes des lignes guides avec grid, tu éteins les arêtes superflues et tu fixes les axes avec set_xlim.",
+  "t": "Grille et arêtes (spines)"
+ },
+ "mpl-17-annotate": {
+  "g": "À la fin de cette leçon, tu marques le point clé d'un graphique avec annotate et une flèche, et tu places du texte simple avec ax.text.",
+  "t": "Annotations et flèches"
+ },
+ "mpl-18-savefig": {
+  "g": "À la fin de cette leçon, tu enregistres un graphique en PNG et SVG avec savefig, tu règles le dpi et tu connais bbox_inches='tight' pour rogner le blanc superflu.",
+  "t": "Enregistrer des graphiques dans des fichiers"
+ },
+ "mpl-19-twinx": {
+  "g": "À la fin de cette leçon, tu construis un second axe avec twinx, tu compares deux unités différentes sur un même graphique et tu donnes à chaque courbe sa couleur.",
+  "t": "Deux axes y avec twinx"
+ },
+ "mpl-20-project-scientific-figure": {
+  "g": "À la fin de ce projet, tu construis une figure scientifique à trois panneaux : courbe, barres et nuage avec subplots, un titre commun via suptitle, l'espacement ajusté et une sauvegarde finale en dpi — prête à envoyer à un professeur ou à une équipe.",
+  "t": "Projet : une figure scientifique multi-panneaux"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Comprends ce qu'est NumPy et pourquoi ses tableaux gèrent les nombres bien plus vite que les listes Python.",
   "t": "Qu'est-ce que NumPy ?"

@@ -42,6 +42,46 @@ export const TITLES = {
   "g": "Você reúne tudo do curso em um projeto real: um painel com quatro gráficos em uma única página.",
   "t": "Projeto: um painel 2x2 com subplots"
  },
+ "mpl-11-3d-plots": {
+  "g": "Com o módulo mpl_toolkits.mplot3d você adiciona o terceiro eixo e planta os seus pontos no espaço 3D.",
+  "t": "Gráficos 3D com mpl_toolkits.mplot3d"
+ },
+ "mpl-12-animation": {
+  "g": "Você entende como uma animação é construída e, com FuncAnimation, cria uma de verdade e imprime a contagem de quadros dela.",
+  "t": "Animação com FuncAnimation"
+ },
+ "mpl-13-box-violin": {
+  "g": "Ao final desta lição você vê quartis e discrepantes com boxplot, calcula quartis com percentile e mostra a forma de uma distribuição com violinplot.",
+  "t": "Gráficos de caixa e violino"
+ },
+ "mpl-14-errorbar": {
+  "g": "Ao final desta lição você desenha incerteza com errorbar, calcula limites superior/inferior com NumPy e entende por que um gráfico sem erros às vezes mente.",
+  "t": "Barras de erro: seja honesto"
+ },
+ "mpl-15-imshow-contour": {
+  "g": "Ao final desta lição você vê um array 2-D como uma imagem com imshow, desenha linhas de nível com contour e entende o que é um pixel.",
+  "t": "Imagens e linhas de contorno"
+ },
+ "mpl-16-grid-spines": {
+  "g": "Ao final desta lição você adiciona linhas-guia com grid, desliga espinhos extras e define os eixos com set_xlim.",
+  "t": "Grade e espinhos (spines)"
+ },
+ "mpl-17-annotate": {
+  "g": "Ao final desta lição você marca o ponto-chave de um gráfico com annotate e uma seta, e posiciona texto simples com ax.text.",
+  "t": "Anotações e setas"
+ },
+ "mpl-18-savefig": {
+  "g": "Ao final desta lição você salva um gráfico em PNG e SVG com savefig, ajusta o dpi e conhece bbox_inches='tight' para aparar o branco sobrando.",
+  "t": "Salvando gráficos em arquivos"
+ },
+ "mpl-19-twinx": {
+  "g": "Ao final desta lição você constrói um segundo eixo com twinx, compara duas unidades diferentes em um mesmo gráfico e dá a cada linha a sua própria cor.",
+  "t": "Dois eixos y com twinx"
+ },
+ "mpl-20-project-scientific-figure": {
+  "g": "Ao final deste projeto você constrói uma figura científica de três painéis: linha, barras e dispersão com subplots, um título comum via suptitle, ajuste de espaçamento e um salvamento final em dpi — pronta para mandar para um professor ou para a equipe.",
+  "t": "Projeto: uma figura científica multipainel"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Entenda o que é o NumPy e por que seus arrays lidam com números muito mais rápido que as listas do Python.",
   "t": "O que é NumPy?"

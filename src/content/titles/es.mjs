@@ -42,6 +42,46 @@ export const TITLES = {
   "g": "Reunes todo lo del curso en un proyecto real: un panel con cuatro gráficos en una sola página.",
   "t": "Proyecto: un panel 2x2 con subplots"
  },
+ "mpl-11-3d-plots": {
+  "g": "Con el módulo mpl_toolkits.mplot3d añades el tercer eje y plantas tus puntos en el espacio 3D.",
+  "t": "Gráficos 3D con mpl_toolkits.mplot3d"
+ },
+ "mpl-12-animation": {
+  "g": "Entiendes cómo se construye una animación y con FuncAnimation creas una de verdad e imprimes su número de fotogramas.",
+  "t": "Animación con FuncAnimation"
+ },
+ "mpl-13-box-violin": {
+  "g": "Al final de esta lección ves cuartiles y atípicos con boxplot, calculas cuartiles con percentile y muestras la forma de una distribución con violinplot.",
+  "t": "Diagramas de caja y violín"
+ },
+ "mpl-14-errorbar": {
+  "g": "Al final de esta lección dibujas incertidumbre con errorbar, calculas límites superior/inferior con NumPy y entiendes por qué un gráfico sin errores a veces miente.",
+  "t": "Barras de error: sé honesto"
+ },
+ "mpl-15-imshow-contour": {
+  "g": "Al final de esta lección ves un array 2-D como una imagen con imshow, dibujas líneas de nivel con contour y entiendes qué es un píxel.",
+  "t": "Imágenes y curvas de nivel"
+ },
+ "mpl-16-grid-spines": {
+  "g": "Al final de esta lección añades líneas guía con grid, apagas los ejes sobrantes y fijas los ejes con set_xlim.",
+  "t": "Cuadrícula y ejes (spines)"
+ },
+ "mpl-17-annotate": {
+  "g": "Al final de esta lección marcas el punto clave de un gráfico con annotate y una flecha, y colocas texto sencillo con ax.text.",
+  "t": "Anotaciones y flechas"
+ },
+ "mpl-18-savefig": {
+  "g": "Al final de esta lección guardas un gráfico en PNG y SVG con savefig, ajustas el dpi y conoces bbox_inches='tight' para recortar el blanco sobrante.",
+  "t": "Guardar gráficos en archivos"
+ },
+ "mpl-19-twinx": {
+  "g": "Al final de esta lección construyes un segundo eje con twinx, comparas dos unidades distintas en un mismo gráfico y das a cada línea su propio color.",
+  "t": "Dos ejes y con twinx"
+ },
+ "mpl-20-project-scientific-figure": {
+  "g": "Al final de este proyecto construyes una figura científica de tres paneles: línea, barras y dispersión con subplots, un título común con suptitle, ajuste de espaciado y un guardado final con dpi — lista para enviar a un profesor o a un equipo.",
+  "t": "Proyecto: una figura científica multipanel"
+ },
  "numpy-01-what-is-numpy": {
   "g": "Entiende qué es NumPy y por qué sus arrays manejan números mucho más rápido que las listas de Python.",
   "t": "¿Qué es NumPy?"
