@@ -38,6 +38,7 @@ try {
 const shell = []
 const locales = { en: [], fa: [] }
 for (const f of FALLBACK) locales[f] = []
+const bodyChunks = { en: [], fa: [] }
 
 const chunkDir = path.join(OUT, '_next', 'static', 'chunks')
 const cssDir = path.join(OUT, '_next', 'static', 'css')
@@ -93,10 +94,12 @@ for (const abs of [...walk(chunkDir), ...(existsSync(cssDir) ? walk(cssDir) : []
   else if (c.kind === 'body') {
     if (c.loc === 'en') {
       locales.en.push(url)
+      bodyChunks.en.push(url)
       // the 8 fallback locales resolve their bodies to the en chunks
       for (const f of FALLBACK) locales[f].push(url)
     } else if (c.loc === 'fa') {
       locales.fa.push(url)
+      bodyChunks.fa.push(url)
     }
   }
 }
@@ -104,7 +107,7 @@ for (const abs of [...walk(chunkDir), ...(existsSync(cssDir) ? walk(cssDir) : []
 for (const k of Object.keys(locales)) locales[k].sort()
 shell.sort()
 
-const manifest = { buildId, generatedBy: 'scripts/gen-sw-manifest.mjs', shell, locales }
+const manifest = { buildId, generatedBy: 'scripts/gen-sw-manifest.mjs', shell, locales, bodyChunks }
 writeFileSync(path.join(OUT, 'sw-manifest.json'), JSON.stringify(manifest))
 
 console.log(

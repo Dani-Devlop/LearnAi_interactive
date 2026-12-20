@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * v5 smoke tests (Playwright headless against a local static server of out/).
- * The 13 assertions (E):
+ * v6 smoke tests (Playwright headless against a local static server of out/).
+ * The 16 assertions (E):
  *  1) fresh visit -> wizard in ENGLISH with exactly 10 language options (V-1)
  *  2) choosing fa flips dir to rtl AND the Lion-and-Sun icon renders for fa (V-2/V-3)
  *  3) wizard -> /learn roadmap (skip writes en defaults)
@@ -16,6 +16,11 @@
  *     AND sample labels not clipped (V-7)
  * 12) editor height <= 60vh on mobile (V-8)
  * 13) beginner deep-link -> wizard -> skip -> lesson unlocked (A-1)
+ * 14) => 13 passes as 14 checks (3a + 3b) — previous bar preserved
+ * 15) zh locale: sidebar lesson titles render in Chinese AND a lesson page
+ *     shows the body-English coverage chip (W-2/W-3)
+ * 16) fresh visit downloads only active-locale chunks — no other-locale chunk
+ *     requests (W-1, classified via out/sw-manifest.json)
  */
 import { createServer } from 'node:http'
 import { readFileSync, existsSync, statSync } from 'node:fs'
@@ -71,6 +76,11 @@ const server = createServer((req, res) => {
     res.end('err')
   }
 })
+
+// v6 W-1: chunk classification for assertion 16 (same source as public/sw.js)
+const swManifest = existsSync(path.join(OUT, 'sw-manifest.json'))
+  ? JSON.parse(readFileSync(path.join(OUT, 'sw-manifest.json'), 'utf8'))
+  : null
 
 const results = []
 const add = (n, ok, note) => {
@@ -423,6 +433,94 @@ async function main() {
     `next=${nextParam}, title=${lessonTitle.slice(0, 30)}`
   )
   await fresh2.close()
+
+  // ---------- 15: zh locale — native sidebar titles + coverage chip ----------
+  const ctxZh = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+  await ctxZh.addInitScript(() => {
+    localStorage.setItem('onboarding.v5', 'done')
+    localStorage.setItem('learnai.locale', 'zh')
+  })
+  const zp = await ctxZh.newPage()
+  zp.setDefaultTimeout(45000)
+  await zp.goto(base, { waitUntil: 'domcontentloaded' })
+  await zp.waitForSelector('.tree-lib-row', { timeout: 20000 })
+  await zp.waitForTimeout(1500) // native zh title chunk arrives
+  await zp.locator('.tree-lib-row').first().click()
+  await zp.waitForTimeout(500)
+  const zhTitles = await zp.evaluate(() => [...document.querySelectorAll('.tree-lesson .tl-title')].map((e) => e.innerText.trim()))
+  const cjkCount = zhTitles.filter((t) => /[\u4e00-\u9fff]/.test(t)).length
+  await zp.goto(base + 'lesson/python-01-variables/', { waitUntil: 'domcontentloaded' })
+  await zp.waitForSelector('[data-testid="coverage-chip"]', { timeout: 20000 })
+  const chipText = await zp.locator('[data-testid="coverage-chip"]').innerText()
+  const zhDocTitle = await zp.title()
+  add(
+    '15 zh sidebar titles native + coverage chip on lesson page',
+    cjkCount >= 5 && /[\u4e00-\u9fff]/.test(chipText) && /[\u4e00-\u9fff]/.test(zhDocTitle),
+    `cjkTitles=${cjkCount}/${zhTitles.length}, chip=${chipText.trim().slice(0, 20)}, docTitle=${zhDocTitle.slice(0, 24)}`
+  )
+
+  // ---------- 16: fresh visit downloads only active-locale chunks ----------
+  if (!swManifest) {
+    add('16 fresh visit downloads only active-locale chunks', false, 'out/sw-manifest.json missing (run build)')
+  } else {
+    const shellSet = new Set(swManifest.shell)
+    const locLists = swManifest.locales
+    const manifestBase = swManifest.shell[0] ? swManifest.shell[0].split('/_next/')[0] : BASE
+    const toPath = (u) => {
+      try {
+        return new URL(u).pathname
+      } catch {
+        return u
+      }
+    }
+    const classify = (u) => {
+      const p = toPath(u).replace(manifestBase, BASE)
+      if (shellSet.has(p)) return 'shell'
+      for (const loc of Object.keys(locLists)) {
+        if (locLists[loc].includes(p)) return 'loc:' + loc
+      }
+      return 'unknown'
+    }
+    const ctx16 = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+    await ctx16.addInitScript(() => {
+      localStorage.setItem('onboarding.v5', 'done')
+      localStorage.setItem('learnai.locale', 'zh')
+    })
+    const p16 = await ctx16.newPage()
+    const scripts = []
+    p16.on('response', async (res) => {
+      try {
+        const ct = (res.headers()['content-type'] || '').toLowerCase()
+        const u = res.url()
+        if (ct.includes('javascript') && u.includes('/_next/static/')) scripts.push(u)
+      } catch {}
+    })
+    await p16.goto(base, { waitUntil: 'networkidle', timeout: 60000 })
+    await p16.waitForTimeout(2500)
+    await ctx16.close()
+    const classes = scripts.map(classify)
+    const foreign = scripts.filter((u, i) => {
+      const c = classes[i]
+      if (c === 'shell') return false
+      if (c === 'loc:zh') return false
+      return true
+    })
+    const unknown = scripts.filter((u, i) => classes[i] === 'unknown')
+    // airtight: a fresh home visit must fetch ZERO lesson-body chunks
+    const bodyPathSet = new Set([...(swManifest.bodyChunks ? swManifest.bodyChunks.en : []), ...(swManifest.bodyChunks ? swManifest.bodyChunks.fa : [])])
+    const bodyHits = scripts.filter((u) => bodyPathSet.has(toPath(u).replace(manifestBase, BASE))).length
+    // positive check: the zh native title chunk must have loaded
+    const titleZh = (locLists.zh || []).filter((u) => !bodyPathSet.has(u))
+    const titleLoaded = titleZh.some((u) => scripts.some((s2) => toPath(s2).replace(manifestBase, BASE) === u))
+    add(
+      '16 fresh visit downloads only active-locale chunks (zh)',
+      foreign.length === 0 && unknown.length === 0 && bodyHits === 0 && titleLoaded && scripts.length > 5,
+      `scripts=${scripts.length}, foreign=${foreign.length}, unknown=${unknown.length}, bodyHits=${bodyHits}, zhTitleLoaded=${titleLoaded}` +
+        (foreign.length ? ' e.g. ' + foreign[0].split('/').pop() : '')
+    )
+  }
+
+  await ctxZh.close()
 
   await browser.close()
   server.close()
