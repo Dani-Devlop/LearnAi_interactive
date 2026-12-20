@@ -214,6 +214,46 @@ export const TITLES = {
   "g": "À la fin de cette leçon, tu colles des tables l'une sous l'autre (axis=0) et côte à côte (axis=1), tu utilises ignore_index au bon moment et tu gères les colonnes dépareillées.",
   "t": "concat : coller des tables"
  },
+ "pandas-25-datetime": {
+  "g": "À la fin de cette leçon, tu convertis du texte de date avec to_datetime en datetime64, tu extrais mois et jour de la semaine via dt et tu calcules l'écart entre deux dates en jours.",
+  "t": "Dates et heures dans pandas"
+ },
+ "pandas-26-timeseries": {
+  "g": "À la fin de cette leçon, tu construis un calendrier avec date_range, tu agrèges du quotidien en hebdomadaire avec resample et tu prends une moyenne mobile avec rolling.",
+  "t": "Séries temporelles : resample et rolling"
+ },
+ "pandas-27-window-rank": {
+  "g": "À la fin de cette leçon, tu classes des membres avec rank, tu prends le max d'une fenêtre avec rolling et tu lis le pourcentage de variation avec pct_change.",
+  "t": "Classements et fenêtres"
+ },
+ "pandas-28-pandas-plot": {
+  "g": "À la fin de cette leçon, tu construis des graphiques en une ligne avec df.plot, tu connais les types populaires et tu comprends ce qui se passe derrière le rideau.",
+  "t": "Graphiques en une ligne avec pandas"
+ },
+ "pandas-29-options": {
+  "g": "À la fin de cette leçon, tu ajustes quelques réglages d'affichage : lignes/colonnes visibles, décimales et largeur de table — et tu sais qu'ils sont purement cosmétiques.",
+  "t": "Options d'affichage de pandas"
+ },
+ "pandas-30-multiindex": {
+  "g": "À la fin de cette leçon, tu construis un index à deux niveaux, tu atteins le niveau un avec loc et le niveau deux avec xs, et tu prédis la sortie de chaque niveau.",
+  "t": "MultiIndex : indexation multi-niveaux"
+ },
+ "pandas-31-chaining-pipe": {
+  "g": "À la fin de cette leçon, tu bâtis une ligne lisible avec assign/query/sort_values, tu insères ta propre fonction en pleine chaîne avec pipe et tu comprends pourquoi ce style réduit les bugs.",
+  "t": "Enchaîner et pipe"
+ },
+ "pandas-32-performance": {
+  "g": "À la fin de cette leçon, tu sais pourquoi une boucle for sur un DataFrame est lente, quand sortir .values/.to_numpy et trois règles de vitesse pandas.",
+  "t": "Performance : vectorise, ne boucle pas"
+ },
+ "pandas-33-project-cleaning": {
+  "g": "À la fin de ce projet, tu construis une chaîne de nettoyage complète : jeter les lignes vides, supprimer les doublons, convertir les types et réinitialiser l'index — en comptant les lignes à chaque étape.",
+  "t": "Projet : nettoyer des données brutes"
+ },
+ "pandas-34-project-weather": {
+  "g": "À la fin de ce projet, tu construis un bulletin météo hebdomadaire complet : un index de dates, la température moyenne, le max de la moyenne mobile, les jours chauds et le jour le plus chaud via argsort — toutes les compétences pandas ensemble.",
+  "t": "Projet : bulletin météo"
+ },
  "python-00-think": {
   "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
   "t": "Penser comme un ordinateur"

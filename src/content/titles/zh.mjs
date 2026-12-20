@@ -214,6 +214,46 @@ export const TITLES = {
   "g": "学完本课，你将把表上下粘合（axis=0）与左右并排（axis=1）、在对的时机使用 ignore_index，并处理列不齐的情况。",
   "t": "concat：粘合表"
  },
+ "pandas-25-datetime": {
+  "g": "学完本课，你将用 to_datetime 把日期文本变成 datetime64、通过 dt 提取月份与星期，并以天为单位计算两个日期的间隔。",
+  "t": "pandas 中的日期与时间"
+ },
+ "pandas-26-timeseries": {
+  "g": "学完本课，你将用 date_range 搭建日历、用 resample 把日数据聚合成周数据，并用 rolling 取移动平均。",
+  "t": "时间序列：resample 与 rolling"
+ },
+ "pandas-27-window-rank": {
+  "g": "学完本课，你将用 rank 排名、用 rolling 取窗口最大值，并用 pct_change 读百分比变化。",
+  "t": "排名与窗口"
+ },
+ "pandas-28-pandas-plot": {
+  "g": "学完本课，你将用 df.plot 一行代码画图、了解常见的图类型，并理解幕后发生了什么。",
+  "t": "一行代码的 pandas 图表"
+ },
+ "pandas-29-options": {
+  "g": "学完本课，你将调整几个显示设置：可见的行列数、小数位数和表格宽度——并知道它们只影响外观。",
+  "t": "pandas 显示选项"
+ },
+ "pandas-30-multiindex": {
+  "g": "学完本课，你将构建两级索引、用 loc 到达第一层、用 xs 到达第二层，并预测每层的结果。",
+  "t": "MultiIndex：多级索引"
+ },
+ "pandas-31-chaining-pipe": {
+  "g": "学完本课，你将用 assign/query/sort_values 写出可读的一行式、用 pipe 在链中插入自定义函数，并理解这种风格为何减少 bug。",
+  "t": "链式调用与 pipe"
+ },
+ "pandas-32-performance": {
+  "g": "学完本课，你将知道为什么对 DataFrame 写 for 循环很慢、何时使用 .values/.to_numpy，以及三条 pandas 速度法则。",
+  "t": "性能：向量化，别循环"
+ },
+ "pandas-33-project-cleaning": {
+  "g": "学完本项目，你将搭出完整的清洗流水线：删空行、删重复、转类型、重建索引——每一步都统计行数。",
+  "t": "项目：清洗原始数据"
+ },
+ "pandas-34-project-weather": {
+  "g": "学完本项目，你将做出完整的周天气报表：日期索引、平均气温、移动平均的最大值、炎热天数，以及用 argsort 找出的最热一天——pandas 技能大集合。",
+  "t": "项目：天气预报报表"
+ },
  "python-00-think": {
   "g": "学完本课，你将理解编程就是把大任务拆成一串有顺序的小步骤，并能编写和运行一个简单的四步算法。",
   "t": "像计算机一样思考"

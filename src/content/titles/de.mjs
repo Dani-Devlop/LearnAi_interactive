@@ -214,6 +214,46 @@ export const TITLES = {
   "g": "Am Ende dieser Lektion klebst du Tabellen untereinander (axis=0) und nebeneinander (axis=1), setzt ignore_index im richtigen Moment ein und handhabst ungleiche Spalten.",
   "t": "concat: Tabellen zusammenkleben"
  },
+ "pandas-25-datetime": {
+  "g": "Am Ende dieser Lektion wandelst du Datumstext mit to_datetime in datetime64 um, holst Monat und Wochentag über dt und berechnest den Abstand zweier Daten in Tagen.",
+  "t": "Datum und Zeit in pandas"
+ },
+ "pandas-26-timeseries": {
+  "g": "Am Ende dieser Lektion baust du mit date_range einen Kalender, aggregierst Tagesdaten mit resample zu Wochen und bildest mit rolling einen gleitenden Durchschnitt.",
+  "t": "Zeitreihen: resample und rolling"
+ },
+ "pandas-27-window-rank": {
+  "g": "Am Ende dieser Lektion ordnest du Elemente mit rank ein, nimmst das Fenstermaximum mit rolling und liest die Prozentänderung mit pct_change.",
+  "t": "Ränge und Fenster"
+ },
+ "pandas-28-pandas-plot": {
+  "g": "Am Ende dieser Lektion baust du mit df.plot Charts in einer Zeile, kennst die beliebten Arten und verstehst, was hinter den Kulissen passiert.",
+  "t": "Ein-Zeilen-Charts mit pandas"
+ },
+ "pandas-29-options": {
+  "g": "Am Ende dieser Lektion stellst du ein paar Anzeigeoptionen ein: sichtbare Zeilen/Spalten, Nachkommastellen und Tabellenbreite — und weißt, dass sie rein kosmetisch sind.",
+  "t": "pandas-Anzeigeoptionen"
+ },
+ "pandas-30-multiindex": {
+  "g": "Am Ende dieser Lektion baust du einen zweistufigen Index, erreichst Stufe eins mit loc und Stufe zwei mit xs und sagst die Ausgabe jeder Stufe voraus.",
+  "t": "MultiIndex: mehrstufige Indexierung"
+ },
+ "pandas-31-chaining-pipe": {
+  "g": "Am Ende dieser Lektion baust du aus assign/query/sort_values eine lesbare Einzeiler-Kette, fügst mit pipe mitten in der Kette eine eigene Funktion ein und verstehst, warum dieser Stil Bugs vermindert.",
+  "t": "Ketten und pipe"
+ },
+ "pandas-32-performance": {
+  "g": "Am Ende dieser Lektion weißt du, warum eine for-Schleife über einen DataFrame langsam ist, wann .values/.to_numpy dran ist, und drei pandas-Geschwindigkeitsregeln.",
+  "t": "Performance: Vektorisiere, kein Loop"
+ },
+ "pandas-33-project-cleaning": {
+  "g": "Am Ende dieses Projekts baust du eine komplette Bereinigungspipeline: leere Zeilen weg, Duplikate weg, Typen umwandeln und Index zurücksetzen — an jedem Schritt die Zeilenzahl messen.",
+  "t": "Projekt: Rohdaten bereinigen"
+ },
+ "pandas-34-project-weather": {
+  "g": "Am Ende dieses Projekts baust du einen vollständigen Wochen-Wetterbericht: ein Datums-Index, die Durchschnittstemperatur, das Maximum des gleitenden Durchschnitts, heiße Tage und den heißesten Tag via argsort — alle pandas-Kenntnisse zusammen.",
+  "t": "Projekt: Wetterbericht"
+ },
  "python-00-think": {
   "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
   "t": "Denke wie ein Computer"

@@ -214,6 +214,46 @@ export const TITLES = {
   "g": "Ao final desta lição você cola tabelas uma embaixo da outra (axis=0) e lado a lado (axis=1), usa ignore_index no momento certo e lida com colunas que não combinam.",
   "t": "concat: colando tabelas"
  },
+ "pandas-25-datetime": {
+  "g": "Ao final desta lição você converte texto de data com to_datetime em datetime64, extrai mês e dia da semana via dt e calcula a diferença entre duas datas em dias.",
+  "t": "Datas e horas no pandas"
+ },
+ "pandas-26-timeseries": {
+  "g": "Ao final desta lição você constrói um calendário com date_range, agrega dados diários em semanais com resample e tira uma média móvel com rolling.",
+  "t": "Séries temporais: resample e rolling"
+ },
+ "pandas-27-window-rank": {
+  "g": "Ao final desta lição você classifica membros com rank, pega o máximo de uma janela com rolling e lê a variação percentual com pct_change.",
+  "t": "Classificações e janelas"
+ },
+ "pandas-28-pandas-plot": {
+  "g": "Ao final desta lição você constrói gráficos em uma linha com df.plot, conhece os tipos populares e entende o que acontece nos bastidores.",
+  "t": "Gráficos de uma linha com pandas"
+ },
+ "pandas-29-options": {
+  "g": "Ao final desta lição você ajusta algumas opções de exibição: linhas/colunas visíveis, casas decimais e largura da tabela — e sabe que são apenas cosméticas.",
+  "t": "Opções de exibição do pandas"
+ },
+ "pandas-30-multiindex": {
+  "g": "Ao final desta lição você constrói um índice de dois níveis, chega ao nível um com loc e ao nível dois com xs, e prevê a saída de cada nível.",
+  "t": "MultiIndex: indexação multinível"
+ },
+ "pandas-31-chaining-pipe": {
+  "g": "Ao final desta lição você constrói uma linha legível com assign/query/sort_values, insere uma função própria no meio da cadeia com pipe e entende por que esse estilo reduz bugs.",
+  "t": "Encadeamento e pipe"
+ },
+ "pandas-32-performance": {
+  "g": "Ao final desta lição você sabe por que um laço for sobre um DataFrame é lento, quando usar .values/.to_numpy e três regras de velocidade do pandas.",
+  "t": "Desempenho: vetorize, não faça laços"
+ },
+ "pandas-33-project-cleaning": {
+  "g": "Ao final deste projeto você constrói um pipeline completo de limpeza: descartar linhas vazias, remover duplicatas, converter tipos e redefinir o índice — contando as linhas em cada passo.",
+  "t": "Projeto: limpando dados brutos"
+ },
+ "pandas-34-project-weather": {
+  "g": "Ao final deste projeto você constrói um boletim semanal completo do tempo: índice de datas, temperatura média, o máximo da média móvel, os dias quentes e o dia mais quente via argsort — todas as habilidades do pandas juntas.",
+  "t": "Projeto: boletim do tempo"
+ },
  "python-00-think": {
   "g": "Ao final desta lição você entenderá que programar é dividir uma tarefa grande em passos pequenos e ordenados, e escreverá e executará um algoritmo simples de quatro passos.",
   "t": "Pense como um computador"
