@@ -2,6 +2,22 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "numpy-01-what-is-numpy": {
+  "g": "理解 NumPy 是什么，以及为什么它的数组处理数字比 Python 列表快得多。",
+  "t": "NumPy 是什么？"
+ },
+ "numpy-02-create-array": {
+  "g": "学会把一个简单的 Python 列表变成 NumPy 数组，并查看它的类型。",
+  "t": "用 np.array 创建数组"
+ },
+ "numpy-03-2d-arrays": {
+  "g": "创建一个二维数组，并读取它的 shape 和 dtype。",
+  "t": "二维数组与矩阵"
+ },
+ "python-00-think": {
+  "g": "学完本课，你将理解编程就是把大任务拆成一串有顺序的小步骤，并能编写和运行一个简单的四步算法。",
+  "t": "像计算机一样思考"
+ },
  "python-01-variables": {
   "g": "学完本课，你将能创建变量、用 type 命令查看它的类型，并用 f-string 打印一句友好的话。",
   "t": "变量与数据类型"
@@ -41,5 +57,29 @@ export const TITLES = {
  "python-10-project-calculator": {
   "g": "学完本课，你将综合所学，构建一个能执行四种基本运算的 calc 函数。",
   "t": "项目：简易计算器"
+ },
+ "python-11-while": {
+  "g": "学完本课，你可以用 while 重复工作、设置停止条件，并在程序卡死之前识别出死循环。",
+  "t": "while 循环：只要……就继续"
+ },
+ "python-12-for-range": {
+  "g": "学完本课，你可以用 for 和 range 走过一串数字，做出乘法表，并用两行代码把 1 到 100 求和。",
+  "t": "for 循环与 range"
+ },
+ "python-13-strings": {
+  "g": "学完本课，你可以按索引取出字符串中的字母、测量长度、转成大写，并用 f-string 组出完整的句子。",
+  "t": "字符串：处理文本"
+ },
+ "python-14-print-input": {
+  "g": "学完本课，你可以用 print 美化输出、用 input 接收用户输入，并把文本转换成数字。",
+  "t": "print 与 input：和程序对话"
+ },
+ "python-15-tuples-sets": {
+  "g": "学完本课，你可以创建并解包元组、知道元组何时比列表更合适，并用 set 去除重复项。",
+  "t": "元组与集合"
+ },
+ "python-16-project-game": {
+  "g": "学完本课，你将做出一个完整的猜数字游戏，把条件、循环、列表、类型转换全部用在一起，并计算玩家的得分。",
+  "t": "项目：猜数字游戏"
  }
 }

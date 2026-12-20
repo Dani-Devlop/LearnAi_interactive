@@ -2,6 +2,22 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "numpy-01-what-is-numpy": {
+  "g": "Entiende qué es NumPy y por qué sus arrays manejan números mucho más rápido que las listas de Python.",
+  "t": "¿Qué es NumPy?"
+ },
+ "numpy-02-create-array": {
+  "g": "Aprende a convertir una lista de Python en un array de NumPy y a inspeccionar su tipo.",
+  "t": "Crear un array con np.array"
+ },
+ "numpy-03-2d-arrays": {
+  "g": "Construye un array 2-D y lee su shape y dtype.",
+  "t": "Arrays bidimensionales y matrices"
+ },
+ "python-00-think": {
+  "g": "Al final de esta lección entenderás que programar consiste en dividir una tarea grande en pasos pequeños y ordenados, y escribirás y ejecutarás un algoritmo sencillo de cuatro pasos.",
+  "t": "Piensa como una computadora"
+ },
  "python-01-variables": {
   "g": "Al final de esta lección podrás crear una variable, conocer su tipo con el comando type e imprimir una frase amable con un f-string.",
   "t": "Variables y tipos de datos"
@@ -41,5 +57,29 @@ export const TITLES = {
  "python-10-project-calculator": {
   "g": "Al final de esta lección unirás todo lo aprendido y construirás una función calc que realiza las cuatro operaciones básicas.",
   "t": "Proyecto: Calculadora sencilla"
+ },
+ "python-11-while": {
+  "g": "Al final de esta lección puedes repetir trabajo con while, fijar una condición de parada y reconocer los bucles infinitos antes de que congelen tu programa.",
+  "t": "Bucles while: mientras…"
+ },
+ "python-12-for-range": {
+  "g": "Al final de esta lección puedes recorrer una secuencia de números con for y range, construir una tabla de multiplicar y sumar de 1 a 100 en dos líneas.",
+  "t": "Bucles for y range"
+ },
+ "python-13-strings": {
+  "g": "Al final de esta lección puedes elegir letras de una cadena por su índice, medir su longitud, pasarla a mayúsculas y construir frases con f-strings.",
+  "t": "Cadenas: trabajar con texto"
+ },
+ "python-14-print-input": {
+  "g": "Al final de esta lección puedes embellecer la salida con print, recibir datos del usuario con input y convertir texto en números.",
+  "t": "print e input: hablar con tu programa"
+ },
+ "python-15-tuples-sets": {
+  "g": "Al final de esta lección puedes construir y desempaquetar tuplas, saber cuándo una tupla gana a una lista y eliminar duplicados con set.",
+  "t": "Tuplas y conjuntos"
+ },
+ "python-16-project-game": {
+  "g": "Al final de esta lección construyes un juego completo de adivinar el número que usa condiciones, bucles, listas y conversión de tipos a la vez, y calcula la puntuación del jugador.",
+  "t": "Proyecto: juego de adivinar el número"
  }
 }

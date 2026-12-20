@@ -2,6 +2,22 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "numpy-01-what-is-numpy": {
+  "g": "Comprends ce qu'est NumPy et pourquoi ses tableaux gèrent les nombres bien plus vite que les listes Python.",
+  "t": "Qu'est-ce que NumPy ?"
+ },
+ "numpy-02-create-array": {
+  "g": "Apprends à transformer une simple liste Python en tableau NumPy et à inspecter son type.",
+  "t": "Créer un tableau avec np.array"
+ },
+ "numpy-03-2d-arrays": {
+  "g": "Construis un tableau 2-D et lis sa shape et son dtype.",
+  "t": "Tableaux 2D et matrices"
+ },
+ "python-00-think": {
+  "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
+  "t": "Penser comme un ordinateur"
+ },
  "python-01-variables": {
   "g": "À la fin de cette leçon, tu pourras créer une variable, connaître son type avec la commande type et imprimer une phrase sympathique avec un f-string.",
   "t": "Variables et types de données"
@@ -41,5 +57,29 @@ export const TITLES = {
  "python-10-project-calculator": {
   "g": "À la fin de cette leçon, tu rassembleras tout ce que tu as appris pour construire une fonction calc qui effectue les quatre opérations de base.",
   "t": "Projet : Calculatrice simple"
+ },
+ "python-11-while": {
+  "g": "À la fin de cette leçon, tu peux répéter du travail avec while, poser une condition d'arrêt et repérer les boucles infinies avant qu'elles ne bloquent ton programme.",
+  "t": "Boucles while : tant que…"
+ },
+ "python-12-for-range": {
+  "g": "À la fin de cette leçon, tu peux parcourir une suite de nombres avec for et range, construire une table de multiplication et additionner de 1 à 100 en deux lignes.",
+  "t": "Boucles for et range"
+ },
+ "python-13-strings": {
+  "g": "À la fin de cette leçon, tu peux prendre des lettres d'une chaîne par leur index, mesurer sa longueur, la mettre en majuscules et construire des phrases avec des f-strings.",
+  "t": "Chaînes : travailler le texte"
+ },
+ "python-14-print-input": {
+  "g": "À la fin de cette leçon, tu peux embellir la sortie avec print, recevoir une saisie avec input et convertir du texte en nombres.",
+  "t": "print et input : parler à ton programme"
+ },
+ "python-15-tuples-sets": {
+  "g": "À la fin de cette leçon, tu peux construire et dépaqueter des tuples, savoir quand un tuple bat une liste et supprimer les doublons avec set.",
+  "t": "Tuples et ensembles"
+ },
+ "python-16-project-game": {
+  "g": "À la fin de cette leçon, tu construis un jeu complet de devinette de nombre qui utilise conditions, boucles, listes et conversions de types ensemble, et calcule le score du joueur.",
+  "t": "Projet : jeu de devinette de nombre"
  }
 }

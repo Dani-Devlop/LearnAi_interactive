@@ -2,6 +2,22 @@
 // Authored by hand (no machine translation), filled in batches of 5-10 lessons per commit.
 // Shape: { [lessonId]: { t: <native title>, g: <native goal> } }
 export const TITLES = {
+ "numpy-01-what-is-numpy": {
+  "g": "Verstehe, was NumPy ist und warum seine Arrays Zahlen viel schneller verarbeiten als Python-Listen.",
+  "t": "Was ist NumPy?"
+ },
+ "numpy-02-create-array": {
+  "g": "Lerne, eine einfache Python-Liste in ein NumPy-Array zu verwandeln und seinen Typ zu prüfen.",
+  "t": "Ein Array mit np.array erzeugen"
+ },
+ "numpy-03-2d-arrays": {
+  "g": "Baue ein 2-D-Array und lies seine shape und dtype.",
+  "t": "Zweidimensionale Arrays und Matrizen"
+ },
+ "python-00-think": {
+  "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
+  "t": "Denke wie ein Computer"
+ },
  "python-01-variables": {
   "g": "Am Ende dieser Lektion kannst du eine Variable anlegen, ihren Typ mit dem Befehl type herausfinden und mit einem f-string einen freundlichen Satz ausgeben.",
   "t": "Variablen und Datentypen"
@@ -41,5 +57,29 @@ export const TITLES = {
  "python-10-project-calculator": {
   "g": "Am Ende dieser Lektion setzt du alles zusammen und baust eine calc-Funktion, die die vier Grundrechenarten ausführt.",
   "t": "Projekt: Einfacher Taschenrechner"
+ },
+ "python-11-while": {
+  "g": "Am Ende dieser Lektion kannst du Arbeit mit while wiederholen, eine Abbruchbedingung setzen und Endlosschleifen erkennen, bevor sie dein Programm einfrieren.",
+  "t": "while-Schleifen: solange…"
+ },
+ "python-12-for-range": {
+  "g": "Am Ende dieser Lektion kannst du mit for und range eine Zahlenreihe durchlaufen, ein Einmaleins bauen und 1 bis 100 in zwei Zeilen aufsummieren.",
+  "t": "for-Schleifen und range"
+ },
+ "python-13-strings": {
+  "g": "Am Ende dieser Lektion kannst du Buchstaben eines Strings per Index wählen, seine Länge messen, ihn in Großbuchstaben umwandeln und mit f-strings Sätze bauen.",
+  "t": "Strings: Mit Text arbeiten"
+ },
+ "python-14-print-input": {
+  "g": "Am Ende dieser Lektion kannst du Ausgaben mit print verschönern, Eingaben mit input entgegennehmen und Text in Zahlen umwandeln.",
+  "t": "print und input: Mit deinem Programm sprechen"
+ },
+ "python-15-tuples-sets": {
+  "g": "Am Ende dieser Lektion kannst du Tupel bauen und entpacken, weißt, wann ein Tupel eine Liste schlägt, und entfernst Dubletten mit set.",
+  "t": "Tupel und Mengen"
+ },
+ "python-16-project-game": {
+  "g": "Am Ende dieser Lektion baust du ein vollständiges Zahlenratespiel, das Bedingungen, Schleifen, Listen und Typumwandlung zusammen einsetzt, und berechnest den Punktestand des Spielers.",
+  "t": "Projekt: Zahlenratespiel"
  }
 }
