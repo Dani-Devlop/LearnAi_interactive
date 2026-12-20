@@ -76,7 +76,7 @@ function LocaleSwitcher() {
         title={cur.native}
         data-testid="locale-switcher"
       >
-        <LocaleFlag flag={cur.flag} size={20} alt={cur.native} />
+        <LocaleFlag flag={cur.flag} size={22} alt={cur.native} />
       </button>
       {open && (
         <div className="locale-menu" role="listbox" aria-label={t('common.language')} data-testid="locale-menu">

@@ -77,7 +77,7 @@ describe('i18n parity (v5: 10 locales)', () => {
   it('V-3: fa uses the Lion-and-Sun icon path, others keep emoji flags', async () => {
     const { LOCALES } = await import('../src/lib/i18n.jsx')
     const faEntry = LOCALES.find((l) => l.code === 'fa')
-    expect(faEntry.flag).toBe('/icons/fa.svg')
+    expect(faEntry.flag).toBe('/icons/fa.png')
     for (const l of LOCALES) {
       if (l.code !== 'fa') expect(l.flag.startsWith('/')).toBe(false)
       expect(EXPECTED_CODES).toContain(l.code)

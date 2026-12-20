@@ -1,27 +1,32 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useI18n } from '@/lib/i18n'
+import { useI18n, LOCALES } from '@/lib/i18n'
 
 /**
- * V-3: fa is represented by the Lion-and-Sun flag SVG (public/icons/fa.svg);
- * other locales keep their emoji flags. Renders <img> for path flags, text
- * for emoji. The basePath is prepended for path flags (static export).
+ * v6.2: fa is represented by the authentic Lion-and-Sun state flag of Iran
+ * (1964–1979 standardisation, public domain) as a high-resolution PNG
+ * (public/icons/fa.png); other locales keep their emoji flags. Renders <img>
+ * for path flags, text for emoji. The basePath is prepended for path flags
+ * (static export). Flag aspect ratio comes from the locale metadata
+ * (flagRatio) so the royal 7:4 flag is never cropped.
  */
 export function LocaleFlag({ flag, size = 20, alt = '' }) {
   if (!flag) return null
   if (flag.startsWith('/')) {
     const bp = process.env.NEXT_PUBLIC_BASE_PATH || ''
+    const meta = LOCALES.find((x) => x.flag === flag)
+    const ratio = meta && meta.flagRatio ? meta.flagRatio : 1.4
     return (
       <img
         src={bp + flag}
         alt={alt}
         aria-hidden={alt ? undefined : 'true'}
-        width={Math.round(size * 1.4)}
+        width={Math.round(size * ratio)}
         height={size}
         className="locale-flag-img"
-        style={{ width: Math.round(size * 1.4), height: size, objectFit: 'cover', borderRadius: 3, display: 'inline-block' }}
-        data-testid={flag === '/icons/fa.svg' ? 'fa-lion-sun-icon' : undefined}
+        style={{ width: Math.round(size * ratio), height: size, objectFit: 'cover', borderRadius: 3, display: 'inline-block' }}
+        data-testid={flag === '/icons/fa.png' ? 'fa-lion-sun-icon' : undefined}
       />
     )
   }

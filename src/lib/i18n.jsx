@@ -15,8 +15,9 @@ import de from '../../messages/de.json'
 /**
  * v5 (V-2): exactly 10 locales chosen by world speaker stats + major countries:
  * en, fa, zh, hi, es, fr, pt, ru, ja, de. The RTL family is {fa} ONLY (V-2).
- * V-3: fa is represented by the Lion-and-Sun SVG icon (public/icons/fa.svg),
- * other locales keep their emoji country flags.
+ * V-3: fa is represented by the Lion-and-Sun icon; since v6.2 that is the
+ * authentic state-flag standardisation of 1964–1979 as a high-res PNG
+ * (public/icons/fa.png, public domain), other locales keep their emoji flags.
  * V-1: English is the DEFAULT locale — first run (no localStorage) renders
  * everything in English; no browser-language auto-detect anywhere.
  * UI strings fall back locale -> en -> key. Lesson-level fields fall back
@@ -24,7 +25,7 @@ import de from '../../messages/de.json'
  */
 export const LOCALES = [
   { code: 'en', native: 'English', dir: 'ltr', flag: '🇬🇧' },
-  { code: 'fa', native: 'فارسی', dir: 'rtl', flag: '/icons/fa.svg' },
+  { code: 'fa', native: 'فارسی', dir: 'rtl', flag: '/icons/fa.png', flagRatio: 1.75 },
   { code: 'zh', native: '中文', dir: 'ltr', flag: '🇨🇳' },
   { code: 'hi', native: 'हिन्दी', dir: 'ltr', flag: '🇮🇳' },
   { code: 'es', native: 'Español', dir: 'ltr', flag: '🇪🇸' },

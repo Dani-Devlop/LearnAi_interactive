@@ -9,14 +9,14 @@ const add = (name, ok, detail) => {
   console.log((ok ? 'PASS' : 'FAIL') + ' — ' + name + ' (' + detail + ')')
 }
 
-// 1) golden flag is live and is the NEW svg (gold lion colors, no red lion shapes)
-const fr = await fetch(BASE + 'icons/fa.svg')
-const svg = await fr.text()
-const redCount = (svg.match(/#da0000/g) || []).length
+// 1) authentic royal Lion-and-Sun PNG is live (public-domain 1964-1979 standardisation)
+const fr = await fetch(BASE + 'icons/fa.png')
+const buf = new Uint8Array(await fr.arrayBuffer())
+const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47
 add(
-  'live fa.svg is the golden Lion-and-Sun (gold present, no red lion)',
-  fr.ok && svg.includes('#f2b00a') && svg.includes('#e09e00') && !svg.includes('#b30000') && !svg.includes('#9e0000') && redCount === 1,
-  `status=${fr.status}, gold=${svg.includes('#f2b00a')}, redOccurrences=${redCount} (stripe only), oldLionReds=${svg.includes('#b30000') || svg.includes('#9e0000')}`
+  'live fa.png is the high-res royal Lion-and-Sun flag',
+  fr.ok && isPng && buf.length > 50000,
+  `status=${fr.status}, pngSignature=${isPng}, bytes=${buf.length}`
 )
 
 // 2) legacy pre-stamp locale -> app opens in English on the live site
