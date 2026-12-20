@@ -94,6 +94,46 @@ export const TITLES = {
   "g": "À la fin de cette leçon, tu tries des tableaux avec np.sort et np.argsort (en obtenant l'ordre des index) et tu trouves où un nombre s'insérerait dans un tableau trié avec np.searchsorted.",
   "t": "Trier et chercher"
  },
+ "numpy-24-unique-sets": {
+  "g": "À la fin de cette leçon, tu extrais les membres uniques AVEC leurs comptes et tu construis union/intersection/différence de deux ensembles de nombres avec les fonctions 1d.",
+  "t": "unique et opérations d'ensembles"
+ },
+ "numpy-25-random": {
+  "g": "À la fin de cette leçon, tu lances des dés avec default_rng, tu tires des décimales et tu comprends pourquoi une graine rend les résultats reproductibles — la clé des tests scientifiques et des simulations.",
+  "t": "Nombres aléatoires avec une graine"
+ },
+ "numpy-26-save-load": {
+  "g": "À la fin de cette leçon, tu ranges un tableau dans un fichier binaire npy avec np.save, tu le récupères avec np.load et tu utilises np.savetxt/np.loadtxt pour partager avec le monde extérieur.",
+  "t": "Sauvegarder et charger des tableaux"
+ },
+ "numpy-27-linalg": {
+  "g": "À la fin de cette leçon, tu résous un système 2x2 avec np.linalg.solve, tu obtiens la longueur d'un vecteur avec norm et tu comprends le vecteur inconnu de l'équation matricielle Ax=b.",
+  "t": "Algèbre linéaire : résoudre des systèmes d'équations"
+ },
+ "numpy-28-einsum": {
+  "g": "À la fin de cette leçon, tu connais trois motifs einsum très utilisés : produit matriciel, matrice fois vecteur et trace ; et tu comprends la logique « index répété signifie somme ».",
+  "t": "einsum : un langage compact pour le calcul"
+ },
+ "numpy-29-project-grades": {
+  "g": "À la fin de ce projet, tu traites entièrement le bulletin de deux élèves : la moyenne de chacun, le maximum de chaque matière, la moyenne générale et une courbe équitable avec axis et keepdims — le tout en quelques lignes, sans aucune boucle.",
+  "t": "Projet : bulletins scolaires avec NumPy"
+ },
+ "pandas-01-what-is-pandas": {
+  "g": "Découvre la librairie Pandas et comprends pourquoi on l'utilise pour les données tabulaires.",
+  "t": "Qu'est-ce que Pandas ?"
+ },
+ "pandas-02-series": {
+  "g": "Construis une Series depuis une liste et reconnais ses parties : index, nom et dtype.",
+  "t": "Series : une colonne de données dans Pandas"
+ },
+ "pandas-03-dataframe": {
+  "g": "Construis un DataFrame depuis un dictionnaire et examine sa taille avec shape et len.",
+  "t": "DataFrame : une vraie table de données"
+ },
+ "pandas-04-read-csv": {
+  "g": "Comprends le format CSV et transforme des données en DataFrame avec read_csv et StringIO.",
+  "t": "Lire des données depuis un CSV"
+ },
  "python-00-think": {
   "g": "À la fin de cette leçon, tu comprendras que programmer, c'est découper une grosse tâche en petites étapes ordonnées, et tu écriras puis exécuteras un algorithme simple en quatre étapes.",
   "t": "Penser comme un ordinateur"

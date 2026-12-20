@@ -94,6 +94,46 @@ export const TITLES = {
   "g": "Ao final desta lição você ordena arrays com np.sort e np.argsort (obtendo a ordem dos índices) e acha onde um número entraria em um array ordenado com np.searchsorted.",
   "t": "Ordenação e busca"
  },
+ "numpy-24-unique-sets": {
+  "g": "Ao final desta lição você extrai membros únicos COM suas contagens e constrói união/interseção/diferença de dois conjuntos de números com as funções 1d.",
+  "t": "unique e operações de conjuntos"
+ },
+ "numpy-25-random": {
+  "g": "Ao final desta lição você joga dados com default_rng, tira decimais e entende por que uma semente torna os resultados reproduzíveis — a chave do teste científico e da simulação.",
+  "t": "Números aleatórios com semente"
+ },
+ "numpy-26-save-load": {
+  "g": "Ao final desta lição você guarda um array no arquivo binário npy com np.save, traz de volta com np.load e usa np.savetxt/np.loadtxt para compartilhar com o mundo exterior.",
+  "t": "Salvando e carregando arrays"
+ },
+ "numpy-27-linalg": {
+  "g": "Ao final desta lição você resolve um sistema 2x2 com np.linalg.solve, obtém o comprimento de um vetor com norm e entende o vetor incógnito na equação matricial Ax=b.",
+  "t": "Álgebra linear: resolvendo sistemas de equações"
+ },
+ "numpy-28-einsum": {
+  "g": "Ao final desta lição você conhece três padrões einsum muito usados: multiplicação de matrizes, matriz vezes vetor e traço; e entende a lógica de «índice repetido significa soma».",
+  "t": "einsum: uma linguagem compacta para computar"
+ },
+ "numpy-29-project-grades": {
+  "g": "Ao final deste projeto você processa por completo o boletim de dois estudantes: a média de cada pessoa, o máximo de cada matéria, a média geral e uma curvatura justa com axis e keepdims — tudo em poucas linhas, sem nenhum laço.",
+  "t": "Projeto: boletins com NumPy"
+ },
+ "pandas-01-what-is-pandas": {
+  "g": "Conheça a biblioteca Pandas e entenda por que a usamos para dados tabulares.",
+  "t": "O que é Pandas?"
+ },
+ "pandas-02-series": {
+  "g": "Construa uma Series a partir de uma lista e reconheça suas partes: índice, nome e dtype.",
+  "t": "Series: uma coluna de dados no Pandas"
+ },
+ "pandas-03-dataframe": {
+  "g": "Construa um DataFrame a partir de um dicionário e examine o tamanho dele com shape e len.",
+  "t": "DataFrame: uma tabela de dados completa"
+ },
+ "pandas-04-read-csv": {
+  "g": "Entenda o formato CSV e transforme dados em um DataFrame com read_csv e StringIO.",
+  "t": "Lendo dados de um CSV"
+ },
  "python-00-think": {
   "g": "Ao final desta lição você entenderá que programar é dividir uma tarefa grande em passos pequenos e ordenados, e escreverá e executará um algoritmo simples de quatro passos.",
   "t": "Pense como um computador"

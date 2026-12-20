@@ -94,6 +94,46 @@ export const TITLES = {
   "g": "Am Ende dieser Lektion sortierst du Arrays mit np.sort und np.argsort (du bekommst die Index-Reihenfolge) und findest mit np.searchsorted, wohin eine Zahl in ein sortiertes Array einsortiert würde.",
   "t": "Sortieren und Suchen"
  },
+ "numpy-24-unique-sets": {
+  "g": "Am Ende dieser Lektion extrahierst du einzigartige Elemente MIT ihren Zählern und bildest Vereinigung/Schnitt/Differenz zweier Zahlenmengen mit den 1d-Funktionen.",
+  "t": "unique und Mengenoperationen"
+ },
+ "numpy-25-random": {
+  "g": "Am Ende dieser Lektion würfelst du mit default_rng, ziehst Dezimalzahlen und verstehst, warum ein Seed Ergebnisse reproduzierbar macht — der Schlüssel zu wissenschaftlichen Tests und Simulationen.",
+  "t": "Zufallszahlen mit Seed"
+ },
+ "numpy-26-save-load": {
+  "g": "Am Ende dieser Lktion legst du ein Array mit np.save als binäre npy-Datei ab, holst es mit np.load zurück und tauschst Daten mit np.savetxt/np.loadtxt mit der Außenwelt.",
+  "t": "Arrays speichern und laden"
+ },
+ "numpy-27-linalg": {
+  "g": "Am Ende dieser Lektion löst du ein 2x2-Gleichungssystem mit np.linalg.solve, bekommst die Länge eines Vektors mit norm und verstehst den unbekannten Vektor in der Matrixgleichung Ax=b.",
+  "t": "Lineare Algebra: Gleichungssysteme lösen"
+ },
+ "numpy-28-einsum": {
+  "g": "Am Ende dieser Lektion kennst du drei häufig genutzte einsum-Muster: Matrixmultiplikation, Matrix-mal-Vektor und Spur; und verstehst die Logik «wiederholter Index bedeutet Summe».",
+  "t": "einsum: Eine kompakte Sprache für Berechnungen"
+ },
+ "numpy-29-project-grades": {
+  "g": "Am Ende dieses Projekts verarbeitest du das Zeugnis von zwei Schülern komplett: der Mittelwert jeder Person, das Maximum jedes Fachs, die Gesamtnote und eine faire Kurvung mit axis und keepdims — alles in wenigen Zeilen ohne eine einzige Schleife.",
+  "t": "Projekt: Zeugnisse mit NumPy"
+ },
+ "pandas-01-what-is-pandas": {
+  "g": "Lerne die Pandas-Bibliothek kennen und verstehe, warum wir sie für tabellarische Daten nutzen.",
+  "t": "Was ist Pandas?"
+ },
+ "pandas-02-series": {
+  "g": "Baue aus einer Liste eine Series und erkenne ihre Teile: Index, Name und dtype.",
+  "t": "Series: eine Datenspalte in Pandas"
+ },
+ "pandas-03-dataframe": {
+  "g": "Baue aus einem Dictionary einen DataFrame und prüfe seine Größe mit shape und len.",
+  "t": "DataFrame: eine vollständige Datentabelle"
+ },
+ "pandas-04-read-csv": {
+  "g": "Verstehe das CSV-Format und mache aus Daten mit read_csv und StringIO einen DataFrame.",
+  "t": "Daten aus einer CSV lesen"
+ },
  "python-00-think": {
   "g": "Am Ende dieser Lektion verstehst du, dass Programmieren bedeutet, eine große Aufgabe in kleine, geordnete Schritte zu zerlegen, und du schreibst und führst einen einfachen Vier-Schritte-Algorithmus aus.",
   "t": "Denke wie ein Computer"

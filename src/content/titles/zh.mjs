@@ -94,6 +94,46 @@ export const TITLES = {
   "g": "学完本课，你将用 np.sort 和 np.argsort 排序（拿到索引顺序），并用 np.searchsorted 找到数字在有序数组中的插入位置。",
   "t": "排序与搜索"
  },
+ "numpy-24-unique-sets": {
+  "g": "学完本课，你将提取唯一元素及其出现次数，并用一维函数构建两组数字的并集、交集与差集。",
+  "t": "unique 与集合运算"
+ },
+ "numpy-25-random": {
+  "g": "学完本课，你将用 default_rng 掷骰子、抽取小数，并理解种子为何能让结果可复现——这是科学测试与仿真的关键。",
+  "t": "带种子的随机数"
+ },
+ "numpy-26-save-load": {
+  "g": "学完本课，你将用 np.save 把数组存进二进制 npy 文件、用 np.load 取回，并用 np.savetxt/np.loadtxt 与外部世界交换数据。",
+  "t": "数组的保存与加载"
+ },
+ "numpy-27-linalg": {
+  "g": "学完本课，你将用 np.linalg.solve 解二元一次方程组、用 norm 求向量长度，并理解矩阵方程 Ax=b 中的未知向量。",
+  "t": "线性代数：解方程组"
+ },
+ "numpy-28-einsum": {
+  "g": "学完本课，你将掌握三个常用 einsum 模式：矩阵乘法、矩阵乘向量与迹，并理解「重复的索引意味着求和」的逻辑。",
+  "t": "einsum：紧凑的计算语言"
+ },
+ "numpy-29-project-grades": {
+  "g": "学完本项目，你将完整处理两名学生的成绩单：每人的均值、每科的最高分、总平均分，以及用 axis 和 keepdims 完成的公平调分——几行代码，零循环。",
+  "t": "项目：用 NumPy 做成绩单"
+ },
+ "pandas-01-what-is-pandas": {
+  "g": "认识 Pandas 这门库，理解我们为什么用它处理表格数据。",
+  "t": "Pandas 是什么？"
+ },
+ "pandas-02-series": {
+  "g": "用列表构建一个 Series，并认清它的组成：索引、名称和 dtype。",
+  "t": "Series：Pandas 中的数据列"
+ },
+ "pandas-03-dataframe": {
+  "g": "用字典构建一个 DataFrame，并用 shape 和 len 查看它的大小。",
+  "t": "DataFrame：完整的数据表"
+ },
+ "pandas-04-read-csv": {
+  "g": "了解 CSV 格式，并用 read_csv 和 StringIO 把数据变成 DataFrame。",
+  "t": "从 CSV 读取数据"
+ },
  "python-00-think": {
   "g": "学完本课，你将理解编程就是把大任务拆成一串有顺序的小步骤，并能编写和运行一个简单的四步算法。",
   "t": "像计算机一样思考"
