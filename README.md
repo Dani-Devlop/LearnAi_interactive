@@ -63,9 +63,9 @@
 
 ### ♿ Quality & CI
 - **43 automated Vitest tests**: gamification logic, content schema, i18n parity, the new v1.1 gating rules and navigation-route integrity.
-- `npm run check-links` scans every built HTML file for dead internal links and **fails the CI workflow before deploy**; a post-build test suite asserts all 15 quality-bar routes + all 100 lesson pages exist.
-- **Playwright smoke suite** (`npm run smoke`) covering hero/library cards, the 100-link drawer, the /learn roadmap, playground run output, install-button/nav non-intersection, 360px horizontal-scroll safety and EN language switching.
-- axe-core clean on home, /learn, a lesson and the playground; Lighthouse mobile: performance 92, accessibility 100, best-practices 100, SEO 100.
+- `npm run check-links` scans every built HTML file for dead internal links and **fails the CI workflow before deploy**; a post-build test suite asserts all 15 quality-bar routes + all 100 lesson pages exist; `npm run contrast` audits key controls in BOTH themes (>= 4.5:1) inside CI.
+- **Playwright smoke suite** (`npm run smoke`) — 14 assertions: fresh visit renders the wizard in English with 10 languages, fa pick flips RTL and shows the Lion-and-Sun icon, sample clicks load code into the editor, opaque language menu in both themes, light-theme Run/Reset/Save contrast, 100-link drawer, playground run output, 360px safety and deep-link unlock.
+- axe-core clean on home, /learn, a lesson and the playground in BOTH themes; Lighthouse (desktop preset): 100 / 100 / 100 / 100.
 - Skip-to-content link, aria-current navigation, ≥44px touch targets, focus rings, reduced-motion support.
 
 ---
