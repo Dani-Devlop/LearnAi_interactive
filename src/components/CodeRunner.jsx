@@ -19,13 +19,15 @@ const Editor = dynamic(() => import('./CodeMirrorInner'), {
 export default function CodeRunner({
   initialCode,
   height,
+  minHeight = '320px',
+  maxHeight,
+  fitContent,
   storageKey,
   onResult,
   onCodeChange,
   showSave = false,
   saveId,
   placeholder,
-  minHeight = '320px',
   afterToolbar
 }) {
   const { t } = useI18n()
@@ -37,6 +39,19 @@ export default function CodeRunner({
   const [pyReady, setPyReady] = useState(false)
   const startedRef = useRef(false)
   const busyRef = useRef(false)
+  const lastInitRef = useRef(initialCode || '')
+
+  // V-6: the parent may load new code (ready-made samples, saved codes,
+  // #code= hash). Sync the editor when initialCode changes externally —
+  // typing flows through onCodeChange so parent and editor stay equal and
+  // this effect only fires for real external loads.
+  useEffect(() => {
+    const v = initialCode || ''
+    if (v !== lastInitRef.current) {
+      lastInitRef.current = v
+      setCodeState(v)
+    }
+  }, [initialCode])
 
   // BUG-3: preload Pyodide and gate the Run button on readiness
   useEffect(() => {
@@ -109,8 +124,10 @@ export default function CodeRunner({
         <Editor
           value={code}
           onChange={setCode}
-          height={height || '240px'}
+          height={height || (fitContent ? undefined : '240px')}
           minHeight={minHeight}
+          maxHeight={maxHeight}
+          fitContent={fitContent}
           placeholder={placeholder || '# python'}
           ariaLabel={t('common.codeEditor')}
         />

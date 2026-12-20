@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CodeRunner from '@/components/CodeRunner'
 import { SAMPLES } from '@/lib/content'
 import { useI18n, usePageMeta } from '@/lib/i18n'
@@ -10,12 +10,12 @@ import { warmPackages } from '@/lib/pyodide'
 
 const PKGS = ['numpy', 'pandas', 'matplotlib', 'scipy', 'scikit-learn']
 
-const STARTER = `# به پلی‌گراند خوش اومدی! 🎉
+const STARTER = `# Welcome to the playground! 🎉
 import numpy as np
 
 a = np.array([1, 2, 3, 4, 5])
-print("جمع:", a.sum())
-print("میانگین:", a.mean())
+print("sum:", a.sum())
+print("mean:", a.mean())
 `
 
 /**
@@ -35,6 +35,19 @@ export default function PlaygroundClient() {
   const [pkgReady, setPkgReady] = useState({})
   const [pkgBusy, setPkgBusy] = useState(null)
   const [codeFromHash, setCodeFromHash] = useState(false)
+  const editorAnchorRef = useRef(null)
+
+  /**
+   * V-6: clicking a ready-made sample immediately loads its exact code into
+   * the editor state, scrolls the editor into view and toasts the sample name.
+   */
+  const loadSample = (s) => {
+    setCode(s.code)
+    if (editorAnchorRef.current) {
+      editorAnchorRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    push({ kind: 'success', icon: '📋', text: t('play.sampleLoaded') + ': ' + (s.name[locale] || s.name.en || s.id) })
+  }
 
   useEffect(() => {
     const h = window.location.hash || ''
@@ -132,11 +145,12 @@ export default function PlaygroundClient() {
       <p className="page-sub">{t('play.sub')}</p>
 
       <div className="pg-grid">
-        <div className="pg-main">
+        <div className="pg-main" ref={editorAnchorRef}>
           <CodeRunner
             initialCode={code}
-            height="420px"
+            fitContent
             minHeight="320px"
+            maxHeight="60vh"
             showSave
             onResult={onResult}
             onCodeChange={setCode}
@@ -149,13 +163,19 @@ export default function PlaygroundClient() {
           <div className="card">
             <h2 style={{ marginTop: 0, fontSize: 16 }}>📦 {t('play.samples')}</h2>
             <div className="pg-samples">
-              {SAMPLES.map((s) => (
-                <div key={s.id} className="pg-sample">
-                  <span style={{ flex: 1, fontSize: 13.5 }}>{s.name[locale]}</span>
-                  <button className="btn btn-sm" onClick={() => setCode(s.code)}>
-                    {t('play.loadSample')}
-                  </button>
-                </div>
+              {SAMPLES.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className="pg-sample"
+                  data-testid={'sample-card-' + i}
+                  onClick={() => loadSample(s)}
+                  aria-label={t('play.loadSample') + ': ' + (s.name[locale] || s.name.en)}
+                >
+                  <span className="pg-sample-name">{s.name[locale] || s.name.en}</span>
+                  <span className="pg-sample-desc">{s.desc[locale] || s.desc.en}</span>
+                  <span className="btn btn-sm pg-sample-btn">▶ {t('play.loadSample')}</span>
+                </button>
               ))}
             </div>
           </div>
