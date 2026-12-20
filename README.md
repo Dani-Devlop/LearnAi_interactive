@@ -64,7 +64,7 @@
 ### ♿ Quality & CI
 - **43 automated Vitest tests**: gamification logic, content schema, i18n parity, the new v1.1 gating rules and navigation-route integrity.
 - `npm run check-links` scans every built HTML file for dead internal links and **fails the CI workflow before deploy**; a post-build test suite asserts all 15 quality-bar routes + all 100 lesson pages exist; `npm run contrast` audits key controls in BOTH themes (>= 4.5:1) inside CI.
-- **Playwright smoke suite** (`npm run smoke`) — 14 assertions: fresh visit renders the wizard in English with 10 languages, fa pick flips RTL and shows the Lion-and-Sun icon, sample clicks load code into the editor, opaque language menu in both themes, light-theme Run/Reset/Save contrast, 100-link drawer, playground run output, 360px safety and deep-link unlock.
+- **Playwright smoke suite** (`npm run smoke`) — 17 assertions: fresh visit renders the wizard in English with 10 languages, fa pick flips RTL and shows the golden Lion-and-Sun icon, sample clicks load code into the editor, opaque language menu in both themes, light-theme Run/Reset/Save contrast, 100-link drawer, playground run output, 360px safety, deep-link unlock, native zh titles + coverage chip, per-locale lazy chunk discipline, and the v6.1 legacy-locale reset (an old saved language is cleared once so English is the default; a newly picked language persists).
 - axe-core clean on home, /learn, a lesson and the playground in BOTH themes; Lighthouse (desktop preset): 100 / 100 / 100 / 100.
 - Skip-to-content link, aria-current navigation, ≥44px touch targets, focus rings, reduced-motion support.
 
@@ -131,6 +131,10 @@ The app uses a `basePath` of `/LearnAi_interactive` so it works on GitHub Pages 
   titles, goals, UI and navigation are fully native.
 - Lesson bodies load as lazy chunks per library AND per locale — a first visit only downloads the
   app shell plus the active locale's chunks (first-load JS measured in RESUME.md).
+- **v6.1**: English is the default for everyone — a language saved by a pre-v6.1 build is
+  cleared exactly once (schema stamp `learnai.locale.v`), after which an explicit choice is
+  always restored. The fa flag is the golden Lion-and-Sun (yellow lion + yellow sun) and the
+  topbar controls share one height rhythm (44px buttons, compact chips) in RTL and LTR.
 
 ## 🧪 Content validation
 

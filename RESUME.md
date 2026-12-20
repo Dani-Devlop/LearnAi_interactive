@@ -1,8 +1,39 @@
-# RESUME.md — v6 state (updated 2026-12-20)
+# RESUME.md — v6.1 state (updated 2026-12-21)
 
 ## What is DONE (all pushed to main of Dani-Devlop/LearnAi_interactive)
 
-### v6 — this release (W-1, W-2, W-3)
+### v6.1 — owner feedback fixes (flag, English default, topbar balance)
+
+1. **Real Lion-and-Sun flag (golden)**: `public/icons/fa.svg` redrawn — the lion is no
+   longer red; both the lion AND the sun are yellow/gold per the historical flag:
+   standing lion profile facing the hoist with a spiky golden mane, raised forepaw
+   holding a golden scimitar (blade over the mane, tip up), S-curve tail with tuft,
+   and a golden 12-ray sun with the classic face above the lion's back. Verified by
+   rendering the SVG at 640 / 100 / 50 px — the golden emblem stays legible at topbar
+   size (20×28 img). The fa rows in the language menu and wizard use the same file.
+2. **English default enforced for pre-v6.1 visitors**: first-run default was already
+   `en` (V-1, no browser sniffing), but a `learnai.locale` value saved by an older
+   build (e.g. fa picked during testing) was restored on every visit — the owner saw
+   Persian "by default". Fix: schema stamp `learnai.locale.v = 2` — on first load a
+   saved locale WITHOUT the stamp is cleared exactly once and the app opens in
+   English; after that an explicit choice (language menu or wizard) persists forever.
+   `clearAllData()` removes the stamp too, so a full reset opens in English again.
+   Smoke assertion **17** covers both halves: legacy fa (no stamp) → renders English
+   (`lang=en`, `dir=ltr`, saved locale nulled, stamp written) → re-picking fa
+   survives a reload (`lang=fa`).
+3. **Balanced topbar/navbar**: one height rhythm everywhere — 44×44 icon buttons,
+   34px chips, 8px gaps (6px on phones); the star chip's level text moved into
+   `.chip-extra` which hides ≤900px so the page title keeps room instead of being
+   crushed to zero width on phones (it now truncates with `flex: 1 1 0; min-width: 0`);
+   locale switcher lost its ad-hoc inline sizes; identical balance in RTL and LTR,
+   mobile + desktop (screenshot-verified on fa/en × mobile/desktop).
+4. **Quality bar re-run, all green**: build export OK; vitest **66/66 in 7 files**;
+   smoke **17/17**; check-links zero dead (116 html, 61 links); curl-routes **15/15**;
+   contrast **28/28** both themes; axe **0 violations** in BOTH themes on home,
+   /learn, one lesson, /playground; Lighthouse desktop: first visit
+   **100/100/100/100**, returning visit **100/100/100/100**.
+
+### v6 — released (W-1, W-2, W-3)
 
 1. **W-1 lazy content chunks (perf)**: lesson bodies split out of the static bundle into
    dynamic chunks **per library AND per locale** — `src/content/meta/<lib>.mjs` (shell) +
@@ -47,7 +78,7 @@
      new `tests/lesson-fields.test.mjs` asserting every lesson has non-empty
      title+goal in all 10 locales (plus no-verbatim-en guard for zh/hi/ru/ja and
      length guards);
-   - smoke **16/16** (scripts/smoke.mjs): the previous 14 assertions still pass PLUS
+   - smoke **16/16 at v6** (16→17 in v6.1): the previous 14 assertions still pass PLUS
      (15) zh sidebar titles 17/17 CJK + coverage chip `正文为英文` + zh doc title,
      (16) fresh zh home visit downloads only shell+zh chunks — 0 foreign, 0 unknown,
      **0 body chunks**, zh title chunk loaded (classified via out/sw-manifest.json);
@@ -74,7 +105,7 @@
 
 ## REMAINING
 
-(none — v6 scope W-1/W-2/W-3 complete, quality bar green, live-verified)
+(none — v6.1 feedback fixes shipped, quality bar green; awaiting next owner feedback)
 
 ## Exact next commands
 
@@ -84,6 +115,6 @@ cd LearnAi_interactive && npm ci
 npx playwright install chromium
 npm test && npm run build && npm run check-links && npm run test:postbuild
 npm run contrast && npm run smoke && node scripts/axe-scan.mjs && node scripts/lh-run.mjs
-node scripts/curl-routes.mjs && node scripts/live-verify-v6.mjs
+node scripts/curl-routes.mjs
 # deploy happens automatically on push to main
 ```
