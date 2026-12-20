@@ -69,7 +69,6 @@ function LocaleSwitcher() {
     <div className="locale-switcher" ref={boxRef}>
       <button
         className="icon-btn"
-        style={{ minWidth: 48, minHeight: 44, fontWeight: 700, fontSize: 13 }}
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -77,7 +76,7 @@ function LocaleSwitcher() {
         title={cur.native}
         data-testid="locale-switcher"
       >
-        <LocaleFlag flag={cur.flag} size={18} alt={cur.native} />
+        <LocaleFlag flag={cur.flag} size={20} alt={cur.native} />
       </button>
       {open && (
         <div className="locale-menu" role="listbox" aria-label={t('common.language')} data-testid="locale-menu">
@@ -154,7 +153,10 @@ export default function Topbar({ onMenu }) {
             🔥 {p.streak.current}
           </span>
           <span className="top-chip star" title={t('common.points')}>
-            ✨ {p.points} · {t(level ? level.key : 'game.level1')} {level ? level.index : 1}
+            ✨ {p.points}
+            <span className="chip-extra">
+              {' '}· {t(level ? level.key : 'game.level1')} {level ? level.index : 1}
+            </span>
           </span>
         </>
       )}
@@ -165,7 +167,6 @@ export default function Topbar({ onMenu }) {
         onClick={() => (window.location.href = (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/onboarding')}
         aria-label={t('wizard.reopen')}
         title={t('wizard.reopen')}
-        style={{ minHeight: 44, minWidth: 44 }}
       >
         🧭
       </button>

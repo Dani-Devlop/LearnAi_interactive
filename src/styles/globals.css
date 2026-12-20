@@ -129,19 +129,22 @@ html[data-theme='light'] .sidebar { background: rgba(255, 255, 255, 0.8); }
 .sidebar-toggle { position: absolute; top: 12px; inset-inline-end: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); color: var(--text); cursor: pointer; font-size: 12px; display: grid; place-items: center; }
 
 /* ---------- Topbar ---------- */
+/* v6.1 rebalance: one shared height rhythm — 44px buttons, 34px chips, equal gaps,
+   title truncates instead of being crushed, identical in LTR and RTL. */
 .topbar {
   position: fixed; top: 0; inset-inline-start: var(--sbw); inset-inline-end: 0; z-index: 50;
-  height: 64px; display: flex; align-items: center; gap: 10px;
-  padding: 0 22px;
+  height: 64px; display: flex; align-items: center; gap: 8px;
+  padding: 0 16px;
   background: rgba(11, 16, 32, 0.55);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
 html[data-theme='light'] .topbar { background: rgba(255, 255, 255, 0.65); }
-.topbar-title { font-weight: 700; font-size: 15px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.top-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); white-space: nowrap; }
+.topbar-title { font-weight: 700; font-size: 15px; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-chip { display: inline-flex; align-items: center; height: 34px; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 0 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); white-space: nowrap; flex: none; }
 .top-chip.fire { color: #ffb36b; border-color: rgba(251, 146, 60, 0.4); }
 .top-chip.star { color: #c7d2fe; border-color: rgba(99, 102, 241, 0.45); }
+.topbar .icon-btn { flex: none; }
 .menu-btn { display: none; }
 
 /* language + theme switch */
@@ -311,8 +314,11 @@ html[data-theme='light'] .chip { background: rgba(15, 23, 42, 0.03); } /* V-5: k
   html[dir='rtl'] .sidebar.open { transform: none; }
   .sidebar-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 55; }
   .menu-btn { display: grid; }
-  .topbar { inset-inline-start: 0; }
-  .page { padding: 84px 16px 96px; }
+  .topbar { inset-inline-start: 0; height: 56px; padding: 0 10px; gap: 6px; }
+  .topbar-title { font-size: 14px; }
+  /* v6.1: compact chips on phones — the level text moves out, title keeps room */
+  .chip-extra { display: none; }
+  .page { padding: 76px 16px 96px; }
   .grid3, .grid4 { grid-template-columns: repeat(2, 1fr); }
   .grid2 { grid-template-columns: 1fr; }
   .bottom-nav {
