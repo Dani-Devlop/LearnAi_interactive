@@ -35,6 +35,7 @@ await ctx1.close()
 const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 800 } })
 await ctx2.addInitScript(() => {
   localStorage.setItem('onboarding.v5', 'done')
+  localStorage.setItem('learnai.locale.v', '2') // v6.1 stamp
   localStorage.setItem('learnai.locale', 'zh')
 })
 const p2 = await ctx2.newPage()

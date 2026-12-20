@@ -300,6 +300,7 @@ async function main() {
   for (const theme of ['dark', 'light']) {
     await mp.evaluate((t) => {
       localStorage.setItem('learnai.locale', 'en')
+      localStorage.setItem('learnai.locale.v', '2')
       document.documentElement.dataset.theme = t
     }, theme)
     await mp.waitForTimeout(400)
@@ -438,6 +439,7 @@ async function main() {
   const ctxZh = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   await ctxZh.addInitScript(() => {
     localStorage.setItem('onboarding.v5', 'done')
+    localStorage.setItem('learnai.locale.v', '2') // v6.1 stamp: zh choice is post-migration
     localStorage.setItem('learnai.locale', 'zh')
   })
   const zp = await ctxZh.newPage()
@@ -484,6 +486,7 @@ async function main() {
     const ctx16 = await browser.newContext({ viewport: { width: 1280, height: 800 } })
     await ctx16.addInitScript(() => {
       localStorage.setItem('onboarding.v5', 'done')
+      localStorage.setItem('learnai.locale.v', '2')
       localStorage.setItem('learnai.locale', 'zh')
     })
     const p16 = await ctx16.newPage()
@@ -520,7 +523,37 @@ async function main() {
     )
   }
 
-  await ctxZh.close()
+  // ---------- 17: v6.1 legacy locale (pre-stamp) resets to English once ----------
+  const ctxLegacy = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+  await ctxLegacy.addInitScript(() => {
+    // an old visit saved fa BEFORE the v6.1 schema stamp existed (no stamp)
+    localStorage.setItem('onboarding.v5', 'done')
+    localStorage.setItem('learnai.locale', 'fa')
+  })
+  const lp = await ctxLegacy.newPage()
+  lp.setDefaultTimeout(45000)
+  await lp.goto(base + 'learn/', { waitUntil: 'domcontentloaded' })
+  await lp.waitForSelector('.topbar', { timeout: 20000 })
+  await lp.waitForTimeout(600) // migration effect + locale side effects settle
+  const legacyLang = await lp.evaluate(() => document.documentElement.lang)
+  const legacyDir = await lp.evaluate(() => document.documentElement.dir)
+  const legacyHeading = await lp.locator('.topbar-title').innerText().catch(() => '')
+  const legacySaved = await lp.evaluate(() => localStorage.getItem('learnai.locale'))
+  const legacyStamp = await lp.evaluate(() => localStorage.getItem('learnai.locale.v'))
+  // ...and an explicit post-migration choice survives: pick fa again and reload
+  await lp.evaluate(() => {
+    localStorage.setItem('learnai.locale', 'fa')
+  })
+  await lp.reload({ waitUntil: 'domcontentloaded' })
+  await lp.waitForSelector('.topbar', { timeout: 20000 })
+  await lp.waitForTimeout(600)
+  const afterReloadLang = await lp.evaluate(() => document.documentElement.lang)
+  add(
+    '17 legacy pre-stamp locale resets to English once, new choice persists',
+    legacyLang === 'en' && legacyDir === 'ltr' && legacySaved === null && legacyStamp === '2' && afterReloadLang === 'fa',
+    `lang=${legacyLang}, dir=${legacyDir}, saved=${legacySaved}, stamp=${legacyStamp}, title=${legacyHeading.slice(0, 16)}, afterReload=${afterReloadLang}`
+  )
+  await ctxLegacy.close()
 
   await browser.close()
   server.close()

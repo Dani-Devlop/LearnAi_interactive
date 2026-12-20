@@ -40,6 +40,14 @@ const RTL_SET = new Set(['fa'])
 export const RTL_LOCALES = [...RTL_SET]
 export const DEFAULT_LOCALE = 'en'
 export const LOCALE_CODES = LOCALES.map((l) => l.code)
+
+// v6.1: the saved-locale storage got a schema stamp. Any locale choice written
+// before this stamp existed predates the "English is the default" policy (V-1),
+// so it is cleared exactly ONCE on first load; after that, an explicit user
+// choice (menu or wizard) keeps being restored on every visit.
+export const LOCALE_STORE_KEY = 'learnai.locale'
+export const LOCALE_SCHEMA_KEY = 'learnai.locale.v'
+export const LOCALE_SCHEMA_VERSION = 2
 const LocaleContext = createContext(null)
 
 export function dirOf(locale) {
@@ -55,7 +63,14 @@ export function LocaleProvider({ children }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('learnai.locale')
+      if (localStorage.getItem(LOCALE_SCHEMA_KEY) !== String(LOCALE_SCHEMA_VERSION)) {
+        // one-time migration: drop a pre-v6.1 saved locale so the app opens in
+        // English (the default); the stamp prevents this from repeating.
+        localStorage.removeItem(LOCALE_STORE_KEY)
+        localStorage.setItem(LOCALE_SCHEMA_KEY, String(LOCALE_SCHEMA_VERSION))
+        return
+      }
+      const saved = localStorage.getItem(LOCALE_STORE_KEY)
       if (saved && MESSAGES[saved]) setLocaleState(saved)
     } catch {}
   }, [])
@@ -68,7 +83,7 @@ export function LocaleProvider({ children }) {
   const setLocale = useCallback((l) => {
     if (!MESSAGES[l]) return
     try {
-      localStorage.setItem('learnai.locale', l)
+      localStorage.setItem(LOCALE_STORE_KEY, l)
     } catch {}
     setLocaleState(l)
   }, [])

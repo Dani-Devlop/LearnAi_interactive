@@ -81,7 +81,10 @@ export async function clearAllData() {
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem('learnai.progress')
+      // v6.1: removing the schema stamp too means the next load re-runs the
+      // one-time locale migration -> the app opens in English again.
       localStorage.removeItem('learnai.locale')
+      localStorage.removeItem('learnai.locale.v')
     }
   } catch {}
 }
