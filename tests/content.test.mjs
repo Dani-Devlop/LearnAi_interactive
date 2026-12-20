@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { LESSONS, LESSON_MAP, byOrder, lockState, TOTAL_LESSONS, LIBRARIES, GLOSSARY, CHALLENGES, SAMPLES, PROJECT_LESSONS } from '../src/lib/content.js'
 
-const LANGS = ['fa', 'en', 'ar']
-const ALL_LOCALES = ['fa', 'en', 'ar', 'ckb', 'ur', 'tr', 'es', 'fr', 'de', 'ru']
+const LANGS = ['fa', 'en']
+const ALL_LOCALES = ['en', 'fa', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de']
 const VALID_ANIMS = new Set([
   'array-create', 'reshape', 'broadcasting', 'broadcast-grid', 'indexing', 'slicing', 'axis', 'where-mask', 'concat-stack',
   'filter-rows', 'groupby-rows', 'groupby-transform', 'merge-tables', 'pivot-melt', 'resample-rolling', 'str-accessor',

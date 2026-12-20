@@ -137,7 +137,7 @@ async function main() {
   await fp.waitForTimeout(500)
   const url = fp.url()
   const langSaved = await fp.evaluate(() => localStorage.getItem('learnai.locale'))
-  const onboarded = await fp.evaluate(() => localStorage.getItem('onboarding.v3'))
+  const onboarded = await fp.evaluate(() => localStorage.getItem('onboarding.v5'))
   add(
     '3 segments go back; skip writes defaults and leaves the wizard',
     backOnLang >= 1 && skipVisible === 1 && !/onboarding/.test(url) && onboarded !== null && langSaved === 'fa',
@@ -147,7 +147,7 @@ async function main() {
 
   // ---------- 4: drawer lesson links grouped (mobile context) ----------
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } })
-  await mobile.addInitScript(() => localStorage.setItem('onboarding.v3', 'done'))
+  await mobile.addInitScript(() => localStorage.setItem('onboarding.v5', 'done'))
   const mp = await mobile.newPage()
   mp.setDefaultTimeout(60000)
   await mp.goto(base, { waitUntil: 'domcontentloaded' })
@@ -219,7 +219,7 @@ async function main() {
 
   // ---------- 8: no horizontal scroll at 360px on 5 pages ----------
   const ctx360 = await browser.newContext({ viewport: { width: 360, height: 740 } })
-  await ctx360.addInitScript(() => localStorage.setItem('onboarding.v3', 'done'))
+  await ctx360.addInitScript(() => localStorage.setItem('onboarding.v5', 'done'))
   const p360 = await ctx360.newPage()
   p360.setDefaultTimeout(30000)
   const pagesToCheck = ['', 'learn/', 'playground/', 'dashboard/', 'lesson/numpy-01-what-is-numpy/']
@@ -250,7 +250,7 @@ async function main() {
     ['ru', 'ltr', 'Главная', 'Русский']
   ]
   const ctx10 = await browser.newContext({ viewport: { width: 1280, height: 800 } })
-  await ctx10.addInitScript(() => localStorage.setItem('onboarding.v3', 'done'))
+  await ctx10.addInitScript(() => localStorage.setItem('onboarding.v5', 'done'))
   const p10 = await ctx10.newPage()
   p10.setDefaultTimeout(30000)
   const localeFails = []

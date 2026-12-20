@@ -38,9 +38,13 @@ html[data-theme='light'] {
   --muted: #5a6a92;
   --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
 }
-html[lang='fa'] body, html[lang='ar'] body, html[lang='ckb'] body, html[lang='ur'] body { font-family: var(--font-fa); }
-html[lang='ckb'] body, html[lang='ur'] body { font-family: var(--font-noto-naskh), var(--font-vazir), 'Tahoma', sans-serif; }
-html[lang='en'] body, html[lang='tr'] body, html[lang='es'] body, html[lang='fr'] body, html[lang='de'] body, html[lang='ru'] body { font-family: var(--font-en); }
+/* v5 (V-2): per-locale font stacks — Vazirmatn fa; Noto Sans SC zh;
+   Noto Sans Devanagari hi; Noto Sans JP ja; Inter latin/cyrillic for the rest. */
+html[lang='fa'] body { font-family: var(--font-fa); }
+html[lang='zh'] body { font-family: var(--font-noto-sc), var(--font-en), sans-serif; }
+html[lang='hi'] body { font-family: var(--font-noto-dev), var(--font-en), sans-serif; }
+html[lang='ja'] body { font-family: var(--font-noto-jp), var(--font-en), sans-serif; }
+html[lang='en'] body, html[lang='es'] body, html[lang='fr'] body, html[lang='pt'] body, html[lang='de'] body, html[lang='ru'] body { font-family: var(--font-en); }
 
 body {
   margin: 0;

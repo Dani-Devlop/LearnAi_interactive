@@ -1,10 +1,15 @@
 'use client'
 
+
 import Link from 'next/link'
 import { useI18n, usePageMeta } from '@/lib/i18n'
 import { useProgress } from '@/lib/progress'
 import { LESSONS, LIBRARIES, byOrder, lockState } from '@/lib/content'
 import { BADGES } from '@/lib/gamification'
+
+// v5 (V-2): Intl date locales for the active locale set
+const LOCALE_DATE = { fa: 'fa-IR', zh: 'zh-CN', hi: 'hi-IN', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', ru: 'ru-RU', ja: 'ja-JP', de: 'de-DE' }
+
 
 function last7Keys() {
   const keys = []
@@ -186,7 +191,7 @@ export default function DashboardClient() {
         <div className="bars-chart">
           {days.map((d) => {
             const v = p.daily[d.key] || 0
-            const label = d.d.toLocaleDateString(locale === 'fa' ? 'fa-IR' : locale === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'short' })
+            const label = d.d.toLocaleDateString(LOCALE_DATE[locale] || 'en-US', { weekday: 'short' })
             return (
               <div className="col" key={d.key}>
                 <div className="bar-b" style={{ height: Math.max(3, (v / maxDay) * 100) + '%' }} title={String(v)} />
@@ -277,7 +282,7 @@ export default function DashboardClient() {
                   {String(c.code || '').split('\n')[0] || c.name}
                 </code>
                 <span className="muted" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
-                  {new Date(c.at).toLocaleDateString(locale === 'fa' ? 'fa-IR' : locale === 'ar' ? 'ar-EG' : 'en-US')}
+                  {new Date(c.at).toLocaleDateString(LOCALE_DATE[locale] || 'en-US')}
                 </span>
                 <Link className="btn btn-sm" href={'/playground/#code=' + btoa(encodeURIComponent(c.code || ''))}>
                   ▶

@@ -37,7 +37,7 @@ export default function AppChrome({ children }) {
 
   /**
    * A-1: first visit to ANY route redirects to /onboarding (client guard).
-   * localStorage flag `onboarding.v3` marks completed onboarding; the original
+   * localStorage flag `onboarding.v5` marks completed onboarding; the original
    * path is preserved in ?next= so the wizard can return the user where they
    * were heading. The guard is skipped on /onboarding itself and until the
    * first client render (avoids SSR mismatch).
@@ -46,7 +46,7 @@ export default function AppChrome({ children }) {
   useEffect(() => {
     let onboarded = null
     try {
-      onboarded = localStorage.getItem('onboarding.v3')
+      onboarded = localStorage.getItem('onboarding.v5')
     } catch {}
     setGuardReady(true)
     if (!onboarded && pathname !== '/onboarding') {

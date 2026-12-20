@@ -1,6 +1,6 @@
 # 🚀 Learn AI Interactive
 
-> An interactive, gamified, offline-first platform for learning AI & data science — Python, NumPy, Pandas and Matplotlib — in **Persian, English and Arabic** (full RTL/LTR).
+> An interactive, gamified, offline-first platform for learning AI & data science — Python, NumPy, Pandas and Matplotlib — in **10 languages: English, فارسی, 中文, हिन्दी, Español, Français, Português, Русский, 日本語, Deutsch** (fa is RTL).
 
 ![Learn AI Interactive](docs/preview.png)
 
@@ -38,8 +38,8 @@
 ### 🎮 Gamification (Duolingo-style)
 - Daily **streak** 🔥, points, **6 levels** (Beginner → Master), **10 badges**, a fresh **daily challenge** (+50 points), confetti celebrations, and a self-comparison weekly leaderboard (100% local — no fake accounts, no tracking).
 
-### 🌐 Trilingual + RTL/LTR
-- Persian (default), English, Arabic — automatic `dir`/`lang` switching, Vazirmatn/Inter/JetBrains Mono fonts, code always LTR.
+### 🌐 Decalanguage + RTL/LTR (v5)
+- English (default), فارسی (RTL), 中文, हिन्दी, Español, Français, Português, Русский, 日本語, Deutsch — automatic `dir`/`lang` switching, Vazirmatn/Noto Sans SC/Devanagari/JP/Inter/JetBrains Mono unicode-range subsets, code always LTR. The fa locale is represented by the historical Lion-and-Sun flag of Iran (1907–1979).
 
 ### 📱 PWA — works offline
 - Installable (manifest + icons), hand-rolled service worker precaching the app shell and Pyodide runtime, IndexedDB (via `idb`) + localStorage persistence for progress, saved codes and settings. Offline indicator + install prompt included.

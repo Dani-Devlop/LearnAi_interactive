@@ -14,7 +14,7 @@ import { useProgress } from '@/lib/progress'
  *  3) goal
  *  4) daily time
  *  5) display mode (kid / simple / pro)
- * A-1: the discreet skip link writes sensible defaults and marks onboarding.v3
+ * A-1: the discreet skip link writes sensible defaults and marks onboarding.v5
  * as done so nobody can get stuck. A-4: progress segments are clickable,
  * targets are >=48px, keyboard navigation works (roving tabindex + arrows).
  */
@@ -26,7 +26,7 @@ const STEPS = [
   { key: 'displayMode', qkey: 'wizard.q4', options: [['kid', 'wizard.q4o1', '🧒'], ['simple', 'wizard.q4o2', '🙂'], ['pro', 'wizard.q4o3', '🧑‍💻']] }
 ]
 
-const ONBOARDING_KEY = 'onboarding.v3'
+const ONBOARDING_KEY = 'onboarding.v5'
 
 export default function Wizard() {
   const router = useRouter()
@@ -86,11 +86,11 @@ export default function Wizard() {
   }
 
   const skipAll = () => {
-    // A-1: skip must never trap the user — write defaults (fa/beginner/simple)
-    setAns({ lang: 'fa', experience: 'none', goal: 'curiosity', time: '30', displayMode: 'simple' })
-    if (locale !== 'fa') setLocale('fa')
+    // A-1 + V-1: skip must never trap the user — write defaults (en/beginner/simple)
+    setAns({ lang: 'en', experience: 'none', goal: 'curiosity', time: '30', displayMode: 'simple' })
+    if (locale !== 'en') setLocale('en')
     persistDefaults()
-    const profile = { experience: 'none', goal: 'curiosity', time: '30', displayMode: 'simple', locale: 'fa' }
+    const profile = { experience: 'none', goal: 'curiosity', time: '30', displayMode: 'simple', locale: 'en' }
     actions.setProfile(profile)
     setTimeout(() => router.push(nextUrl), 400)
   }

@@ -9,11 +9,11 @@ import { SAMPLES as SAMPLES_RAW } from '../content/samples.mjs'
 /**
  * D: locale fallback for localized content fields.
  * Every localized dict inside lesson/challenge/glossary objects is wrapped in
- * a Proxy so that `obj[locale]` works for ALL 10 locales: if the exact locale
- * key is missing it falls back to en, then fa. Components keep using
- * `lesson.title[locale]` unchanged.
+ * a Proxy so that `obj[locale]` works for ALL v5 locales (V-2 set):
+ * if the exact locale key is missing it falls back to en. Components keep
+ * using `lesson.title[locale]` unchanged.
  */
-const LOC_KEYS = new Set(['fa', 'en', 'ar', 'ckb', 'ur', 'tr', 'es', 'fr', 'de', 'ru'])
+const LOC_KEYS = new Set(['en', 'fa', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de'])
 const wrapped = new WeakMap()
 
 function wrapLocalized(obj) {

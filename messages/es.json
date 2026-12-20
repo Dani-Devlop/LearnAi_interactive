@@ -279,7 +279,8 @@
     "ready": "Python listo",
     "runToSee": "Pulsa Ejecutar para ver la salida aquí",
     "empty": "Aquí aún no hay nada",
-    "deleteCode": "Eliminar"
+    "deleteCode": "Eliminar",
+    "sampleLoaded": "Ejemplo cargado"
   },
   "anim": {
     "title": "Laboratorio de animaciones",

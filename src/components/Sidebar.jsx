@@ -33,9 +33,9 @@ function matchesQuery(lesson, q) {
   const s = q.trim().toLowerCase()
   if (!s) return true
   // search across fa/en plus any other locale title (fallback proxies make
-  // all 10 codes readable, so scan every string value we can get)
+  // all v5 codes readable, so scan every string value we can get)
   const titles = new Set()
-  for (const k of ['fa', 'en', 'ar', 'ckb', 'ur', 'tr', 'es', 'fr', 'de', 'ru']) {
+  for (const k of ['en', 'fa', 'zh', 'hi', 'es', 'fr', 'pt', 'ru', 'ja', 'de']) {
     const v = lesson.title[k]
     if (typeof v === 'string' && v) titles.add(v.toLowerCase())
   }

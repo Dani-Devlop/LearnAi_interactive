@@ -1,40 +1,45 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import fa from '../../messages/fa.json'
 import en from '../../messages/en.json'
-import ar from '../../messages/ar.json'
-import ckb from '../../messages/ckb.json'
-import ur from '../../messages/ur.json'
-import tr from '../../messages/tr.json'
+import fa from '../../messages/fa.json'
+import zh from '../../messages/zh.json'
+import hi from '../../messages/hi.json'
 import es from '../../messages/es.json'
 import fr from '../../messages/fr.json'
-import de from '../../messages/de.json'
+import pt from '../../messages/pt.json'
 import ru from '../../messages/ru.json'
+import ja from '../../messages/ja.json'
+import de from '../../messages/de.json'
 
 /**
- * D: 10-locale registry. fa is the default; the RTL family is
- * {fa, ar, ckb, ur}. Everything else is LTR. UI strings fall back
- * locale -> en -> fa -> key. Lesson-level fields fall back through
- * the same chain via the proxy built in lib/content.js.
+ * v5 (V-2): exactly 10 locales chosen by world speaker stats + major countries:
+ * en, fa, zh, hi, es, fr, pt, ru, ja, de. The RTL family is {fa} ONLY (V-2).
+ * V-3: fa is represented by the Lion-and-Sun SVG icon (public/icons/fa.svg),
+ * other locales keep their emoji country flags.
+ * V-1: English is the DEFAULT locale — first run (no localStorage) renders
+ * everything in English; no browser-language auto-detect anywhere.
+ * UI strings fall back locale -> en -> key. Lesson-level fields fall back
+ * through the same chain via the proxy built in lib/content.js.
  */
 export const LOCALES = [
-  { code: 'fa', native: 'فارسی', dir: 'rtl', flag: '🇮🇷' },
   { code: 'en', native: 'English', dir: 'ltr', flag: '🇬🇧' },
-  { code: 'ar', native: 'العربية', dir: 'rtl', flag: '🇸🇦' },
-  { code: 'ckb', native: 'کوردی', dir: 'rtl', flag: '🌅' },
-  { code: 'ur', native: 'اردو', dir: 'rtl', flag: '🇵🇰' },
-  { code: 'tr', native: 'Türkçe', dir: 'ltr', flag: '🇹🇷' },
+  { code: 'fa', native: 'فارسی', dir: 'rtl', flag: '/icons/fa.svg' },
+  { code: 'zh', native: '中文', dir: 'ltr', flag: '🇨🇳' },
+  { code: 'hi', native: 'हिन्दी', dir: 'ltr', flag: '🇮🇳' },
   { code: 'es', native: 'Español', dir: 'ltr', flag: '🇪🇸' },
   { code: 'fr', native: 'Français', dir: 'ltr', flag: '🇫🇷' },
-  { code: 'de', native: 'Deutsch', dir: 'ltr', flag: '🇩🇪' },
-  { code: 'ru', native: 'Русский', dir: 'ltr', flag: '🇷🇺' }
+  { code: 'pt', native: 'Português', dir: 'ltr', flag: '🇧🇷' },
+  { code: 'ru', native: 'Русский', dir: 'ltr', flag: '🇷🇺' },
+  { code: 'ja', native: '日本語', dir: 'ltr', flag: '🇯🇵' },
+  { code: 'de', native: 'Deutsch', dir: 'ltr', flag: '🇩🇪' }
 ]
 
-const MESSAGES = { fa, en, ar, ckb, ur, tr, es, fr, de, ru }
-const RTL_SET = new Set(['fa', 'ar', 'ckb', 'ur'])
+const MESSAGES = { en, fa, zh, hi, es, fr, pt, ru, ja, de }
+const RTL_SET = new Set(['fa'])
 export const RTL_LOCALES = [...RTL_SET]
-export const DEFAULT_LOCALE = 'fa'
+export const DEFAULT_LOCALE = 'en'
+export const LOCALE_CODES = LOCALES.map((l) => l.code)
 const LocaleContext = createContext(null)
 
 export function dirOf(locale) {
@@ -119,7 +124,7 @@ export function usePageMeta(titleKey, descKey) {
     setMeta('property', 'og:description', desc)
     setMeta('property', 'og:image', window.location.origin + bp + '/og-image.png')
     setMeta('property', 'og:url', window.location.origin + bp + window.location.pathname)
-    const ogLocale = { fa: 'fa_IR', ar: 'ar_AR', tr: 'tr_TR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', ru: 'ru_RU', ur: 'ur_PK' }[locale] || 'en_US'
+    const ogLocale = { fa: 'fa_IR', zh: 'zh_CN', hi: 'hi_IN', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', de: 'de_DE', ru: 'ru_RU', ja: 'ja_JP' }[locale] || 'en_US'
     setMeta('property', 'og:locale', ogLocale)
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) {

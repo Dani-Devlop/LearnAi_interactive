@@ -117,10 +117,9 @@ const ADD = {
 const FIX = {
   fa: { advLocked: 'برای باز شدن درس‌های پیشرفته، همه درس‌های بخش مقدماتی همان کتابخانه را کامل کن.' },
   en: { advLocked: 'To unlock advanced lessons, complete ALL beginner lessons of the same library.' },
-  ar: { advLocked: 'لفتح الدروس المتقدمة، أكمل جميع دروس القسم المبتدئ من المكتبة نفسها.' }
 }
 
-for (const loc of ['fa', 'en', 'ar']) {
+for (const loc of ['fa', 'en']) {
   const file = 'messages/' + loc + '.json'
   const data = JSON.parse(readFileSync(file, 'utf8'))
   const add = ADD[loc]
