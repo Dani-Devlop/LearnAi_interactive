@@ -115,6 +115,6 @@ cd LearnAi_interactive && npm ci
 npx playwright install chromium
 npm test && npm run build && npm run check-links && npm run test:postbuild
 npm run contrast && npm run smoke && node scripts/axe-scan.mjs && node scripts/lh-run.mjs
-node scripts/curl-routes.mjs
+node scripts/curl-routes.mjs && node scripts/live-verify-v6.mjs && node scripts/live-verify-v61.mjs
 # deploy happens automatically on push to main
 ```
