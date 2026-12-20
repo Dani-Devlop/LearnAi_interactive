@@ -1,6 +1,29 @@
-# RESUME.md — v6.1 state (updated 2026-12-21)
+# RESUME.md — v6.2 state (updated 2026-12-21)
 
 ## What is DONE (all pushed to main of Dani-Devlop/LearnAi_interactive)
+
+### v6.2 — authentic royal flag + README upgrade
+
+1. **Authentic Lion-and-Sun flag as high-res PNG**: the v6.1 hand-drawn SVG was replaced by
+   `public/icons/fa.png` (1400×800, ~93 KB) built from the standardised **state flag of Iran
+   1964–1979** (public domain, via Wikimedia Commons standardization — the royal Pahlavi-era
+   design; NOT any political-group variant). The golden lion (curved sword, decorated platform)
+   + rayed sun are enlarged ×1.3 on a rebuilt 1050×600 (7:4) tricolor. `LocaleFlag` now takes
+   the aspect ratio from locale metadata (`flagRatio: 1.75`) so the wide royal flag renders
+   uncropped everywhere (topbar switcher now 22px tall / 38px wide; language menu rows widened
+   to 31px). Old `fa.svg` removed; tests + live-verify updated to the PNG.
+2. **README rewritten for GitHub**: CI/license/Lighthouse/PWA/tests badges, a screenshot
+   collage banner (`docs/screenshots-v6.png`), corrected numbers (100 lessons = 17 py / 29 np /
+   34 pd / 20 mpl, 82 beginner + 18 advanced, 22 animations, 66 vitest, 17 smoke), language
+   coverage table kept, project structure updated, credits section added (flag provenance,
+   Pyodide/CodeMirror/Three.js/Framer Motion). Old `docs/preview.png` removed.
+3. **Screenshot collage**: `docs/screenshots-v6.png` — 8 sections (home, learning path,
+   interactive lessons, playground, animations, projects, dashboard, challenges) captured at
+   1280×800@2x and composed as 4 columns × 2 rows with captions (3308×1152, ~1.2 MB).
+4. **Quality bar re-run, all green**: build export OK; vitest **66/66 in 7 files**;
+   smoke **17/17**; check-links zero dead; curl-routes **15/15**; contrast **28/28** both
+   themes; axe **0 violations** in BOTH themes; Lighthouse desktop first/returning
+   **100/100/100/100**.
 
 ### v6.1 — owner feedback fixes (flag, English default, topbar balance)
 
@@ -11,6 +34,8 @@
    and a golden 12-ray sun with the classic face above the lion's back. Verified by
    rendering the SVG at 640 / 100 / 50 px — the golden emblem stays legible at topbar
    size (20×28 img). The fa rows in the language menu and wizard use the same file.
+   *(Superseded in v6.2 by the authentic public-domain state-flag standardization as
+   a high-res PNG — kept in history for context.)*
 2. **English default enforced for pre-v6.1 visitors**: first-run default was already
    `en` (V-1, no browser sniffing), but a `learnai.locale` value saved by an older
    build (e.g. fa picked during testing) was restored on every visit — the owner saw
@@ -96,7 +121,7 @@
 ### Carried from v5 (all preserved, no regressions)
 
 - V-1 default locale English (no browser sniffing); V-2 exactly 10 locales, RTL = fa only;
-  V-3 fa = Lion-and-Sun icon (public/icons/fa.svg); V-4 opaque locale menu both themes;
+  V-3 fa = Lion-and-Sun icon (public/icons/fa.png since v6.2); V-4 opaque locale menu both themes;
   V-5 light-theme contrast 28/28; V-6 samples click-load code; V-7 carousel labels wrap;
   V-8 editor 320px..60vh; onboarding guard (onboarding.v5), allowlist, install button
   offset, 404 rich view, gating rules, 100 lessons (17 py / 29 np / 34 pd / 20 mpl),
